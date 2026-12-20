@@ -1,54 +1,42 @@
-import type { Request, Response, NextFunction } from "express";
 
-export const healthCheck = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
-  try {
-    res.status(200).json({
-      success: true,
-      status: "ok",
-      service: "fluxgrid-api",
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    next(error);
-  }
+import type { RequestHandler } from "express";
+import mongoose from "mongoose";
+import { redisConnection } from "../config/redis.js";
+
+export const liveness: RequestHandler = (_req, res) => {
+  res.status(200).json({
+    success: true,
+    status: "alive",
+    service: "fluxgrid-api",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
 };
 
-export const readinessCheck = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
-  try {
-    res.status(200).json({
-      success: true,
-      status: "ready",
-      checks: {
-        database: "unknown",
-        redis: "unknown",
-      },
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    next(error);
-  }
-};
+export const readiness: RequestHandler = async (_req, res) => {
+  const databaseConnected = mongoose.connection.readyState === 1;
+  let redisConnected = false;
 
-export const livenessCheck = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
   try {
-    res.status(200).json({
-      success: true,
-      status: "alive",
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    next(error);
+    if (redisConnection.status === "ready") {
+      await redisConnection.ping();
+      redisConnected = true;
+    }
+  } catch {
+    redisConnected = false;
   }
+
+  const ready = databaseConnected && redisConnected;
+
+  res.status(ready ? 200 : 503).json({
+    success: ready,
+    status: ready ? "ready" : "not_ready",
+
+    services: {
+      database: databaseConnected ? "connected" : "disconnected",
+      redis: redisConnected ? "connected" : "disconnected",
+    },
+
+    timestamp: new Date().toISOString(),
+  });
 };

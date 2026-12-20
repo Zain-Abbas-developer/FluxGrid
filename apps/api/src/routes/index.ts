@@ -1,23 +1,26 @@
+
 import { Router } from "express";
 
-import authRoutes from "./auth.routes";
-import jobRoutes from "./job.routes";
-import userRoutes from "./user.routes";
-import organizationRoutes from "./organization.routes";
-import adminRoutes from "./admin.routes";
-import analyticsRoutes from "./analytics.routes";
-import healthRoutes from "./health.routes";
-import systemRoutes from "./system.routes";
+import authRoutes from "./auth.routes.js";
+import userRoutes from "./user.routes.js";
+import organizationRoutes from "./organization.routes.js";
+import jobRoutes from "./job.routes.js";
+import workflowRoutes from "./workflow.routes.js";
+import analyticsRoutes from "./analytics.routes.js";
+import adminRoutes from "./admin.routes.js";
+import systemRoutes from "./system.routes.js";
+import healthRoutes from "./health.routes.js";
 
-const router = Router();
+const router: Router = Router();
 
 router.use("/auth", authRoutes);
-router.use("/jobs", jobRoutes);
 router.use("/users", userRoutes);
 router.use("/organizations", organizationRoutes);
-router.use("/admin", adminRoutes);
+router.use("/jobs", jobRoutes);
+router.use("/workflows", workflowRoutes);
 router.use("/analytics", analyticsRoutes);
-router.use("/health", healthRoutes);
+router.use("/admin", adminRoutes);
 router.use("/system", systemRoutes);
+router.use("/health", healthRoutes);
 
 export default router;

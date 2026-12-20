@@ -1,96 +1,164 @@
-import mongoose from "mongoose";
 
-const User =
-  mongoose.models.User ||
-  mongoose.model(
-    "User",
-    new mongoose.Schema(
-      {
-        name: {
-          type: String,
-          required: true,
-          trim: true,
-        },
-        email: {
-          type: String,
-          required: true,
-          unique: true,
-          lowercase: true,
-          trim: true,
-        },
-        password: {
-          type: String,
-          required: true,
-        },
-        role: {
-          type: String,
-          enum: [
-            "SUPER_ADMIN",
-            "ORG_ADMIN",
-            "OPERATOR",
-            "ANALYST",
-            "GUEST",
-          ],
-          default: "GUEST",
-        },
-      },
-      {
-        timestamps: true,
-      },
-    ),
-  );
+import { UserModel } from "../models/user.model.js";
+import type { Types } from "mongoose";
 
-export const userRepository = {
-  async create(data: Record<string, unknown>) {
-    return User.create(data);
-  },
+export interface CreateUserData {
+  name: string;
+  email: string;
+  password: string;
+  role?: string;
+  organizationId?: Types.ObjectId | null;
+  status?: string;
+}
 
-  async findByEmail(email: string) {
-    return User.findOne({
-      email: email.toLowerCase(),
-    });
-  },
+export interface UpdateUserData {
+  name?: string;
+  avatar?: string | null;
+  status?: string;
+  role?: string;
+  organizationId?: Types.ObjectId | null;
+}
+
+export class UserRepository {
+  async create(data: CreateUserData) {
+    return UserModel.create(data as any);
+  }
 
   async findById(id: string) {
-    return User.findById(id).select("-password");
-  },
+    return UserModel.findById(id);
+  }
 
-  async findMany(options: {
+  async findByEmail(email: string) {
+    return UserModel.findOne({
+      email: email.toLowerCase(),
+    }).select("+password");
+  }
+
+  async findByEmailWithoutPassword(email: string) {
+    return UserModel.findOne({
+      email: email.toLowerCase(),
+    });
+  }
+
+  async findByIdAndOrganization(
+    id: string,
+    organizationId: string
+  ) {
+    return UserModel.findOne({
+      _id: id,
+      organizationId,
+    });
+  }
+
+  async findAll(options: {
+    organizationId?: string;
     page?: number;
     limit?: number;
+    role?: string;
+    status?: string;
+    search?: string;
   }) {
-    const page = Math.max(options.page ?? 1, 1);
-    const limit = Math.min(options.limit ?? 20, 100);
-    const skip = (page - 1) * limit;
+    const {
+      organizationId,
+      page = 1,
+      limit = 20,
+      role,
+      status,
+      search,
+    } = options;
+
+    const filter: Record<string, unknown> = {};
+
+    if (organizationId) filter.organizationId = organizationId;
+    if (role) filter.role = role;
+    if (status) filter.status = status;
+
+    if (search) {
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      filter.$or = [
+        { name: { $regex: escaped, $options: "i" } },
+        { email: { $regex: escaped, $options: "i" } },
+      ];
+    }
+
+    const safeLimit = Math.min(Math.max(limit, 1), 100);
+    const skip = (Math.max(page, 1) - 1) * safeLimit;
 
     const [users, total] = await Promise.all([
-      User.find().select("-password").skip(skip).limit(limit),
-      User.countDocuments(),
+      UserModel.find(filter)
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(safeLimit),
+
+      UserModel.countDocuments(filter),
     ]);
 
     return {
       users,
       pagination: {
-        page,
-        limit,
+        page: Math.max(page, 1),
+        limit: safeLimit,
         total,
-        pages: Math.ceil(total / limit),
+        totalPages: Math.ceil(total / safeLimit),
       },
     };
-  },
+  }
 
-  async updateById(id: string, data: Record<string, unknown>) {
-    return User.findByIdAndUpdate(id, data, {
-      new: true,
-      runValidators: true,
-    }).select("-password");
-  },
+  async updateById(
+    id: string,
+    data: UpdateUserData
+  ) {
+    return UserModel.findByIdAndUpdate(
+      id,
+      { $set: data },
+      { new: true, runValidators: true }
+    );
+  }
+
+  async updateByIdAndOrganization(
+    id: string,
+    organizationId: string,
+    data: UpdateUserData
+  ) {
+    return UserModel.findOneAndUpdate(
+      { _id: id, organizationId },
+      { $set: data },
+      { new: true, runValidators: true }
+    );
+  }
+
+  async incrementTokenVersion(id: string) {
+    return UserModel.findByIdAndUpdate(
+      id,
+      { $inc: { tokenVersion: 1 } },
+      { new: true }
+    );
+  }
+
+  async updateLastLogin(id: string) {
+    return UserModel.findByIdAndUpdate(
+      id,
+      { $set: { lastLoginAt: new Date() } },
+      { new: true }
+    );
+  }
 
   async deleteById(id: string) {
-    return User.findByIdAndDelete(id).select("-password");
-  },
+    return UserModel.findByIdAndDelete(id);
+  }
 
-  async count() {
-    return User.countDocuments();
-  },
-};
+  async countByOrganization(organizationId: string) {
+    return UserModel.countDocuments({
+      organizationId,
+    });
+  }
+
+  async existsByEmail(email: string) {
+    return UserModel.exists({
+      email: email.toLowerCase(),
+    });
+  }
+}
+
+export const userRepository = new UserRepository();

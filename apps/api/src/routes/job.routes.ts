@@ -1,64 +1,62 @@
+
 import { Router } from "express";
-import {
-  createJob,
-  getJobs,
-  getJobById,
-  getJobStatus,
-  cancelJob,
-  retryJob,
-  deleteJob,
-} from "../controllers/job.controller";
+import { validateRequest } from '../middleware/validation.middleware.js';
+import { createJobSchema, jobIdParamsSchema, listJobsQuerySchema } from '../validators/job.validator.js';
+import { jobController } from "../controllers/job.controller.js";
+import { authenticate } from "../middleware/auth.middleware.js";
+import { authorize as authorizeRoles } from "../middleware/rbac.middleware.js";
 
-import { validate } from "../middleware/validate.middleware";
+const router: Router = Router();
 
-import {
-  createJobSchema,
-  jobIdSchema,
-  jobQuerySchema,
-} from "../validators/job.validator";
+router.use(authenticate);
 
-const router = Router();
-
+// Job creation
 router.post(
   "/",
-  validate(createJobSchema),
-  createJob,
+  validateRequest(createJobSchema),
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"),
+  jobController.create
 );
 
+// Job listing
 router.get(
   "/",
-  validate(jobQuerySchema, "query"),
-  getJobs,
+  validateRequest(listJobsQuerySchema, "query"),
+  authorizeRoles(
+    "SUPER_ADMIN",
+    "ORG_ADMIN",
+    "OPERATOR",
+    "ANALYST"
+  ),
+  jobController.getAll
 );
 
+// Job details
 router.get(
   "/:id",
-  validate(jobIdSchema, "params"),
-  getJobById,
+  validateRequest(jobIdParamsSchema, "params"),
+  authorizeRoles(
+    "SUPER_ADMIN",
+    "ORG_ADMIN",
+    "OPERATOR",
+    "ANALYST"
+  ),
+  jobController.getOne
 );
 
-router.get(
-  "/:id/status",
-  validate(jobIdSchema, "params"),
-  getJobStatus,
-);
-
+// Job operations
 router.post(
   "/:id/cancel",
-  validate(jobIdSchema, "params"),
-  cancelJob,
+  validateRequest(jobIdParamsSchema, "params"),
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"),
+  jobController.cancel
 );
 
 router.post(
   "/:id/retry",
-  validate(jobIdSchema, "params"),
-  retryJob,
-);
-
-router.delete(
-  "/:id",
-  validate(jobIdSchema, "params"),
-  deleteJob,
+  validateRequest(jobIdParamsSchema, 'params'),
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"),
+  jobController.retry
 );
 
 export default router;

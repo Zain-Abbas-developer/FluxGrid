@@ -1,0 +1,26 @@
+
+import type { CorsOptions } from "cors";
+import { env } from "./env.js";
+
+export const corsOptions: CorsOptions = {
+  origin(origin, callback) {
+    if (!origin || origin === env.CLIENT_URL) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error("Origin not allowed by CORS"));
+  },
+
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+  allowedHeaders: [
+    "Content-Type",
+    "Authorization",
+    "X-Request-ID",
+  ],
+
+  credentials: true,
+
+  optionsSuccessStatus: 204,
+};

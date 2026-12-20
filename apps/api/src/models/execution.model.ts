@@ -1,68 +1,130 @@
-import mongoose, { Document, Schema } from "mongoose";
 
-export type ExecutionStatus =
-  | "queued"
-  | "running"
-  | "completed"
-  | "failed"
-  | "cancelled";
+import {
+  Schema,
+  model,
+  type InferSchemaType,
+} from "mongoose";
 
-export interface IExecution extends Document {
-  jobId: mongoose.Types.ObjectId;
+export const EXECUTION_STATUSES = [
+  "PENDING",
+  "RUNNING",
+  "COMPLETED",
+  "FAILED",
+  "TIMEOUT",
+  "CANCELLED",
+] as const;
 
-  status: ExecutionStatus;
-
-  startedAt?: Date;
-  completedAt?: Date;
-
-  error?: string;
-
-  result?: unknown;
-
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-const executionSchema = new Schema<IExecution>(
+const executionSchema = new Schema(
   {
+    organizationId: {
+      type: Schema.Types.ObjectId,
+      ref: "Organization",
+      required: true,
+    },
+
     jobId: {
       type: Schema.Types.ObjectId,
       ref: "Job",
       required: true,
-      index: true,
+    },
+
+    attempt: {
+      type: Number,
+      required: true,
+      min: 1,
+    },
+
+    workerId: {
+      type: String,
+      required: true,
     },
 
     status: {
       type: String,
-      enum: [
-        "queued",
-        "running",
-        "completed",
-        "failed",
-        "cancelled",
-      ],
-      default: "queued",
-      index: true,
+      enum: EXECUTION_STATUSES,
+      default: "PENDING",
     },
 
-    startedAt: Date,
+    startedAt: {
+      type: Date,
+      default: null,
+    },
 
-    completedAt: Date,
+    completedAt: {
+      type: Date,
+      default: null,
+    },
 
-    error: {
-      type: String,
+    durationMs: {
+      type: Number,
+      default: null,
+      min: 0,
     },
 
     result: {
       type: Schema.Types.Mixed,
+      default: null,
+    },
+
+    error: {
+      code: {
+        type: String,
+        default: null,
+      },
+
+      message: {
+        type: String,
+        default: null,
+      },
+    },
+
+    resourceUsage: {
+      cpuTimeMs: {
+        type: Number,
+        default: null,
+        min: 0,
+      },
+
+      memoryUsedMB: {
+        type: Number,
+        default: null,
+        min: 0,
+      },
+    },
+
+    metadata: {
+      type: Schema.Types.Mixed,
+      default: {},
     },
   },
   {
     timestamps: true,
+    versionKey: false,
   }
 );
 
-executionSchema.index({ jobId: 1, createdAt: -1 });
+executionSchema.index({
+  jobId: 1,
+  attempt: 1,
+}, {
+  unique: true,
+});
 
-export const Execution =
-  mongoose.model<IExecution>("Execution", executionSchema);
+executionSchema.index({
+  organizationId: 1,
+  createdAt: -1,
+});
+
+executionSchema.index({
+  workerId: 1,
+  status: 1,
+});
+
+export type Execution = InferSchemaType<
+  typeof executionSchema
+>;
+
+export const ExecutionModel = model(
+  "Execution",
+  executionSchema
+);

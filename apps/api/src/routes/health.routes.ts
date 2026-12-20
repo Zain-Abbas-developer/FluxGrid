@@ -1,17 +1,15 @@
+
 import { Router } from "express";
 
 import {
-  healthCheck,
-  readinessCheck,
-  livenessCheck,
-} from "../controllers/health.controller";
+  liveness,
+  readiness,
+} from "../controllers/health.controller.js";
 
-const router = Router();
+const router: Router = Router();
 
-router.get("/", healthCheck);
-
-router.get("/live", livenessCheck);
-
-router.get("/ready", readinessCheck);
+router.get("/", liveness);
+router.get("/live", liveness);
+router.get("/ready", readiness);
 
 export default router;

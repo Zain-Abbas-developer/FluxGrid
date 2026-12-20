@@ -1,68 +1,270 @@
-import Job from "../models/job.model";
+import { Job, JobModel } from "../models/job.model.js";
+import type { Types } from "mongoose";
 
-export const jobRepository = {
-  async create(data: Record<string, unknown>) {
-    return Job.create(data);
-  },
+export interface CreateJobData {
+  organizationId: Types.ObjectId | string;
+  createdBy: Types.ObjectId | string;
+  workflowId?: Types.ObjectId | string | null;
+  name: string;
+  description?: string;
+  queueName?: string;
+  status?: Job["status"];
+  priority?: Job["priority"];
+  payload: Job["payload"];
+  maxAttempts?: number;
+  timeoutMs?: number;
+  scheduledAt?: Date;
+  idempotencyKey?: string | null;
+}
+
+export class JobRepository {
+  async create(data: CreateJobData) {
+    return JobModel.create(data as any);              // FIX: cast (TS2769)
+  }
 
   async findById(id: string) {
-    return Job.findById(id);
-  },
+    return JobModel.findById(id);
+  }
 
-  async findMany(options: {
+  async findByIdAndOrganization(
+    id: string,
+    organizationId: string
+  ) {
+    return JobModel.findOne({
+      _id: id,
+      organizationId,
+    });
+  }
+
+  async findByIdempotencyKey(
+    organizationId: string,
+    idempotencyKey: string
+  ) {
+    return JobModel.findOne({
+      organizationId,
+      idempotencyKey,
+    });
+  }
+
+  async findAll(options: {
+    organizationId: string;
     page?: number;
     limit?: number;
     status?: string;
-    userId?: string;
+    priority?: string;
+    createdBy?: string;
+    workflowId?: string;
+    search?: string;
   }) {
-    const page = Math.max(options.page ?? 1, 1);
-    const limit = Math.min(options.limit ?? 20, 100);
-    const skip = (page - 1) * limit;
+    const {
+      organizationId,
+      page = 1,
+      limit = 20,
+      status,
+      priority,
+      createdBy,
+      workflowId,
+      search,
+    } = options;
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {
+      organizationId,
+    };
 
-    if (options.status) {
-      filter.status = options.status;
+    if (status) filter.status = status;
+    if (priority) filter.priority = priority;
+    if (createdBy) filter.createdBy = createdBy;
+    if (workflowId) filter.workflowId = workflowId;
+
+    if (search) {
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+      filter.name = {
+        $regex: escaped,
+        $options: "i",
+      };
     }
 
-    if (options.userId) {
-      filter.createdBy = options.userId;
-    }
+    const safePage = Math.max(page, 1);
+    const safeLimit = Math.min(Math.max(limit, 1), 100);
 
     const [jobs, total] = await Promise.all([
-      Job.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
-      Job.countDocuments(filter),
+      JobModel.find(filter)
+        .sort({ createdAt: -1 })
+        .skip((safePage - 1) * safeLimit)
+        .limit(safeLimit),
+
+      JobModel.countDocuments(filter),
     ]);
 
     return {
       jobs,
       pagination: {
-        page,
-        limit,
+        page: safePage,
+        limit: safeLimit,
         total,
-        pages: Math.ceil(total / limit),
+        totalPages: Math.ceil(total / safeLimit),
       },
     };
-  },
+  }
 
-  async updateStatus(id: string, status: string) {
-    return Job.findByIdAndUpdate(
-      id,
+  async updateByIdAndOrganization(
+    id: string,
+    organizationId: string,
+    data: Record<string, unknown>
+  ) {
+    return JobModel.findOneAndUpdate(
+      { _id: id, organizationId },
+      { $set: data },
+      { new: true, runValidators: true }
+    );
+  }
+
+  async updateStatus(
+    id: string,
+    organizationId: string,
+    expectedStatus: string,
+    newStatus: string
+  ) {
+    return JobModel.findOneAndUpdate(
       {
-        status,
-        updatedAt: new Date(),
+        _id: id,
+        organizationId,
+        status: expectedStatus as Job["status"],     // FIX (TS2769)
+      },
+      {
+        $set: {
+          status: newStatus as Job["status"],        // FIX (TS2769)
+        },
       },
       {
         new: true,
-      },
+        runValidators: true,
+      }
     );
-  },
+  }
 
-  async deleteById(id: string) {
-    return Job.findByIdAndDelete(id);
-  },
+  async claimQueuedJob(id: string) {
+    return JobModel.findOneAndUpdate(
+      {
+        _id: id,
+        status: { $in: ["QUEUED", "WAITING", "RETRYING"] },
+      },
+      {
+        $set: {
+          status: "ACTIVE",
+          startedAt: new Date(),
+        },
+        $inc: {
+          attempts: 1,
+        },
+      },
+      { new: true }
+    );
+  }
 
-  async count() {
-    return Job.countDocuments();
-  },
-};
+  async completeJob(
+    id: string,
+    result: unknown
+  ) {
+    return JobModel.findOneAndUpdate(
+      {
+        _id: id,
+        status: "ACTIVE",
+      },
+      {
+        $set: {
+          status: "COMPLETED",
+          result,
+          completedAt: new Date(),
+        },
+      },
+      { new: true }
+    );
+  }
+
+  async failJob(
+    id: string,
+    error: {
+      code: string;
+      message: string;
+      stack?: string;
+    }
+  ) {
+    return JobModel.findOneAndUpdate(
+      {
+        _id: id,
+        status: "ACTIVE",
+      },
+      {
+        $set: {
+          status: "FAILED",
+          error,
+          completedAt: new Date(),
+        },
+      },
+      { new: true }
+    );
+  }
+
+  async cancelJob(
+    id: string,
+    organizationId: string
+  ) {
+    return JobModel.findOneAndUpdate(
+      {
+        _id: id,
+        organizationId,
+        status: {
+          $in: [
+            "QUEUED",
+            "WAITING",
+            "DELAYED",
+            "RETRYING",
+          ],
+        },
+      },
+      {
+        $set: {
+          status: "CANCELLED",
+          cancelledAt: new Date(),
+        },
+      },
+      { new: true }
+    );
+  }
+
+  async countByStatus(organizationId: string) {
+    return JobModel.aggregate([
+      {
+        $match: {
+          organizationId,
+        },
+      },
+      {
+        $group: {
+          _id: "$status",
+          count: { $sum: 1 },
+        },
+      },
+    ]);
+  }
+
+  async countTotal(organizationId: string) {
+    return JobModel.countDocuments({
+      organizationId,
+    });
+  }
+
+  async deleteByIdAndOrganization(
+    id: string,
+    organizationId: string
+  ) {
+    return JobModel.findOneAndDelete({
+      _id: id,
+      organizationId,
+    });
+  }
+}
+
+export const jobRepository = new JobRepository();

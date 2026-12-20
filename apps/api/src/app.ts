@@ -1,51 +1,59 @@
-import express, { type Express } from "express";
+import * as express from "express";
+import type { Express } from "express";                    // ← ADD (for annotation)
 import cors from "cors";
 import helmet from "helmet";
+import { pinoHttp } from "pino-http";                      // ← FIX: named import
+
 import { env } from "./config/env.js";
+import { corsOptions } from "./config/cors.js";
+import { logger } from "./utils/logger.js";
 
-const app: Express = express();
+import healthRoutes from "./routes/health.routes.js";
+import apiRoutes from './routes/index.js';
+import { errorMiddleware } from "./middleware/error.middleware.js";
 
-/*
- * Security
- */
+const app: Express = express.default();                    // ← FIX: type annotation
+
+app.disable("x-powered-by");
+
 app.use(helmet());
 
-/*
- * CORS
- */
+app.use(cors(corsOptions));
+
+app.use(express.json({ limit: "1mb" }));
+
 app.use(
-  cors({
-    origin: env.corsOrigin,
-    credentials: true,
+  express.urlencoded({
+    extended: true,
+    limit: "1mb",
   })
 );
 
-/*
- * Body parsing
- */
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(
+  pinoHttp({
+    logger,
+  })
+);
 
-/*
- * Health Check
- */
-app.get("/health", (_req, res) => {
+app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
-    message: "FluxGrid API is running",
-    environment: env.nodeEnv,
-    timestamp: new Date().toISOString(),
+    message: "Welcome to FluxGrid API",
+    version: "v1",
   });
 });
 
-/*
- * 404 Handler
- */
+app.use(`${env.API_PREFIX}/health`, healthRoutes);
+app.use("/api/v1", apiRoutes);
+
 app.use((_req, res) => {
   res.status(404).json({
     success: false,
-    message: "Route not found",
+    code: "NOT_FOUND",
+    message: "API endpoint not found",
   });
 });
+
+app.use(errorMiddleware);
 
 export default app;

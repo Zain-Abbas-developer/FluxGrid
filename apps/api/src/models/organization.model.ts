@@ -1,20 +1,32 @@
-import mongoose, { Document, Schema } from "mongoose";
 
-export interface IOrganization extends Document {
-  name: string;
-  slug: string;
-  isActive: boolean;
-  createdAt: Date;
-  updatedAt: Date;
-}
+import {
+  Schema,
+  model,
+  type InferSchemaType,
+} from "mongoose";
 
-const organizationSchema = new Schema<IOrganization>(
+export const ORGANIZATION_STATUSES = [
+  "ACTIVE",
+  "SUSPENDED",
+  "PENDING",
+  "CANCELLED",
+] as const;
+
+export const ORGANIZATION_PLANS = [
+  "FREE",
+  "STARTER",
+  "PRO",
+  "ENTERPRISE",
+] as const;
+
+const organizationSchema = new Schema(
   {
     name: {
       type: String,
       required: true,
       trim: true,
-      maxlength: 100,
+      minlength: 2,
+      maxlength: 150,
     },
 
     slug: {
@@ -25,15 +37,106 @@ const organizationSchema = new Schema<IOrganization>(
       trim: true,
     },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    description: {
+      type: String,
+      maxlength: 500,
+      default: "",
+    },
+
+    ownerId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+
+    status: {
+      type: String,
+      enum: ORGANIZATION_STATUSES,
+      default: "PENDING",
+    },
+
+    plan: {
+      type: String,
+      enum: ORGANIZATION_PLANS,
+      default: "FREE",
+    },
+
+    limits: {
+      maxJobsPerDay: {
+        type: Number,
+        default: 100,
+        min: 0,
+      },
+
+      maxConcurrentJobs: {
+        type: Number,
+        default: 5,
+        min: 0,
+      },
+
+      maxUsers: {
+        type: Number,
+        default: 5,
+        min: 1,
+      },
+
+      maxStorageMB: {
+        type: Number,
+        default: 1024,
+        min: 0,
+      },
+    },
+
+    usage: {
+      jobsToday: {
+        type: Number,
+        default: 0,
+        min: 0,
+      },
+
+      activeJobs: {
+        type: Number,
+        default: 0,
+        min: 0,
+      },
+
+      storageUsedMB: {
+        type: Number,
+        default: 0,
+        min: 0,
+      },
+
+      usageResetAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
+
+    settings: {
+      timezone: {
+        type: String,
+        default: "UTC",
+      },
+
+      notificationsEnabled: {
+        type: Boolean,
+        default: true,
+      },
     },
   },
   {
     timestamps: true,
+    versionKey: false,
   }
 );
 
-export const Organization =
-  mongoose.model<IOrganization>("Organization", organizationSchema);
+organizationSchema.index({ status: 1, createdAt: -1 });
+
+export type Organization = InferSchemaType<
+  typeof organizationSchema
+>;
+
+export const OrganizationModel = model(
+  "Organization",
+  organizationSchema
+);

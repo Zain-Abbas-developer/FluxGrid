@@ -1,66 +1,54 @@
 import type { Request, Response, NextFunction } from "express";
+import { analyticsService } from "../services/analytics.services.js";
 
-export const getJobAnalytics = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
-  try {
-    res.status(200).json({
-      success: true,
-      message: "Job analytics retrieved successfully",
-      data: {
-        totalJobs: 0,
-        completedJobs: 0,
-        failedJobs: 0,
-        pendingJobs: 0,
-        runningJobs: 0,
-        successRate: 0,
-      },
-    });
-  } catch (error) {
-    next(error);
-  }
-};
+export class AnalyticsController {
+  async dashboard(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await analyticsService.getDashboardAnalytics(
+        req.user!.organizationId as string                    // FIX (2 errors)
+      );
 
-export const getUsageAnalytics = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
-  try {
-    res.status(200).json({
-      success: true,
-      message: "Usage analytics retrieved successfully",
-      data: {
-        totalRequests: 0,
-        totalJobs: 0,
-        computeUsage: 0,
-        storageUsage: 0,
-      },
-    });
-  } catch (error) {
-    next(error);
+      res.json({ success: true, data: result });
+    } catch (error) {
+      next(error);
+    }
   }
-};
 
-export const getPerformanceAnalytics = async (
-  _req: Request,
-  res: Response,
-  next: NextFunction,
-): Promise<void> => {
-  try {
-    res.status(200).json({
-      success: true,
-      message: "Performance analytics retrieved successfully",
-      data: {
-        averageExecutionTime: 0,
-        averageQueueTime: 0,
-        throughput: 0,
-        errorRate: 0,
-      },
-    });
-  } catch (error) {
-    next(error);
+  async jobs(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await analyticsService.getJobStatistics(
+        req.user!.organizationId as string                    // FIX (2 errors)
+      );
+
+      res.json({ success: true, data: result });
+    } catch (error) {
+      next(error);
+    }
   }
-};
+
+  async executions(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await analyticsService.getExecutionStatistics(
+        req.user!.organizationId as string                    // FIX (2 errors)
+      );
+
+      res.json({ success: true, data: result });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async usage(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await analyticsService.getOrganizationUsage(
+        req.user!.organizationId as string                    // FIX (2 errors)
+      );
+
+      res.json({ success: true, data: result });
+    } catch (error) {
+      next(error);
+    }
+  }
+}
+
+export const analyticsController = new AnalyticsController();

@@ -1,48 +1,46 @@
+
 import { Router } from "express";
+import { validateRequest } from '../middleware/validation.middleware.js';
+import { updateMeSchema, updateUserSchema, updateUserStatusSchema, userIdParamsSchema } from '../validators/user.validator.js';
+import { userController } from "../controllers/user.controller.js";
+import { authenticate } from "../middleware/auth.middleware.js";
+import { authorize as authorizeRoles } from "../middleware/rbac.middleware.js";
 
-import {
-  createUser,
-  getUsers,
-  getUserById,
-  updateUser,
-  deleteUser,
-} from "../controllers/user.controller";
+const router: Router = Router();
 
-import { validate } from "../middleware/validate.middleware";
+router.use(authenticate);
 
-import {
-  createUserSchema,
-  updateUserSchema,
-  userIdSchema,
-} from "../validators/user.validator";
+// Current user
+router.get("/me", userController.getProfile);
+router.patch("/me", validateRequest(updateMeSchema) ,userController.updateProfile);
 
-const router = Router();
-
-router.post(
+// User listing and details
+router.get(
   "/",
-  validate(createUserSchema),
-  createUser,
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN"),
+  userController.getUsers
 );
-
-router.get("/", getUsers);
 
 router.get(
   "/:id",
-  validate(userIdSchema, "params"),
-  getUserById,
+  validateRequest(userIdParamsSchema, "params"),
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN"),
+  userController.getProfile
 );
 
+// User administration
 router.patch(
-  "/:id",
-  validate(userIdSchema, "params"),
-  validate(updateUserSchema),
-  updateUser,
+  "/:id/status",
+  validateRequest(userIdParamsSchema, "params"),
+  validateRequest(updateUserStatusSchema),
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN"),
+  userController.updateStatus
 );
 
 router.delete(
   "/:id",
-  validate(userIdSchema, "params"),
-  deleteUser,
+  authorizeRoles("SUPER_ADMIN", "ORG_ADMIN"),
+  userController.deleteUser
 );
 
 export default router;

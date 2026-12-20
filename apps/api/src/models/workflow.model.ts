@@ -1,25 +1,67 @@
-import mongoose, { Document, Schema } from "mongoose";
 
-export interface IWorkflow extends Document {
-  organizationId: mongoose.Types.ObjectId;
-  createdBy: mongoose.Types.ObjectId;
+import {
+  Schema,
+  model,
+  type InferSchemaType,
+} from "mongoose";
 
-  name: string;
-  description?: string;
+export const WORKFLOW_STATUSES = [
+  "DRAFT",
+  "ACTIVE",
+  "PAUSED",
+  "ARCHIVED",
+] as const;
 
-  isActive: boolean;
+const workflowStepSchema = new Schema(
+  {
+    stepId: {
+      type: String,
+      required: true,
+    },
 
-  createdAt: Date;
-  updatedAt: Date;
-}
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
 
-const workflowSchema = new Schema<IWorkflow>(
+    type: {
+      type: String,
+      enum: [
+        "PYTHON",
+        "HTTP",
+        "TASK",
+      ],
+      required: true,
+    },
+
+    dependencies: {
+      type: [String],
+      default: [],
+    },
+
+    config: {
+      type: Schema.Types.Mixed,
+      default: {},
+    },
+
+    timeoutMs: {
+      type: Number,
+      default: 300000,
+      min: 1000,
+    },
+  },
+  {
+    _id: false,
+  }
+);
+
+const workflowSchema = new Schema(
   {
     organizationId: {
       type: Schema.Types.ObjectId,
       ref: "Organization",
       required: true,
-      index: true,
     },
 
     createdBy: {
@@ -32,24 +74,77 @@ const workflowSchema = new Schema<IWorkflow>(
       type: String,
       required: true,
       trim: true,
-      maxlength: 150,
+      minlength: 2,
+      maxlength: 200,
     },
 
     description: {
       type: String,
-      trim: true,
+      default: "",
       maxlength: 1000,
     },
 
-    isActive: {
-      type: Boolean,
-      default: true,
+    status: {
+      type: String,
+      enum: WORKFLOW_STATUSES,
+      default: "DRAFT",
+    },
+
+    version: {
+      type: Number,
+      default: 1,
+      min: 1,
+    },
+
+    steps: {
+      type: [workflowStepSchema],
+      default: [],
+    },
+
+    settings: {
+      failureStrategy: {
+        type: String,
+        enum: [
+          "STOP",
+          "CONTINUE",
+        ],
+        default: "STOP",
+      },
+
+      maxParallelSteps: {
+        type: Number,
+        default: 5,
+        min: 1,
+      },
+    },
+
+    lastExecutedAt: {
+      type: Date,
+      default: null,
     },
   },
   {
     timestamps: true,
+    versionKey: false,
   }
 );
 
-export const Workflow =
-  mongoose.model<IWorkflow>("Workflow", workflowSchema);
+workflowSchema.index({
+  organizationId: 1,
+  status: 1,
+  createdAt: -1,
+});
+
+workflowSchema.index({
+  organizationId: 1,
+  name: 1,
+});
+
+export type Workflow = InferSchemaType<
+  typeof workflowSchema
+>;
+
+export const WorkflowModel = model(
+  "Workflow",
+  workflowSchema
+);

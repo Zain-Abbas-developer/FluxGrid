@@ -1,123 +1,89 @@
-// import express from "express";
-// import {
-//   emailQueue,
-//   reportQueue,
-//   dataQueue,
-//   computeQueue,
-// } from "./queues/job.queue.js";
-// import { deadLetterQueue } from './queues/DLQ.js'
-// import { connectDatabase } from "./config/database.js";
-// import { Job } from "./models/job.model.js";
 
-// const app = express();
-
-// const PORT = Number(process.env.PORT || 3000);
-
-// app.use(express.json());
-
-// await connectDatabase();
-
-// app.get("/health", (_req, res) => {
-//   res.json({
-//     success: true,
-//     service: "fluxgrid-api",
-//   });
-// });
-
-// app.post("/api/v1/jobs", async (req, res) => {
-//   try {
-//     const job = await Job.create({
-//       organizationId: "demo-org",
-//       type: req.body.type,
-//       payload: req.body,
-//       status: "pending",
-//     });
-
-//     const jobData = {
-//   jobId: job._id.toString(),
-//   type: job.type,
-//   payload: job.payload,
-// };
-
-// const jobOptions = {
-//   attempts: 3,
-//   backoff: {
-//     type: "exponential" as const,
-//     delay: 1000,
-//   },
-//   removeOnComplete: 1000,
-//   removeOnFail: false,
-// };
-
-// switch (job.type) {
-//   case "email":
-//     await emailQueue.add("process-email", jobData, jobOptions);
-//     break;
-
-//   case "report":
-//     await reportQueue.add("process-report", jobData, jobOptions);
-//     break;
-
-//   case "data":
-//     await dataQueue.add("process-data", jobData, jobOptions);
-//     break;
-
-//   case "compute":
-//     await computeQueue.add("process-compute", jobData, jobOptions);
-//     break;
-
-//   default:
-//     throw new Error(`Unsupported job type: ${job.type}`);
-// }
-
-//     job.status = "queued";
-//     await job.save();
-
-//     res.status(202).json({
-//       success: true,
-//       data: {
-//         jobId: job._id,
-//         status: "queued",
-//       },
-//     });
-//   } catch (error) {
-//     console.error(error);
-
-//     res.status(500).json({
-//       success: false,
-//       message: "Failed to queue job",
-//     });
-//   }
-// });
-
-// app.listen(PORT, "0.0.0.0", () => {
-//   console.log(`Server is running on port ${PORT}`);
-// });
-
+import { createServer } from "node:http";
 
 import app from "./app.js";
-import { connectDatabase } from "./config/database.js";
+
 import { env } from "./config/env.js";
+import {
+  connectDatabase,
+  disconnectDatabase,
+} from "./config/database.js";
+
+import {
+  connectRedis,
+  disconnectRedis,
+} from "./config/redis.js";
+
+import { logger } from "./utils/logger.js";
+
+const server = createServer(app);
+
+let shuttingDown = false;
 
 const startServer = async (): Promise<void> => {
   try {
+    logger.info("Starting FluxGrid API...");
+
     await connectDatabase();
 
-    app.listen(env.port, () => {
-      console.log(`
-╔══════════════════════════════════════╗
-║          FluxGrid API                ║
-╠══════════════════════════════════════╣
-║ Environment : ${env.nodeEnv.padEnd(19)}║
-║ Port        : ${String(env.port).padEnd(19)}║
-║ Status      : Running                ║
-╚══════════════════════════════════════╝
-      `);
+    await connectRedis();
+
+    await new Promise<void>((resolve, reject) => {
+      server.once("error", reject);
+
+      server.listen(env.PORT, () => {
+        server.removeListener("error", reject);
+        resolve();
+      });
     });
+
+    logger.info(
+      {
+        port: env.PORT,
+        environment: env.NODE_ENV,
+        api: env.API_PREFIX,
+      },
+      "FluxGrid API started successfully"
+    );
   } catch (error) {
-    console.error("Failed to start FluxGrid API:", error);
-    process.exit(1);
+    logger.fatal({ err: error }, "API startup failed");
+
+    await shutdown("startup_failure");
+
+    process.exitCode = 1;
   }
 };
 
-startServer();
+const shutdown = async (signal: string): Promise<void> => {
+  if (shuttingDown) return;
+
+  shuttingDown = true;
+
+  logger.info({ signal }, "Shutting down FluxGrid API...");
+
+  try {
+    if (server.listening) {
+      await new Promise<void>((resolve) => {
+        server.close(() => resolve());
+      });
+    }
+
+    await disconnectRedis();
+    await disconnectDatabase();
+
+    logger.info("FluxGrid API shutdown completed");
+  } catch (error) {
+    logger.error({ err: error }, "Shutdown encountered an error");
+    process.exitCode = 1;
+  }
+};
+
+process.once("SIGTERM", () => {
+  void shutdown("SIGTERM");
+});
+
+process.once("SIGINT", () => {
+  void shutdown("SIGINT");
+});
+
+void startServer();

@@ -1,28 +1,30 @@
-import type { Request, Response, NextFunction } from "express";
-import type { ZodSchema } from "zod";
 
-export const validate = (
-  schema: ZodSchema,
-  source: "body" | "query" | "params" = "body",
-) => {
-  return (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ): void => {
-    const result = schema.safeParse(req[source]);
+import type { Request, RequestHandler } from "express";
+import type { z } from "zod";
+
+type RequestTarget = "body" | "query" | "params";
+
+export const validateRequest = (
+  schema: z.ZodType,
+  target: RequestTarget = "body"
+): RequestHandler => {
+  return (req, res, next) => {
+    const result = schema.safeParse(req[target]);
 
     if (!result.success) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
-        message: "Validation failed",
-        errors: result.error.flatten(),
+        code: "VALIDATION_ERROR",
+        message: "Request validation failed.",
+        errors: result.error.issues.map((issue) => ({
+          field: issue.path.join("."),
+          message: issue.message,
+        })),
       });
-
-      return;
     }
 
-    req[source] = result.data;
+    // Use parsed values, including defaults and transformations.
+    (req as Request & { [key: string]: unknown })[target] = result.data;
 
     next();
   };

@@ -1,58 +1,135 @@
-import mongoose, { Document, Schema } from "mongoose";
 
-export interface IAuditLog extends Document {
-  organizationId?: mongoose.Types.ObjectId;
-  userId?: mongoose.Types.ObjectId;
+import {
+  Schema,
+  model,
+  type InferSchemaType,
+} from "mongoose";
 
-  action: string;
-  resource?: string;
-  resourceId?: string;
+export const AUDIT_ACTIONS = [
+  "USER_CREATED",
+  "USER_UPDATED",
+  "USER_DELETED",
+  "USER_LOGIN",
+  "USER_LOGOUT",
 
-  metadata?: Record<string, unknown>;
+  "ORGANIZATION_CREATED",
+  "ORGANIZATION_UPDATED",
+  "ORGANIZATION_SUSPENDED",
 
-  createdAt: Date;
-}
+  "JOB_CREATED",
+  "JOB_CANCELLED",
+  "JOB_RETRIED",
 
-const auditLogSchema = new Schema<IAuditLog>(
+  "WORKFLOW_CREATED",
+  "WORKFLOW_UPDATED",
+  "WORKFLOW_DELETED",
+
+  "SYSTEM_CONFIGURATION_UPDATED",
+  "PERMISSION_CHANGED",
+] as const;
+
+const auditLogSchema = new Schema(
   {
     organizationId: {
       type: Schema.Types.ObjectId,
       ref: "Organization",
-      index: true,
+      default: null,
     },
 
-    userId: {
+    actorId: {
       type: Schema.Types.ObjectId,
       ref: "User",
-      index: true,
+      default: null,
+    },
+
+    actorRole: {
+      type: String,
+      default: null,
     },
 
     action: {
       type: String,
+      enum: AUDIT_ACTIONS,
       required: true,
-      trim: true,
     },
 
-    resource: {
+    resourceType: {
       type: String,
-      trim: true,
+      required: true,
     },
 
     resourceId: {
       type: String,
-      trim: true,
+      default: null,
+    },
+
+    description: {
+      type: String,
+      required: true,
+      maxlength: 1000,
+    },
+
+    changes: {
+      before: {
+        type: Schema.Types.Mixed,
+        default: null,
+      },
+
+      after: {
+        type: Schema.Types.Mixed,
+        default: null,
+      },
     },
 
     metadata: {
-      type: Schema.Types.Mixed,
+      ipAddress: {
+        type: String,
+        default: null,
+      },
+
+      userAgent: {
+        type: String,
+        default: null,
+      },
+
+      requestId: {
+        type: String,
+        default: null,
+      },
     },
   },
   {
     timestamps: true,
+    versionKey: false,
   }
 );
 
-auditLogSchema.index({ createdAt: -1 });
+auditLogSchema.index({
+  organizationId: 1,
+  createdAt: -1,
+});
 
-export const AuditLog =
-  mongoose.model<IAuditLog>("AuditLog", auditLogSchema);
+auditLogSchema.index({
+  actorId: 1,
+  createdAt: -1,
+});
+
+auditLogSchema.index({
+  resourceType: 1,
+  resourceId: 1,
+  createdAt: -1,
+});
+
+auditLogSchema.index({
+  action: 1,
+  createdAt: -1,
+});
+
+export type AuditLog = InferSchemaType<
+  typeof auditLogSchema
+>;
+
+export const AuditLogModel = model(
+  "AuditLog",
+  auditLogSchema
+);

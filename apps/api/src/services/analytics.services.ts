@@ -1,34 +1,83 @@
-import { jobRepository } from "../repositories/job.repository";
 
-export const getJobAnalyticsService = async () => {
-  const totalJobs = await jobRepository.count();
+import { jobRepository } from "../repositories/job.repository.js";
+import { executionRepository } from "../repositories/execution.repository.js";
+import { organizationRepository } from "../repositories/organization.repository.js";
 
-  return {
-    totalJobs,
-    completedJobs: 0,
-    failedJobs: 0,
-    pendingJobs: 0,
-    runningJobs: 0,
-    successRate: 0,
-  };
-};
+export class AnalyticsService {
+  async getJobStatistics(organizationId: string) {
+    const [statuses, total] = await Promise.all([
+      jobRepository.countByStatus(organizationId),
+      jobRepository.countTotal(organizationId),
+    ]);
 
-export const getUsageAnalyticsService = async () => {
-  const totalJobs = await jobRepository.count();
+    return {
+      total,
+      statuses: Object.fromEntries(
+        statuses.map((item) => [
+          item._id,
+          item.count,
+        ])
+      ),
+    };
+  }
 
-  return {
-    totalRequests: 0,
-    totalJobs,
-    computeUsage: 0,
-    storageUsage: 0,
-  };
-};
+  async getExecutionStatistics(
+    organizationId: string
+  ) {
+    const statuses =
+      await executionRepository.countByStatus(
+        organizationId
+      );
 
-export const getPerformanceAnalyticsService = async () => {
-  return {
-    averageExecutionTime: 0,
-    averageQueueTime: 0,
-    throughput: 0,
-    errorRate: 0,
-  };
-};
+    return {
+      statuses: Object.fromEntries(
+        statuses.map((item) => [
+          item._id,
+          item.count,
+        ])
+      ),
+    };
+  }
+
+  async getOrganizationUsage(
+    organizationId: string
+  ) {
+    const organization =
+      await organizationRepository.findById(
+        organizationId
+      );
+
+    if (!organization) {
+      throw new Error("Organization not found");
+    }
+
+    return {
+      plan: organization.plan,
+      limits: organization.limits,
+      usage: organization.usage,
+    };
+  }
+
+  async getDashboardAnalytics(
+    organizationId: string
+  ) {
+    const [
+      jobs,
+      executions,
+      usage,
+    ] = await Promise.all([
+      this.getJobStatistics(organizationId),
+      this.getExecutionStatistics(organizationId),
+      this.getOrganizationUsage(organizationId),
+    ]);
+
+    return {
+      jobs,
+      executions,
+      usage,
+      generatedAt: new Date().toISOString(),
+    };
+  }
+}
+
+export const analyticsService = new AnalyticsService();

@@ -1,20 +1,20 @@
+
 import { Router } from "express";
+import { adminController } from "../controllers/admin.controller.js";
+import { authenticate } from "../middleware/auth.middleware.js";
+import { authorize as authorizeRoles } from "../middleware/rbac.middleware.js";
 
-import {
-  getSystemOverview,
-  getSystemUsers,
-  getSystemOrganizations,
-} from "../controllers/admin.controller";
+const router: Router = Router();
 
-const router = Router();
+router.use(authenticate);
+router.use(authorizeRoles("SUPER_ADMIN"));
 
-router.get("/overview", getSystemOverview);
+router.get("/dashboard", adminController.dashboard);
 
-router.get("/users", getSystemUsers);
+router.get("/users", adminController.users);
 
-router.get(
-  "/organizations",
-  getSystemOrganizations,
-);
+router.get("/organizations", adminController.organizations);
+
+// router.get("/statistics", adminController.statistics);
 
 export default router;

@@ -1,89 +1,63 @@
-import { Request, Response, NextFunction } from "express";
 
-export const register = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+import type { Request, Response, NextFunction } from "express";
+import { authService } from "../services/auth.services.js";
+
+export class AuthController {
+  async register(req: Request, res: Response, next: NextFunction) {
     try {
-        const userData = req.body;
+      const result = await authService.register(req.body);
 
-        res.status(201).json({
-            success: true,
-            message: "User registered successfully",
-            data: userData,
-        });
+      res.status(201).json({
+        success: true,
+        message: "Registration successful",
+        data: result,
+      });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
 
-
-export const login = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+  async login(req: Request, res: Response, next: NextFunction) {
     try {
-        res.status(200).json({
-            success: true,
-            message: "Login successfully",
-            data: {
-                accessToken: null,
-                user: null,
-            },
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+      const result = await authService.login(req.body);
 
-export const logout = async (
-    _req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+      res.status(200).json({
+        success: true,
+        message: "Login successful",
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async refresh(req: Request, res: Response, next: NextFunction) {
     try {
-        res.status(200).json({
-            success: true,
-            message: "Logout successfully",
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+      const token = req.body.refreshToken;
 
-export const getCurrentUser = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+      const result = await authService.refresh(token);
+
+      res.status(200).json({
+        success: true,
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async logout(req: Request, res: Response, next: NextFunction) {
     try {
-        res.status(200),json({
-            success: true,
-            message: "Current user retrieved successfully",
-            data: req.user ?? null,
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+      const result = await authService.logout(req.user!.id);
 
-
-export const refreshToken =  async (
-    _req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
-    try {
-        res.status(200).json({
-            success: true,
-            message: "Token refreshed successfully",
-            data: {
-                accessToken: null,
-            },
-        });
+      res.status(200).json({
+        success: true,
+        ...result,
+      });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
+}
+
+export const authController = new AuthController();

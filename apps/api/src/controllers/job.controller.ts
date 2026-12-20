@@ -1,157 +1,92 @@
-import type { Request, Response, NextFunction } from 'express';
+import type { Request, Response, NextFunction } from "express";
+import { jobService } from "../services/job.services.js";
 
-
-export const createJob = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
-     try {
-        //Business logic will be handled by job.service.ts
-        const jobData = req.body;
-        res.status(201).json({
-            success: true,
-            message: "Job created successfully",
-            data: jobData,
-        });
-     } catch (error) {
-        next(error);
-     }
-};
-
-
-export const getJob = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+export class JobController {
+  async create(req: Request, res: Response, next: NextFunction) {
     try {
-        const { page = 1, limit = 10, status } = req.body;
+      const result = await jobService.createJob({
+        ...req.body,
+        organizationId: req.user!.organizationId as string,   // FIX
+        createdBy: req.user!.id,                               // FIX
+      });
 
-        res.status(200).json({
+      res.status(201).json({
         success: true,
-        message: "Jobs retrieved successfullly",
-        data: {
-            jobs: [],
-            pagination: {
-                page: Number(page),
-                limit: Number(limit),
-                total: 0,
-                pages: 0,
-            },
-            filters: {
-                status: status ?? null,
-            },
-            },
-        }),
+        message: "Job submitted",
+        data: result,
+      });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
 
-
-export const getJobById = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+  async getOne(req: Request, res: Response, next: NextFunction) {
     try {
-        const { id } = req.params;
+      const result = await jobService.getJob(
+        req.params.id as string,                               // FIX
+        req.user!.organizationId as string                     // FIX
+      );
 
-        res.status(200).json({
-            success: true,
-            message: "Job retrieved successfully",
-            data: {
-                id,
-
-            },
-        });
+      res.json({ success: true, data: result });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
 
-export const getJobStatus = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+  async getAll(req: Request, res: Response, next: NextFunction) {
     try {
-        const { id } = req.params;
+      const result = await jobService.getJobs({
+        organizationId: req.user!.organizationId as string,    // FIX
+        page: Number(req.query.page) || 1,
+        limit: Number(req.query.limit) || 20,
+        status: req.query.status as string,
+        priority: req.query.priority as string,
+        search: req.query.search as string,
+      });
 
-        res.status(200).json({
-            success: true,
-            message: "Job retrieved successfully",
-            data: {
-                id,
-                status: "pending",
-            },
-        });
+      res.json({ success: true, data: result });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
 
-
-export const cancelJob = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+  async cancel(req: Request, res: Response, next: NextFunction) {
     try {
-        const { id } = req.params;
-        
-        res.status(200).json({
-            succes: true,
-            message: "Job cancellation requested",
-            data: {
-                id,
-                status: "cancelling",
-            },
-        });
-    } catch (error) {
-        next(error);
-    }
-};
+      const result = await jobService.cancelJob(
+        req.params.id as string,                               // FIX
+        req.user!.organizationId as string                     // FIX
+      );
 
-export const retryJob = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<void> => {
+      res.json({ success: true, data: result });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async retry(req: Request, res: Response, next: NextFunction) {
     try {
-        const { id } = req.params;
+      const result = await jobService.retryJob(
+        req.params.id as string,                               // FIX
+        req.user!.organizationId as string                     // FIX
+      );
 
-        res.status(200).json({
-            success: true,
-            message: "Job retry requested",
-            data: {
-                id,
-                status: "queued",
-            },
-        });
+      res.json({ success: true, data: result });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
 
-
-export const deleteJob = async (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-): Promise<voide> => {
+  async statistics(req: Request, res: Response, next: NextFunction) {
     try {
-        const { id } = req.params;
+      const result = await jobService.getJobStatistics(
+        req.user!.organizationId as string                     // FIX
+      );
 
-        res.status(200).json({
-            success: true,
-            message: "Job deleted successfully",
-            data: {
-                id,
-            },
-        });
+      res.json({ success: true, data: result });
     } catch (error) {
-        next(error);
+      next(error);
     }
-};
+  }
+}
+
+export const jobController = new JobController();

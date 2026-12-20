@@ -1,29 +1,47 @@
-import dotenv from "dotenv";
 
-dotenv.config();
+import "dotenv/config";
+import { z } from "zod";
 
-const getEnv = (key: string): string => {
-  const value = process.env[key];
+const envSchema = z.object({
+  NODE_ENV: z
+    .enum(["development", "production", "test"])
+    .default("development"),
 
-  if (!value) {
-    throw new Error(`Missing required environment variable: ${key}`);
-  }
+  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 
-  return value;
-};
+  API_PREFIX: z.string().default("/api/v1"),
 
-export const env = {
-  nodeEnv: process.env.NODE_ENV || "development",
+  CLIENT_URL: z.string().url(),
 
-  port: Number(process.env.PORT || 3000),
+  MONGODB_URI: z.string().min(1, "MongoDB URI is required"),
 
-  mongoUri: getEnv("MONGO_URI"),
+  REDIS_HOST: z.string().default("127.0.0.1"),
 
-  redisUrl: getEnv("REDIS_URL"),
+  REDIS_PORT: z.coerce.number().int().min(1).max(65535).default(6379),
 
-  jwtSecret: getEnv("JWT_SECRET"),
+  REDIS_PASSWORD: z.string().optional(),
 
-  jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
+  JWT_ACCESS_SECRET: z.string().min(32),
 
-  corsOrigin: getEnv("CORS_ORIGIN"),
-};
+  JWT_REFRESH_SECRET: z.string().min(32),
+
+  JWT_ACCESS_EXPIRES_IN: z.string().default("15m"),
+
+  JWT_REFRESH_EXPIRES_IN: z.string().default("7d"),
+});
+
+const parsedEnv = envSchema.safeParse(process.env);
+
+if (!parsedEnv.success) {
+  console.error("❌ Invalid environment configuration:");
+
+  console.error(
+    z.prettifyError(parsedEnv.error)
+  );
+
+  process.exit(1);
+}
+
+export const env = Object.freeze(parsedEnv.data);
+
+export type Env = typeof env;

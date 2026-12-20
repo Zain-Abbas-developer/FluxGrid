@@ -1,56 +1,106 @@
-import { userRepository } from "../repositories/user.repository";
 
-export const createUserService = async (data: {
-  name: string;
-  email: string;
-  password: string;
-  role?: string;
-}) => {
-  const existingUser = await userRepository.findByEmail(data.email);
+import { userRepository } from "../repositories/user.repository.js";
+import { AppError } from "../errors/AppError.js";
+import { ERROR_CODES } from "../errors/error.code.js";
 
-  if (existingUser) {
-    throw new Error("User with this email already exists");
+export class UserService {
+  async getProfile(userId: string) {
+    const user = await userRepository.findById(userId);
+
+    if (!user) {
+      throw new AppError(
+        "User not found",
+        404,
+        ERROR_CODES.NOT_FOUND
+      );
+    }
+
+    return user;
   }
 
-  return userRepository.create(data);
-};
-
-export const getUsersService = async (options: {
-  page?: number;
-  limit?: number;
-}) => {
-  return userRepository.findMany(options);
-};
-
-export const getUserByIdService = async (id: string) => {
-  const user = await userRepository.findById(id);
-
-  if (!user) {
-    throw new Error("User not found");
+  async getUsers(options: {
+    organizationId?: string;
+    page?: number;
+    limit?: number;
+    role?: string;
+    status?: string;
+    search?: string;
+  }) {
+    return userRepository.findAll(options);
   }
 
-  return user;
-};
+  async updateProfile(
+    userId: string,
+    data: {
+      name?: string;
+      avatar?: string | null;
+    }
+  ) {
+    const user = await userRepository.updateById(
+      userId,
+      data
+    );
 
-export const updateUserService = async (
-  id: string,
-  data: Record<string, unknown>,
-) => {
-  const user = await userRepository.findById(id);
+    if (!user) {
+      throw new AppError(
+        "User not found",
+        404,
+        ERROR_CODES.NOT_FOUND
+      );
+    }
 
-  if (!user) {
-    throw new Error("User not found");
+    return user;
   }
 
-  return userRepository.updateById(id, data);
-};
+  async updateUserStatus(
+    userId: string,
+    status: "ACTIVE" | "SUSPENDED" | "DISABLED"
+  ) {
+    const user = await userRepository.updateById(
+      userId,
+      { status }
+    );
 
-export const deleteUserService = async (id: string) => {
-  const user = await userRepository.findById(id);
+    if (!user) {
+      throw new AppError(
+        "User not found",
+        404,
+        ERROR_CODES.NOT_FOUND
+      );
+    }
 
-  if (!user) {
-    throw new Error("User not found");
+    await userRepository.incrementTokenVersion(userId);
+
+    return user;
   }
 
-  return userRepository.deleteById(id);
-};
+  async deleteUser(userId: string) {
+    const user = await userRepository.deleteById(userId);
+
+    if (!user) {
+      throw new AppError(
+        "User not found",
+        404,
+        ERROR_CODES.NOT_FOUND
+      );
+    }
+
+    return {
+      message: "User deleted successfully",
+    };
+  }
+
+  async getOrganizationUsers(
+    organizationId: string,
+    page = 1,
+    limit = 20
+  ) {
+    return userRepository.findAll({
+      organizationId,
+      page,
+      limit,
+    });
+  }
+}
+
+export const userService = new UserService();
