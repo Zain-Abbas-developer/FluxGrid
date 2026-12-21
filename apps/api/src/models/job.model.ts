@@ -51,6 +51,14 @@ const jobSchema = new Schema(
       maxlength: 200,
     },
 
+    type: {
+      type: String,
+      required: true,
+      default: "compute",
+      lowercase: true,
+      trim: true,
+    },
+
     description: {
       type: String,
       default: "",
@@ -60,7 +68,8 @@ const jobSchema = new Schema(
     queueName: {
       type: String,
       required: true,
-      default: "default",
+      default: "compute",
+      enum: ["email", "report", "data", "compute"],
     },
 
     status: {
@@ -88,21 +97,9 @@ const jobSchema = new Schema(
     },
 
     error: {
-      code: {
-        type: String,
-        default: null,
-      },
-
-      message: {
-        type: String,
-        default: null,
-      },
-
-      stack: {
-        type: String,
-        default: null,
-        select: false,
-      },
+      code: { type: String, default: null },
+      message: { type: String, default: null },
+      stack: { type: String, default: null, select: false },
     },
 
     attempts: {
@@ -113,14 +110,14 @@ const jobSchema = new Schema(
 
     maxAttempts: {
       type: Number,
-      default: 3,
+      default: 4,
       min: 1,
       max: 20,
     },
 
     timeoutMs: {
       type: Number,
-      default: 300000,
+      default: 60000,
       min: 1000,
     },
 
@@ -197,4 +194,7 @@ jobSchema.index(
 
 export type Job = InferSchemaType<typeof jobSchema>;
 
-export const JobModel = model<Job>("Job", jobSchema);
+export const JobModel = model<Job>(
+  "Job",
+  jobSchema
+);

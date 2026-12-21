@@ -1,29 +1,23 @@
+
 import { Worker } from "bullmq";
+
 import { redis } from "../config/redis.js";
+
 import { processEmailJob } from "../processors/email.processor.js";
+
+import { attachWorkerEvents } from "./dead-letter.js";
 
 export const emailWorker = new Worker(
   "email",
   processEmailJob,
   {
     connection: redis,
-    concurrency: 5,
+    concurrency: Number(
+      process.env.EMAIL_CONCURRENCY || 5
+    ),
   }
 );
 
-emailWorker.on("completed", (job) => {
-  console.log(`Email worker completed job: ${job.id}`);
-});
+attachWorkerEvents(emailWorker, "email");
 
-emailWorker.on("failed", (job, error) => {
-  console.error(
-    `Email job ${job?.id} failed:`,
-    error.message
-  );
-});
-
-emailWorker.on("error", (error) => {
-  console.error("Email worker error:", error);
-});
-
-console.log("Email worker started");
+console.log("Email worker registered");

@@ -1,34 +1,96 @@
-import { connectDatabase } from "./config/database.js";
-import { emailWorker } from "./workers/email.worker.js";
-import { computeWorker } from "./workers/compute.worker.js";
+
+import "dotenv/config";
+
+import {
+  connectDatabase,
+  disconnectDatabase,
+} from "./config/database.js";
+
+import { redis } from "./config/redis.js";
+
+import {
+  computeWorker,
+  emailWorker,
+  reportWorker,
+  dataWorker,
+  deadLetterQueue,
+} from "./workers/index.js";
+
+const workers = [
+  computeWorker,
+  emailWorker,
+  reportWorker,
+  dataWorker,
+];
 
 async function startWorker() {
   try {
     await connectDatabase();
 
-    console.log("FluxGrid Worker started");
-    console.log("Email worker is listening...");
-    console.log("Compute worker is listening...");
+    await redis.ping();
+
+    console.log("--------------------------------");
+    console.log("FluxGrid Worker Started");
+    console.log("--------------------------------");
+
+    console.log("Compute Worker: Ready");
+    console.log("Email Worker: Ready");
+    console.log("Report Worker: Ready");
+    console.log("Data Worker: Ready");
+    console.log("Dead Letter Queue: Ready");
+
+    console.log("--------------------------------");
   } catch (error) {
-    console.error("Failed to start worker:", error);
-    process.exit(1);
+    console.error(
+      "Worker startup failed:",
+      error
+    );
+
+    await shutdown("startup_failure");
+
+    process.exitCode = 1;
   }
 }
 
-await startWorker();
+let shuttingDown = false;
 
 async function shutdown(signal: string) {
-  console.log(`${signal} received. Shutting down workers...`);
+  if (shuttingDown) return;
 
-  await Promise.all([
-    emailWorker.close(),
-    computeWorker.close(),
-  ]);
+  shuttingDown = true;
 
-  console.log("Workers shutdown complete");
+  console.log(
+    `${signal} received. Shutting down FluxGrid workers...`
+  );
 
-  process.exit(0);
+  try {
+    await Promise.all(
+      workers.map((worker) => worker.close())
+    );
+
+    await deadLetterQueue.close();
+
+    await redis.quit();
+
+    await disconnectDatabase();
+
+    console.log("Worker shutdown completed");
+  } catch (error) {
+    console.error(
+      "Worker shutdown error:",
+      error
+    );
+
+    process.exitCode = 1;
+  }
 }
 
-process.on("SIGTERM", () => shutdown("SIGTERM"));
-process.on("SIGINT", () => shutdown("SIGINT"));
+process.once("SIGTERM", () => {
+  void shutdown("SIGTERM");
+});
+
+process.once("SIGINT", () => {
+  void shutdown("SIGINT");
+});
+
+await startWorker();

@@ -1,15 +1,30 @@
 import { Job, JobModel } from "../models/job.model.js";
 import type { Types } from "mongoose";
 
+export type QueueName =
+  | "compute"
+  | "data"
+  | "email"
+  | "report";
+
+
+export type JobPriority = 
+ | "LOW"
+ | "NORMAL"
+ | "HIGH"
+ | "CRITICAL";
+
+
 export interface CreateJobData {
   organizationId: Types.ObjectId | string;
   createdBy: Types.ObjectId | string;
   workflowId?: Types.ObjectId | string | null;
   name: string;
+  type: string;
   description?: string;
-  queueName?: string;
+  queueName?: QueueName;
   status?: Job["status"];
-  priority?: Job["priority"];
+  priority?: JobPriority;
   payload: Job["payload"];
   maxAttempts?: number;
   timeoutMs?: number;
@@ -19,7 +34,10 @@ export interface CreateJobData {
 
 export class JobRepository {
   async create(data: CreateJobData) {
-    return JobModel.create(data as any);              // FIX: cast (TS2769)
+    return JobModel.create({
+      ...data,
+      queueName: data.queueName ?? "compute",
+    });              // FIX: cast (TS2769)
   }
 
   async findById(id: string) {
@@ -265,6 +283,39 @@ export class JobRepository {
       organizationId,
     });
   }
+
+  async prepareManualRetry(
+  id: string,
+  organizationId: string
+) {
+  return JobModel.findOneAndUpdate(
+    {
+      _id: id,
+      organizationId,
+      status: "FAILED",
+    },
+    {
+      $set: {
+        status: "RETRYING",
+        attempts: 0,
+        error: {
+          code: null,
+          message: null,
+          stack: null,
+        },
+        startedAt: null,
+        completedAt: null,
+        workerId: null,
+      },
+    },
+    {
+      new: true,
+      runValidators: true,
+    }
+  );
+}
+
+
 }
 
 export const jobRepository = new JobRepository();

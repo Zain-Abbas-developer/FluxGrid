@@ -1,14 +1,20 @@
+
 import mongoose from "mongoose";
 
-declare const process: {
-  env: Record<string, string | undefined>;
-};
-
 export async function connectDatabase() {
-  const uri =
-    process.env.MONGO_URI || "mongodb://localhost:27017/fluxgrid";
+  const uri = process.env.MONGO_URI;
+
+  if (!uri) {
+    throw new Error("MONGO_URI is not configured");
+  }
 
   await mongoose.connect(uri);
 
   console.log("Worker MongoDB connected");
+}
+
+export async function disconnectDatabase() {
+  await mongoose.disconnect();
+
+  console.log("Worker MongoDB disconnected");
 }

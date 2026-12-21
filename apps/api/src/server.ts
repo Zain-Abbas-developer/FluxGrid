@@ -9,6 +9,16 @@ import {
   disconnectDatabase,
 } from "./config/database.js";
 
+import { 
+  configureJobDispatcher
+} from "./services/job.services.js";
+import { 
+  dispatchFluxJob 
+} from './queues/job.dispatcher.js';
+import {
+  closeJobQueues
+} from './queues/job.dispatcher.js';
+
 import {
   connectRedis,
   disconnectRedis,
@@ -27,6 +37,8 @@ const startServer = async (): Promise<void> => {
     await connectDatabase();
 
     await connectRedis();
+
+    configureJobDispatcher(dispatchFluxJob);
 
     await new Promise<void>((resolve, reject) => {
       server.once("error", reject);
@@ -68,6 +80,7 @@ const shutdown = async (signal: string): Promise<void> => {
       });
     }
 
+    await closeJobQueues();
     await disconnectRedis();
     await disconnectDatabase();
 

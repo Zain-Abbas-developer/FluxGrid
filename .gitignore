@@ -103,4 +103,4 @@ credentials/
 # ================================
 # OS / Editor Metadata
 # ================================
-.history/
+.history/.env
