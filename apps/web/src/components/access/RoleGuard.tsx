@@ -1,12 +1,15 @@
-import { Navigate, Outlet } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import type { UserRole } from '../../config/roles';
 
 interface RoleGuardProps {
   allowedRoles: UserRole[];
+  children?: ReactNode;
+  // fallback?: ReactNode;
 }
 
-const RoleGuard = ({ allowedRoles }: RoleGuardProps) => {
+export function RoleGuard({ allowedRoles, children }: RoleGuardProps) {
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -21,7 +24,7 @@ const RoleGuard = ({ allowedRoles }: RoleGuardProps) => {
     return <Navigate to="/access-denied" replace />;
   }
 
-  return <Outlet />;
+  return <>{children}</>;
 };
 
 export default RoleGuard;

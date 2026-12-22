@@ -1,5 +1,10 @@
 import { BookOpen, Clock, Zap } from 'lucide-react';
 
+type NavLink = {
+  label: string;
+  href: string;
+};
+
 const FOOTER_COLUMNS: { title: string; links: NavLink[] }[] = [
   {
     title: 'Platform',

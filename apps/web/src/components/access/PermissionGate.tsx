@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import type { Permission } from '../../config/permissions';
+import type { Permission } from '../../config/permission';
 
 interface PermissionGateProps {
   permission: Permission | Permission[];

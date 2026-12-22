@@ -44,7 +44,9 @@ const formatSegment = (segment: string): string =>
     .replace(/\b\w/g, (character) => character.toUpperCase());
 
 interface BreadcrumbItem {
+  id?: string;
   label: string;
+  // href?: string;
   path: string;
 }
 
@@ -173,7 +175,7 @@ const DashboardLayout = (): React.ReactElement => {
                 const isLast = index === breadcrumbs.length - 1;
 
                 return (
-                  <React.Fragment key={breadcrumb.id}>
+                  <React.Fragment key={breadcrumb.path ?? breadcrumb.label}>
                     {index > 0 && (
                       <ChevronRight
                         aria-hidden="true"

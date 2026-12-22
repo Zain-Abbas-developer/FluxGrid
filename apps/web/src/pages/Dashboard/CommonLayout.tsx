@@ -1,6 +1,7 @@
-import React from 'react';
+
 import type { ReactElement } from 'react';
 import { PlusCircle, Briefcase } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 // Components import
 import Navbar from '../../components/layout/Navbar';
@@ -8,6 +9,7 @@ import Sidebar from '../../components/layout/Sidebar';
 import Footer from '../../components/layout/Footer';
 
 export default function DashboardPage(): ReactElement {
+  const { user } = useAuth();
   // Mock data for metrics
   const metrics = [
     { label: 'Total Jobs', value: '124,592', trend: '+12.5%', isUp: true },
@@ -24,7 +26,7 @@ export default function DashboardPage(): ReactElement {
       {/* 2. Middle Section (Sidebar + Main Content) */}
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
-        <Sidebar />
+        <Sidebar role={user?.role ?? "USER"} />
 
         {/* Main Content Area */}
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">

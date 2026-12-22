@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 import { Moon, Sun, Clock, RefreshCw, CheckCircle2, LogOut } from 'lucide-react';
 

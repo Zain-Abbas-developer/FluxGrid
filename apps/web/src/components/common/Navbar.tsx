@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight, Menu, Moon, Sun, X, Zap } from 'lucide-react';
+import type { Theme } from '../../context/ThemeContext';
+
+type NavLink = {
+  label: string;
+  href: string;
+};
 
 const NAV_LINKS: NavLink[] = [
   { label: 'Features', href: '/features' },

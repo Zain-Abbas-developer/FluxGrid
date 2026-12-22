@@ -4,7 +4,7 @@ import LoginPage from '../pages/Auth/Login.tsx';
 import RegisterPage from '../pages/Auth/Register.tsx';
 import ForgotPasswordPage from '../pages/Auth/ForgotPassword.tsx';
 import ResetPasswordPage from '../pages/Auth/ResetPassword.tsx';
-import VerifyEmailPage from '../pages/Auth/Emailverification.tsx';
+import VerifyEmailPage from '../pages/Auth/EmailVerification.tsx';
 import MfaPage from '../pages/Auth/Multi-factor.tsx';
 
 const AuthRoutes = {
