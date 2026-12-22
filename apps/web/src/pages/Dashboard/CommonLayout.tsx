@@ -1,4 +1,3 @@
-
 import type { ReactElement } from 'react';
 import { PlusCircle, Briefcase } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -26,7 +25,7 @@ export default function DashboardPage(): ReactElement {
       {/* 2. Middle Section (Sidebar + Main Content) */}
       <div className="flex flex-1 overflow-hidden">
         {/* Sidebar */}
-        <Sidebar role={user?.role ?? "USER"} />
+        <Sidebar role={user?.role ?? 'USER'} />
 
         {/* Main Content Area */}
         <main className="flex-1 overflow-y-auto p-6 lg:p-8">
