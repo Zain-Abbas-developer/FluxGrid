@@ -1,13 +1,5 @@
-import React, { useState } from "react";
-import {
-  Search,
-  ChevronDown,
-  ScrollText,
-  Download,
-  Eye,
-  Loader2,
-  ShieldAlert,
-} from "lucide-react";
+import React, { useState } from 'react';
+import { Search, ChevronDown, ScrollText, Download, Eye, Loader2, ShieldAlert } from 'lucide-react';
 
 // Types
 interface AuditLog {
@@ -17,46 +9,46 @@ interface AuditLog {
   action: string;
   resource: string;
   organization: string;
-  result: "Success" | "Denied";
+  result: 'Success' | 'Denied';
 }
 
 // Mock Data
 const initialLogs: AuditLog[] = [
   {
-    id: "log-1",
-    timestamp: "2023-10-24 10:45:12",
-    actor: "Admin",
-    action: "Role changed",
-    resource: "User",
-    organization: "Alpha",
-    result: "Success",
+    id: 'log-1',
+    timestamp: '2023-10-24 10:45:12',
+    actor: 'Admin',
+    action: 'Role changed',
+    resource: 'User',
+    organization: 'Alpha',
+    result: 'Success',
   },
   {
-    id: "log-2",
-    timestamp: "2023-10-24 09:30:00",
-    actor: "Admin",
-    action: "Key revoked",
-    resource: "API Key",
-    organization: "Beta",
-    result: "Success",
+    id: 'log-2',
+    timestamp: '2023-10-24 09:30:00',
+    actor: 'Admin',
+    action: 'Key revoked',
+    resource: 'API Key',
+    organization: 'Beta',
+    result: 'Success',
   },
   {
-    id: "log-3",
-    timestamp: "2023-10-24 08:15:30",
-    actor: "User",
-    action: "Login failed",
-    resource: "Account",
-    organization: "Alpha",
-    result: "Denied",
+    id: 'log-3',
+    timestamp: '2023-10-24 08:15:30',
+    actor: 'User',
+    action: 'Login failed',
+    resource: 'Account',
+    organization: 'Alpha',
+    result: 'Denied',
   },
   {
-    id: "log-4",
-    timestamp: "2023-10-23 16:20:00",
-    actor: "Admin",
-    action: "Login failed",
-    resource: "Account",
-    organization: "Beta",
-    result: "Denied",
+    id: 'log-4',
+    timestamp: '2023-10-23 16:20:00',
+    actor: 'Admin',
+    action: 'Login failed',
+    resource: 'Account',
+    organization: 'Beta',
+    result: 'Denied',
   },
 ];
 
@@ -66,11 +58,11 @@ export default function AuditLogs(): React.ReactElement {
   const [selectedLogId, setSelectedLogId] = useState<string | null>(null);
 
   // Filter State
-  const [searchQuery, setSearchQuery] = useState("");
-  const [actorFilter, setActorFilter] = useState("All");
-  const [actionFilter, setActionFilter] = useState("All");
-  const [dateFilter, setDateFilter] = useState("All");
-  
+  const [searchQuery, setSearchQuery] = useState('');
+  const [actorFilter, setActorFilter] = useState('All');
+  const [actionFilter, setActionFilter] = useState('All');
+  const [dateFilter, setDateFilter] = useState('All');
+
   // UI State
   const [isExporting, setIsExporting] = useState(false);
 
@@ -83,13 +75,13 @@ export default function AuditLogs(): React.ReactElement {
       log.resource.toLowerCase().includes(searchQuery.toLowerCase()) ||
       log.organization.toLowerCase().includes(searchQuery.toLowerCase());
 
-    const matchesActor = actorFilter === "All" || log.actor === actorFilter;
-    const matchesAction = actionFilter === "All" || log.action === actionFilter;
-    
+    const matchesActor = actorFilter === 'All' || log.actor === actorFilter;
+    const matchesAction = actionFilter === 'All' || log.action === actionFilter;
+
     // Mock date filter logic (just checking the date string prefix for this example)
     let matchesDate = true;
-    if (dateFilter === "Today") matchesDate = log.timestamp.startsWith("2023-10-24");
-    else if (dateFilter === "Yesterday") matchesDate = log.timestamp.startsWith("2023-10-23");
+    if (dateFilter === 'Today') matchesDate = log.timestamp.startsWith('2023-10-24');
+    else if (dateFilter === 'Yesterday') matchesDate = log.timestamp.startsWith('2023-10-23');
 
     return matchesSearch && matchesActor && matchesAction && matchesDate;
   });
@@ -101,7 +93,6 @@ export default function AuditLogs(): React.ReactElement {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -136,7 +127,10 @@ export default function AuditLogs(): React.ReactElement {
               <option value="Admin">Admin</option>
               <option value="User">User</option>
             </select>
-            <ChevronDown size={15} className="pointer-events-none absolute right-3 top-2.5 text-slate-400" />
+            <ChevronDown
+              size={15}
+              className="pointer-events-none absolute right-3 top-2.5 text-slate-400"
+            />
           </div>
 
           {/* Action Filter */}
@@ -151,7 +145,10 @@ export default function AuditLogs(): React.ReactElement {
               <option value="Key revoked">Key revoked</option>
               <option value="Login failed">Login failed</option>
             </select>
-            <ChevronDown size={15} className="pointer-events-none absolute right-3 top-2.5 text-slate-400" />
+            <ChevronDown
+              size={15}
+              className="pointer-events-none absolute right-3 top-2.5 text-slate-400"
+            />
           </div>
 
           {/* Date Range Filter */}
@@ -165,7 +162,10 @@ export default function AuditLogs(): React.ReactElement {
               <option value="Today">Today</option>
               <option value="Yesterday">Yesterday</option>
             </select>
-            <ChevronDown size={15} className="pointer-events-none absolute right-3 top-2.5 text-slate-400" />
+            <ChevronDown
+              size={15}
+              className="pointer-events-none absolute right-3 top-2.5 text-slate-400"
+            />
           </div>
         </div>
       </div>
@@ -176,21 +176,16 @@ export default function AuditLogs(): React.ReactElement {
           <table className="w-full min-w-225 text-left">
             <thead className="bg-slate-50 dark:bg-slate-900/70">
               <tr>
-                {[
-                  "Timestamp",
-                  "Actor",
-                  "Action",
-                  "Resource",
-                  "Organization",
-                  "Result",
-                ].map((heading) => (
-                  <th
-                    key={heading}
-                    className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
-                  >
-                    {heading}
-                  </th>
-                ))}
+                {['Timestamp', 'Actor', 'Action', 'Resource', 'Organization', 'Result'].map(
+                  (heading) => (
+                    <th
+                      key={heading}
+                      className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+                    >
+                      {heading}
+                    </th>
+                  ),
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -201,8 +196,8 @@ export default function AuditLogs(): React.ReactElement {
                     onClick={() => setSelectedLogId(log.id)}
                     className={`cursor-pointer transition-colors ${
                       selectedLogId === log.id
-                        ? "bg-blue-50/60 dark:bg-blue-500/10"
-                        : "hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                        ? 'bg-blue-50/60 dark:bg-blue-500/10'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     }`}
                   >
                     <td className="px-5 py-4 font-mono text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
@@ -223,12 +218,12 @@ export default function AuditLogs(): React.ReactElement {
                     <td className="px-5 py-4">
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
-                          log.result === "Success"
-                            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                            : "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                          log.result === 'Success'
+                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                            : 'bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400'
                         }`}
                       >
-                        {log.result === "Success" ? null : <ShieldAlert size={12} />}
+                        {log.result === 'Success' ? null : <ShieldAlert size={12} />}
                         {log.result}
                       </span>
                     </td>
@@ -262,15 +257,10 @@ export default function AuditLogs(): React.ReactElement {
           disabled={isExporting}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:opacity-70 sm:w-auto dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
         >
-          {isExporting ? (
-            <Loader2 size={16} className="animate-spin" />
-          ) : (
-            <Download size={16} />
-          )}
-          {isExporting ? "Exporting..." : "[Export, if authorized]"}
+          {isExporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
+          {isExporting ? 'Exporting...' : '[Export, if authorized]'}
         </button>
       </div>
-
     </div>
   );
 }

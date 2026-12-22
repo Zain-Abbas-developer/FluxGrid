@@ -1,13 +1,12 @@
-
-import type { RequestHandler } from "express";
-import mongoose from "mongoose";
-import { redisConnection } from "../config/redis.js";
+import type { RequestHandler } from 'express';
+import mongoose from 'mongoose';
+import { redisConnection } from '../config/redis.js';
 
 export const liveness: RequestHandler = (_req, res) => {
   res.status(200).json({
     success: true,
-    status: "alive",
-    service: "fluxgrid-api",
+    status: 'alive',
+    service: 'fluxgrid-api',
     uptime: process.uptime(),
     timestamp: new Date().toISOString(),
   });
@@ -18,7 +17,7 @@ export const readiness: RequestHandler = async (_req, res) => {
   let redisConnected = false;
 
   try {
-    if (redisConnection.status === "ready") {
+    if (redisConnection.status === 'ready') {
       await redisConnection.ping();
       redisConnected = true;
     }
@@ -30,11 +29,11 @@ export const readiness: RequestHandler = async (_req, res) => {
 
   res.status(ready ? 200 : 503).json({
     success: ready,
-    status: ready ? "ready" : "not_ready",
+    status: ready ? 'ready' : 'not_ready',
 
     services: {
-      database: databaseConnected ? "connected" : "disconnected",
-      redis: redisConnected ? "connected" : "disconnected",
+      database: databaseConnected ? 'connected' : 'disconnected',
+      redis: redisConnected ? 'connected' : 'disconnected',
     },
 
     timestamp: new Date().toISOString(),

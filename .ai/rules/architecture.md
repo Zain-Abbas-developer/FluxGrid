@@ -1,4 +1,3 @@
-
 # FluxGrid Architecture Rules
 
 ## Architecture Principle
@@ -21,3 +20,4 @@ Service
 Repository
   ↓
 Model / Database
+```

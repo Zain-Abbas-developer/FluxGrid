@@ -1,6 +1,6 @@
-import { Queue } from "bullmq";
-import { redis } from "../config/redis.js";
+import { Queue } from 'bullmq';
+import { redis } from '../config/redis.js';
 
-export const computeQueue = new Queue("compute", {
+export const computeQueue = new Queue('compute', {
   connection: redis,
 });

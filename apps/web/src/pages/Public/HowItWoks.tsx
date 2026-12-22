@@ -1,5 +1,5 @@
-import React from "react";
-import type { ReactElement } from "react";
+import React from 'react';
+import type { ReactElement } from 'react';
 
 interface ProcessStep {
   id: string;
@@ -13,108 +13,83 @@ interface ProcessStep {
 
 const steps: ProcessStep[] = [
   {
-    id: "app",
-    step: "01",
-    title: "Your Application",
+    id: 'app',
+    step: '01',
+    title: 'Your Application',
     description:
-      "Your application sends a job request to FluxGrid through our secure and robust API.",
-    icon: "💻",
-    color: "blue",
+      'Your application sends a job request to FluxGrid through our secure and robust API.',
+    icon: '💻',
+    color: 'blue',
     capabilities: [
-      "Submit jobs via REST API",
-      "Any language or framework",
-      "Secure authentication",
+      'Submit jobs via REST API',
+      'Any language or framework',
+      'Secure authentication',
     ],
   },
   {
-    id: "api",
-    step: "02",
-    title: "FluxGrid API",
+    id: 'api',
+    step: '02',
+    title: 'FluxGrid API',
     description:
-      "The API validates, authenticates, and prepares the job before pushing it into the queue.",
-    icon: "🚪",
-    color: "purple",
-    capabilities: [
-      "Request validation",
-      "Rate limiting & Security",
-      "Job payload structuring",
-    ],
+      'The API validates, authenticates, and prepares the job before pushing it into the queue.',
+    icon: '🚪',
+    color: 'purple',
+    capabilities: ['Request validation', 'Rate limiting & Security', 'Job payload structuring'],
   },
   {
-    id: "queue",
-    step: "03",
-    title: "Redis / Queue",
+    id: 'queue',
+    step: '03',
+    title: 'Redis / Queue',
     description:
-      "Jobs are safely stored in a highly available Redis queue, waiting to be picked up by workers.",
-    icon: "🗄️",
-    color: "red",
-    capabilities: [
-      "High-throughput queuing",
-      "Job persistence",
-      "Priority & Delayed jobs",
-    ],
+      'Jobs are safely stored in a highly available Redis queue, waiting to be picked up by workers.',
+    icon: '🗄️',
+    color: 'red',
+    capabilities: ['High-throughput queuing', 'Job persistence', 'Priority & Delayed jobs'],
   },
   {
-    id: "workers",
-    step: "04",
-    title: "Node.js Workers",
+    id: 'workers',
+    step: '04',
+    title: 'Node.js Workers',
     description:
-      "Our scalable Node.js workers continuously pull jobs from the queue and orchestrate their execution.",
-    icon: "⚙️",
-    color: "emerald",
-    capabilities: [
-      "Horizontal auto-scaling",
-      "Concurrency management",
-      "Intelligent retries",
-    ],
+      'Our scalable Node.js workers continuously pull jobs from the queue and orchestrate their execution.',
+    icon: '⚙️',
+    color: 'emerald',
+    capabilities: ['Horizontal auto-scaling', 'Concurrency management', 'Intelligent retries'],
   },
   {
-    id: "compute",
-    step: "05",
-    title: "Python Compute",
+    id: 'compute',
+    step: '05',
+    title: 'Python Compute',
     description:
-      "For heavy computation or specific tasks, workers can optionally offload processing to Python environments.",
-    icon: "🐍",
-    color: "cyan",
-    capabilities: [
-      "Optional heavy lifting",
-      "Machine learning tasks",
-      "Data processing pipelines",
-    ],
+      'For heavy computation or specific tasks, workers can optionally offload processing to Python environments.',
+    icon: '🐍',
+    color: 'cyan',
+    capabilities: ['Optional heavy lifting', 'Machine learning tasks', 'Data processing pipelines'],
   },
   {
-    id: "db",
-    step: "06",
-    title: "MongoDB Records",
+    id: 'db',
+    step: '06',
+    title: 'MongoDB Records',
     description:
-      "Job states, results, and metadata are safely persisted in MongoDB for tracking and history.",
-    icon: "🗃️",
-    color: "orange",
-    capabilities: [
-      "Real-time status tracking",
-      "Historical job data",
-      "Result storage",
-    ],
+      'Job states, results, and metadata are safely persisted in MongoDB for tracking and history.',
+    icon: '🗃️',
+    color: 'orange',
+    capabilities: ['Real-time status tracking', 'Historical job data', 'Result storage'],
   },
 ];
 
 const colorStyles: Record<string, string> = {
-  blue: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-  purple:
-    "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20",
-  red: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
-  emerald:
-    "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-  cyan: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20",
-  orange:
-    "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
+  blue: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
+  purple: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
+  red: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20',
+  emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+  cyan: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
+  orange: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20',
 };
 
 export default function HowItWorksPage(): ReactElement {
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
-
       <main>
         {/* Hero Section */}
         <section className="relative px-6 pb-16 pt-24 sm:pt-32">
@@ -132,9 +107,8 @@ export default function HowItWorksPage(): ReactElement {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
-              A seamless, highly scalable pipeline designed to handle your
-              background jobs from submission to completion with complete
-              reliability.
+              A seamless, highly scalable pipeline designed to handle your background jobs from
+              submission to completion with complete reliability.
             </p>
 
             <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -158,9 +132,7 @@ export default function HowItWorksPage(): ReactElement {
         <section className="px-6 py-10">
           <div className="mx-auto max-w-6xl rounded-3xl border border-slate-200 bg-white/50 p-8 dark:border-slate-800 dark:bg-[#111827] sm:p-12">
             <div className="text-center mb-12">
-              <h2 className="text-2xl font-bold sm:text-3xl">
-                The Processing Pipeline
-              </h2>
+              <h2 className="text-2xl font-bold sm:text-3xl">The Processing Pipeline</h2>
               <p className="mt-2 text-slate-600 dark:text-slate-400">
                 Follow the journey of a job through our system.
               </p>
@@ -233,13 +205,10 @@ export default function HowItWorksPage(): ReactElement {
                 <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
                   Step by Step
                 </span>
-                <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-                  Inside the Engine
-                </h2>
+                <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Inside the Engine</h2>
               </div>
               <p className="max-w-md leading-7 text-slate-600 dark:text-slate-400">
-                Every component is designed to be fast, resilient, and
-                infinitely scalable.
+                Every component is designed to be fast, resilient, and infinitely scalable.
               </p>
             </div>
 
@@ -307,8 +276,7 @@ export default function HowItWorksPage(): ReactElement {
               </h2>
 
               <p className="mx-auto mt-5 max-w-xl leading-7 text-blue-100">
-                Start building scalable background job processing workflows
-                with FluxGrid.
+                Start building scalable background job processing workflows with FluxGrid.
               </p>
 
               <a
@@ -322,33 +290,20 @@ export default function HowItWorksPage(): ReactElement {
           </div>
         </section>
       </main>
-
-
     </div>
   );
 }
 
 /* --- Helper Components for the Flowchart --- */
 
-function FlowBox({
-  title,
-  icon,
-  color,
-}: {
-  title: string;
-  icon: string;
-  color: string;
-}) {
+function FlowBox({ title, icon, color }: { title: string; icon: string; color: string }) {
   const styles: Record<string, string> = {
-    blue: "border-blue-500/30 bg-blue-500/5 text-blue-600 dark:text-blue-400",
-    purple:
-      "border-purple-500/30 bg-purple-500/5 text-purple-600 dark:text-purple-400",
-    red: "border-red-500/30 bg-red-500/5 text-red-600 dark:text-red-400",
-    emerald:
-      "border-emerald-500/30 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400",
-    cyan: "border-cyan-500/30 bg-cyan-500/5 text-cyan-600 dark:text-cyan-400",
-    orange:
-      "border-orange-500/30 bg-orange-500/5 text-orange-600 dark:text-orange-400",
+    blue: 'border-blue-500/30 bg-blue-500/5 text-blue-600 dark:text-blue-400',
+    purple: 'border-purple-500/30 bg-purple-500/5 text-purple-600 dark:text-purple-400',
+    red: 'border-red-500/30 bg-red-500/5 text-red-600 dark:text-red-400',
+    emerald: 'border-emerald-500/30 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400',
+    cyan: 'border-cyan-500/30 bg-cyan-500/5 text-cyan-600 dark:text-cyan-400',
+    orange: 'border-orange-500/30 bg-orange-500/5 text-orange-600 dark:text-orange-400',
   };
 
   return (
@@ -356,23 +311,17 @@ function FlowBox({
       className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-4 w-40 h-24 shadow-sm dark:bg-opacity-20 backdrop-blur-sm transition-transform hover:scale-105 ${styles[color]}`}
     >
       <span className="text-2xl mb-1">{icon}</span>
-      <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
-        {title}
-      </span>
+      <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{title}</span>
     </div>
   );
 }
 
-function Arrow({
-  direction,
-}: {
-  direction: "right" | "down" | "down-left" | "down-right";
-}) {
+function Arrow({ direction }: { direction: 'right' | 'down' | 'down-left' | 'down-right' }) {
   const rotations = {
-    right: "rotate-0",
-    down: "rotate-90",
-    "down-left": "rotate-45",
-    "down-right": "rotate-[135deg]",
+    right: 'rotate-0',
+    down: 'rotate-90',
+    'down-left': 'rotate-45',
+    'down-right': 'rotate-[135deg]',
   };
 
   return (

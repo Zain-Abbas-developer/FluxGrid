@@ -1,4 +1,3 @@
-
 # FluxGrid Architecture Context
 
 ## Backend
@@ -20,3 +19,4 @@ src/
 ├── validators/
 ├── app.ts
 └── server.ts
+```

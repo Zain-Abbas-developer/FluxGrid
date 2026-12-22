@@ -28,7 +28,6 @@
 
 // export class OrganizationRepository {
 
-
 //   async findByIdForTenant(organizationId: string) {
 //     return OrganizationModel.findById(organizationId);
 //   }
@@ -43,7 +42,6 @@
 //       { new: true, runValidators: true }
 //     );
 //   }
-
 
 //   async create(data: CreateOrganizationData) {
 //     return OrganizationModel.create(data as any);
@@ -210,8 +208,7 @@
 // export const organizationRepository =
 //   new OrganizationRepository();
 
-
-import { OrganizationModel } from "../models/organization.model.js";
+import { OrganizationModel } from '../models/organization.model.js';
 
 export interface CreateOrganizationData {
   name: string;
@@ -271,14 +268,7 @@ export class OrganizationRepository {
     search?: string;
     organizationId?: string;
   }) {
-    const {
-      page = 1,
-      limit = 20,
-      status,
-      plan,
-      search,
-      organizationId,
-    } = options;
+    const { page = 1, limit = 20, status, plan, search, organizationId } = options;
 
     const filter: Record<string, unknown> = {};
 
@@ -287,8 +277,8 @@ export class OrganizationRepository {
     if (organizationId) filter._id = organizationId;
 
     if (search) {
-      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      filter.name = { $regex: escaped, $options: "i" };
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.name = { $regex: escaped, $options: 'i' };
     }
 
     const safePage = Math.max(page, 1);
@@ -317,7 +307,7 @@ export class OrganizationRepository {
     return OrganizationModel.findByIdAndUpdate(
       id,
       { $set: data },
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
   }
 
@@ -326,7 +316,7 @@ export class OrganizationRepository {
     return OrganizationModel.findByIdAndUpdate(
       id,
       { $set: data },
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
   }
 
@@ -340,7 +330,7 @@ export class OrganizationRepository {
       jobsToday?: number;
       activeJobs?: number;
       storageUsedMB?: number;
-    }
+    },
   ) {
     const increments: Record<string, number> = {};
 
@@ -350,32 +340,28 @@ export class OrganizationRepository {
       }
     }
 
-    return OrganizationModel.findByIdAndUpdate(
-      id,
-      { $inc: increments },
-      { new: true }
-    );
+    return OrganizationModel.findByIdAndUpdate(id, { $inc: increments }, { new: true });
   }
 
   async reserveJobSlot(organizationId: string) {
     return OrganizationModel.findOneAndUpdate(
       {
         _id: organizationId,
-        status: "ACTIVE",
+        status: 'ACTIVE',
         $expr: {
           $and: [
-            { $lt: ["$usage.jobsToday", "$limits.maxJobsPerDay"] },
-            { $lt: ["$usage.activeJobs", "$limits.maxConcurrentJobs"] },
+            { $lt: ['$usage.jobsToday', '$limits.maxJobsPerDay'] },
+            { $lt: ['$usage.activeJobs', '$limits.maxConcurrentJobs'] },
           ],
         },
       },
       {
         $inc: {
-          "usage.jobsToday": 1,
-          "usage.activeJobs": 1,
+          'usage.jobsToday': 1,
+          'usage.activeJobs': 1,
         },
       },
-      { new: true }
+      { new: true },
     );
   }
 
@@ -383,12 +369,12 @@ export class OrganizationRepository {
     return OrganizationModel.findOneAndUpdate(
       {
         _id: organizationId,
-        "usage.activeJobs": { $gt: 0 },
+        'usage.activeJobs': { $gt: 0 },
       },
       {
-        $inc: { "usage.activeJobs": -1 },
+        $inc: { 'usage.activeJobs': -1 },
       },
-      { new: true }
+      { new: true },
     );
   }
 

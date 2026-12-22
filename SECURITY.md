@@ -8,9 +8,9 @@ Security-related changes should be considered during architecture, development, 
 
 ## Supported Versions
 
-| Version | Supported |
-| ------- | --------- |
-| Latest | Yes |
+| Version        | Supported   |
+| -------------- | ----------- |
+| Latest         | Yes         |
 | Older versions | Best effort |
 
 ## Reporting a Vulnerability

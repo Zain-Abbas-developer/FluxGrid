@@ -1,6 +1,5 @@
-
-import { UserModel } from "../models/user.model.js";
-import type { Types } from "mongoose";
+import { UserModel } from '../models/user.model.js';
+import type { Types } from 'mongoose';
 
 export interface CreateUserData {
   name: string;
@@ -31,7 +30,7 @@ export class UserRepository {
   async findByEmail(email: string) {
     return UserModel.findOne({
       email: email.toLowerCase(),
-    }).select("+password");
+    }).select('+password');
   }
 
   async findByEmailWithoutPassword(email: string) {
@@ -40,10 +39,7 @@ export class UserRepository {
     });
   }
 
-  async findByIdAndOrganization(
-    id: string,
-    organizationId: string
-  ) {
+  async findByIdAndOrganization(id: string, organizationId: string) {
     return UserModel.findOne({
       _id: id,
       organizationId,
@@ -58,14 +54,7 @@ export class UserRepository {
     status?: string;
     search?: string;
   }) {
-    const {
-      organizationId,
-      page = 1,
-      limit = 20,
-      role,
-      status,
-      search,
-    } = options;
+    const { organizationId, page = 1, limit = 20, role, status, search } = options;
 
     const filter: Record<string, unknown> = {};
 
@@ -74,11 +63,11 @@ export class UserRepository {
     if (status) filter.status = status;
 
     if (search) {
-      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
       filter.$or = [
-        { name: { $regex: escaped, $options: "i" } },
-        { email: { $regex: escaped, $options: "i" } },
+        { name: { $regex: escaped, $options: 'i' } },
+        { email: { $regex: escaped, $options: 'i' } },
       ];
     }
 
@@ -86,10 +75,7 @@ export class UserRepository {
     const skip = (Math.max(page, 1) - 1) * safeLimit;
 
     const [users, total] = await Promise.all([
-      UserModel.find(filter)
-        .sort({ createdAt: -1 })
-        .skip(skip)
-        .limit(safeLimit),
+      UserModel.find(filter).sort({ createdAt: -1 }).skip(skip).limit(safeLimit),
 
       UserModel.countDocuments(filter),
     ]);
@@ -105,43 +91,24 @@ export class UserRepository {
     };
   }
 
-  async updateById(
-    id: string,
-    data: UpdateUserData
-  ) {
-    return UserModel.findByIdAndUpdate(
-      id,
-      { $set: data },
-      { new: true, runValidators: true }
-    );
+  async updateById(id: string, data: UpdateUserData) {
+    return UserModel.findByIdAndUpdate(id, { $set: data }, { new: true, runValidators: true });
   }
 
-  async updateByIdAndOrganization(
-    id: string,
-    organizationId: string,
-    data: UpdateUserData
-  ) {
+  async updateByIdAndOrganization(id: string, organizationId: string, data: UpdateUserData) {
     return UserModel.findOneAndUpdate(
       { _id: id, organizationId },
       { $set: data },
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
   }
 
   async incrementTokenVersion(id: string) {
-    return UserModel.findByIdAndUpdate(
-      id,
-      { $inc: { tokenVersion: 1 } },
-      { new: true }
-    );
+    return UserModel.findByIdAndUpdate(id, { $inc: { tokenVersion: 1 } }, { new: true });
   }
 
   async updateLastLogin(id: string) {
-    return UserModel.findByIdAndUpdate(
-      id,
-      { $set: { lastLoginAt: new Date() } },
-      { new: true }
-    );
+    return UserModel.findByIdAndUpdate(id, { $set: { lastLoginAt: new Date() } }, { new: true });
   }
 
   async deleteById(id: string) {

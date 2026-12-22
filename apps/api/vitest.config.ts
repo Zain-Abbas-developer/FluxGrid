@@ -1,20 +1,16 @@
-
-import { defineConfig } from "vitest/config";
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    environment: "node",
+    environment: 'node',
     globals: true,
-    setupFiles: ["./tests/setup.ts"],
-    include: ["tests/**/*.test.ts"],
+    setupFiles: ['./tests/setup.ts'],
+    include: ['tests/**/*.test.ts'],
     coverage: {
-      provider: "v8",
-      reporter: ["text", "html"],
-      include: ["src/**/*.ts"],
-      exclude: [
-        "src/server.ts",
-        "src/**/*.d.ts",
-      ],
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      include: ['src/**/*.ts'],
+      exclude: ['src/server.ts', 'src/**/*.d.ts'],
     },
     testTimeout: 10000,
     hookTimeout: 10000,

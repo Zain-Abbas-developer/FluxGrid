@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import type { ReactElement } from "react";
-import { Moon, Sun, Eye, EyeOff } from "lucide-react";
+import React, { useState } from 'react';
+import type { ReactElement } from 'react';
+import { Moon, Sun, Eye, EyeOff } from 'lucide-react';
 
-import { useTheme } from "../../context/ThemeContext.tsx";
+import { useTheme } from '../../context/ThemeContext.tsx';
 // import Navbar from "../../components/common/Navbar.tsx";
 // import Footer from "../../components/common/Footer.tsx";
 
@@ -12,11 +12,11 @@ export default function RegisterPage(): ReactElement {
   // State for form handling
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   // Simple password strength calculation
@@ -29,21 +29,24 @@ export default function RegisterPage(): ReactElement {
   };
 
   const strength = calculateStrength(password);
-  const strengthColor = 
-    strength <= 25 ? "bg-red-500" : 
-    strength <= 50 ? "bg-yellow-500" : 
-    strength <= 75 ? "bg-blue-500" : "bg-green-500";
+  const strengthColor =
+    strength <= 25
+      ? 'bg-red-500'
+      : strength <= 50
+        ? 'bg-yellow-500'
+        : strength <= 75
+          ? 'bg-blue-500'
+          : 'bg-green-500';
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
-      
       {/* Top Bar with Theme Toggle (Matching Login Page) */}
       <div className="flex items-center justify-end p-4">
         <button
           onClick={toggleTheme}
           className="flex items-center justify-center h-8 w-8 rounded-full bg-white dark:bg-slate-800 shadow-sm transition hover:scale-105"
         >
-          {theme === "light" ? (
+          {theme === 'light' ? (
             <Moon className="text-blue-500 h-4 w-4" />
           ) : (
             <Sun className="text-white h-4 w-4" />
@@ -54,7 +57,6 @@ export default function RegisterPage(): ReactElement {
       {/* Main Content */}
       <main className="flex-1 flex items-center justify-center px-4 pb-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-6xl overflow-hidden rounded-3xl border border-slate-200 bg-white/70 shadow-2xl shadow-blue-500/5 dark:border-slate-800 dark:bg-[#111827] flex flex-col lg:flex-row">
-          
           {/* Left Panel: Brand / Architecture Illustration (Identical to Login) */}
           <div className="relative hidden w-full lg:flex lg:w-5/12 flex-col justify-between overflow-hidden bg-linear-to-br from-blue-600 to-purple-700 p-12 text-white">
             {/* Background decorative elements */}
@@ -70,7 +72,8 @@ export default function RegisterPage(): ReactElement {
                 <span className="text-blue-200">Your Workflows</span>
               </h1>
               <p className="mt-4 max-w-sm text-sm leading-6 text-blue-100">
-                Join thousands of developers building reliable background job processing with FluxGrid.
+                Join thousands of developers building reliable background job processing with
+                FluxGrid.
               </p>
             </div>
 
@@ -99,13 +102,13 @@ export default function RegisterPage(): ReactElement {
                 Get started with FluxGrid in just a few seconds.
               </p>
 
-              <form
-                className="mt-8 space-y-5"
-                onSubmit={(e) => e.preventDefault()}
-              >
+              <form className="mt-8 space-y-5" onSubmit={(e) => e.preventDefault()}>
                 {/* Full Name Input */}
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <label
+                    htmlFor="fullName"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
                     Full Name
                   </label>
                   <div className="mt-2">
@@ -124,7 +127,10 @@ export default function RegisterPage(): ReactElement {
 
                 {/* Work Email Input */}
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
                     Work Email
                   </label>
                   <div className="mt-2">
@@ -144,17 +150,19 @@ export default function RegisterPage(): ReactElement {
 
                 {/* Password & Confirm Password (Side-by-Side) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  
                   {/* Password */}
                   <div>
-                    <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <label
+                      htmlFor="password"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    >
                       Password
                     </label>
                     <div className="relative mt-2">
                       <input
                         id="password"
                         name="password"
-                        type={showPassword ? "text" : "password"}
+                        type={showPassword ? 'text' : 'password'}
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -173,14 +181,17 @@ export default function RegisterPage(): ReactElement {
 
                   {/* Confirm Password */}
                   <div>
-                    <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+                    <label
+                      htmlFor="confirmPassword"
+                      className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                    >
                       Confirm Password
                     </label>
                     <div className="relative mt-2">
                       <input
                         id="confirmPassword"
                         name="confirmPassword"
-                        type={showConfirmPassword ? "text" : "password"}
+                        type={showConfirmPassword ? 'text' : 'password'}
                         required
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
@@ -206,7 +217,7 @@ export default function RegisterPage(): ReactElement {
                     </span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                    <div 
+                    <div
                       className={`h-full rounded-full transition-all duration-300 ${strengthColor}`}
                       style={{ width: `${strength}%` }}
                     />
@@ -227,13 +238,19 @@ export default function RegisterPage(): ReactElement {
                     />
                   </div>
                   <div className="ml-3 text-sm">
-                    <label htmlFor="terms" className="font-medium text-slate-700 dark:text-slate-300">
-                      I agree to the{" "}
+                    <label
+                      htmlFor="terms"
+                      className="font-medium text-slate-700 dark:text-slate-300"
+                    >
+                      I agree to the{' '}
                       <a href="/terms" className="text-blue-600 hover:underline dark:text-blue-400">
                         Terms of Service
-                      </a>{" "}
-                      and{" "}
-                      <a href="/privacy" className="text-blue-600 hover:underline dark:text-blue-400">
+                      </a>{' '}
+                      and{' '}
+                      <a
+                        href="/privacy"
+                        className="text-blue-600 hover:underline dark:text-blue-400"
+                      >
                         Privacy Policy
                       </a>
                     </label>
@@ -253,7 +270,7 @@ export default function RegisterPage(): ReactElement {
 
               {/* Sign In Link */}
               <p className="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
-                Already registered?{" "}
+                Already registered?{' '}
                 <a
                   href="/login"
                   className="font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"

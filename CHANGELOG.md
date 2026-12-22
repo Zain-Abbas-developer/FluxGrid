@@ -45,3 +45,4 @@ The format follows the general principles of semantic versioning.
 ### Added
 
 - Initial FluxGrid project foundation.
+```

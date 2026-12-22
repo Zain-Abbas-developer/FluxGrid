@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Download,
   ChevronDown,
@@ -9,18 +9,18 @@ import {
   Code2,
   Database,
   Check,
-} from "lucide-react";
+} from 'lucide-react';
 
 export default function JobResult(): React.ReactElement {
-  const [activeTab, setActiveTab] = useState("Formatted JSON");
+  const [activeTab, setActiveTab] = useState('Formatted JSON');
   const [copied, setCopied] = useState(false);
 
   // Mock Data
   const jobResult = {
-    jobId: "job_abc123",
-    status: "COMPLETED",
-    completedAt: "2023-10-24 10:45 AM",
-    duration: "2.8 sec",
+    jobId: 'job_abc123',
+    status: 'COMPLETED',
+    completedAt: '2023-10-24 10:45 AM',
+    duration: '2.8 sec',
     formattedJson: `{
   "success": true,
   "result": {
@@ -40,22 +40,22 @@ export default function JobResult(): React.ReactElement {
   };
 
   const tabs = [
-    { name: "Formatted JSON", icon: FileJson },
-    { name: "Raw Output", icon: Code2 },
-    { name: "Metadata", icon: Database },
+    { name: 'Formatted JSON', icon: FileJson },
+    { name: 'Raw Output', icon: Code2 },
+    { name: 'Metadata', icon: Database },
   ];
 
   // Get current content based on tab
   const getCurrentContent = () => {
     switch (activeTab) {
-      case "Formatted JSON":
+      case 'Formatted JSON':
         return jobResult.formattedJson;
-      case "Raw Output":
+      case 'Raw Output':
         return jobResult.rawOutput;
-      case "Metadata":
+      case 'Metadata':
         return jobResult.metadata;
       default:
-        return "";
+        return '';
     }
   };
 
@@ -68,9 +68,9 @@ export default function JobResult(): React.ReactElement {
 
   // Download handler
   const handleDownload = () => {
-    const blob = new Blob([getCurrentContent()], { type: "application/json" });
+    const blob = new Blob([getCurrentContent()], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
+    const a = document.createElement('a');
     a.href = url;
     a.download = `${jobResult.jobId}-result.json`;
     document.body.appendChild(a);
@@ -81,13 +81,12 @@ export default function JobResult(): React.ReactElement {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           JOB RESULT
         </h1>
-        <button 
+        <button
           onClick={handleDownload}
           className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-300 dark:hover:bg-slate-800"
         >
@@ -136,8 +135,8 @@ export default function JobResult(): React.ReactElement {
               onClick={() => setActiveTab(tab.name)}
               className={`flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-400"
-                  : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+                  ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-400'
+                  : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
               }`}
             >
               <Icon size={16} />
@@ -163,9 +162,7 @@ export default function JobResult(): React.ReactElement {
 
       {/* FOOTER ACTIONS */}
       <div className="flex flex-col-reverse justify-between gap-4 pt-4 sm:flex-row sm:items-center">
-        <button 
-          className="flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-        >
+        <button className="flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
           <ArrowLeft size={16} />
           Back to Job
         </button>
@@ -176,9 +173,9 @@ export default function JobResult(): React.ReactElement {
             className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-300 dark:hover:bg-slate-800"
           >
             {copied ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
-            {copied ? "Copied!" : "Copy Output"}
+            {copied ? 'Copied!' : 'Copy Output'}
           </button>
-          
+
           <button
             onClick={handleDownload}
             className="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"

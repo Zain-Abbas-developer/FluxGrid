@@ -1,45 +1,41 @@
-import React, { useState } from "react";
-import type { ReactElement } from "react";
+import React, { useState } from 'react';
+import type { ReactElement } from 'react';
 
 // Sidebar Navigation Data
 const sidebarData = [
   {
-    title: "GETTING STARTED",
-    links: ["Introduction", "Quick Start", "Authentication", "First Job"],
+    title: 'GETTING STARTED',
+    links: ['Introduction', 'Quick Start', 'Authentication', 'First Job'],
   },
   {
-    title: "API REFERENCE",
-    links: ["Create Job", "Get Job", "Cancel Job", "Get Result"],
+    title: 'API REFERENCE',
+    links: ['Create Job', 'Get Job', 'Cancel Job', 'Get Result'],
   },
   {
-    title: "WORKERS & QUEUES",
-    links: ["Worker setup", "Retry Policies", "Error Codes"],
+    title: 'WORKERS & QUEUES',
+    links: ['Worker setup', 'Retry Policies', 'Error Codes'],
   },
 ];
 
 // Quick Start Steps Data
 const quickStartSteps = [
-  "Create an account",
-  "Generate an API key",
-  "Submit a job",
-  "Check job status",
-  "Retrieve results",
+  'Create an account',
+  'Generate an API key',
+  'Submit a job',
+  'Check job status',
+  'Retrieve results',
 ];
 
 export default function DocsPage(): ReactElement {
-  const [activeLink, setActiveLink] = useState("Quick Start"); // Default active link
+  const [activeLink, setActiveLink] = useState('Quick Start'); // Default active link
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
-
       <main className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
-        
         {/* Docs Header & Search */}
         <div className="mb-12 flex flex-col justify-between gap-6 border-b border-slate-300 pb-8 dark:border-slate-800 md:flex-row md:items-center">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              FluxGrid Docs
-            </h1>
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">FluxGrid Docs</h1>
             <p className="mt-2 text-slate-600 dark:text-slate-400">
               Everything you need to integrate and scale with FluxGrid.
             </p>
@@ -77,7 +73,6 @@ export default function DocsPage(): ReactElement {
 
         {/* Main Layout: Sidebar & Content */}
         <div className="flex flex-col gap-12 lg:flex-row">
-          
           {/* Sidebar */}
           <aside className="w-full shrink-0 lg:w-64">
             <nav className="sticky top-24 space-y-8">
@@ -93,8 +88,8 @@ export default function DocsPage(): ReactElement {
                           onClick={() => setActiveLink(link)}
                           className={`block w-full border-l-2 py-1.5 pl-4 text-left text-sm transition-colors ${
                             activeLink === link
-                              ? "border-blue-600 font-semibold text-blue-600 dark:border-blue-400 dark:text-blue-400"
-                              : "border-transparent text-slate-600 hover:border-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200"
+                              ? 'border-blue-600 font-semibold text-blue-600 dark:border-blue-400 dark:text-blue-400'
+                              : 'border-transparent text-slate-600 hover:border-slate-400 hover:text-slate-900 dark:text-slate-400 dark:hover:border-slate-600 dark:hover:text-slate-200'
                           }`}
                         >
                           {link}
@@ -114,12 +109,10 @@ export default function DocsPage(): ReactElement {
               <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
                 GETTING STARTED
               </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight">
-                Quick Start
-              </h2>
+              <h2 className="mt-2 text-3xl font-bold tracking-tight">Quick Start</h2>
               <p className="mt-4 text-slate-600 dark:text-slate-400">
-                Get up and running with FluxGrid in a few minutes. Follow these
-                steps to submit your first background job.
+                Get up and running with FluxGrid in a few minutes. Follow these steps to submit your
+                first background job.
               </p>
             </div>
 
@@ -131,9 +124,7 @@ export default function DocsPage(): ReactElement {
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-500/10 text-xs font-bold text-blue-600 dark:text-blue-400 mt-0.5">
                       {index + 1}
                     </span>
-                    <span className="text-slate-700 dark:text-slate-300">
-                      {step}
-                    </span>
+                    <span className="text-slate-700 dark:text-slate-300">{step}</span>
                   </li>
                 ))}
               </ol>
@@ -145,9 +136,7 @@ export default function DocsPage(): ReactElement {
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#1E293B] shadow-sm dark:border-slate-800">
                 {/* Code Block Header */}
                 <div className="flex items-center justify-between border-b border-slate-700/50 bg-[#0F172A] px-4 py-2">
-                  <span className="text-xs font-medium text-slate-400">
-                    HTTP
-                  </span>
+                  <span className="text-xs font-medium text-slate-400">HTTP</span>
                   <button className="text-xs font-medium text-slate-400 transition hover:text-white">
                     Copy
                   </button>
@@ -156,7 +145,7 @@ export default function DocsPage(): ReactElement {
                 <div className="overflow-x-auto p-4 sm:p-6">
                   <pre className="text-sm leading-relaxed text-blue-300">
                     <code>
-                      <span className="text-emerald-400 font-bold">POST</span>{" "}
+                      <span className="text-emerald-400 font-bold">POST</span>{' '}
                       <span className="text-slate-300">/api/v1/jobs</span>
                     </code>
                   </pre>
@@ -176,9 +165,7 @@ export default function DocsPage(): ReactElement {
               </button>
 
               <button className="group flex flex-col items-end gap-1">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  Next
-                </span>
+                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Next</span>
                 <span className="flex items-center gap-2 text-sm font-semibold transition-colors group-hover:text-blue-600 dark:group-hover:text-blue-400">
                   Authentication <span>→</span>
                 </span>
@@ -187,7 +174,6 @@ export default function DocsPage(): ReactElement {
           </article>
         </div>
       </main>
-
     </div>
   );
 }

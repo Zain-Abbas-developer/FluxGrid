@@ -1,9 +1,9 @@
 ---
 name: Bug Report
 about: Report a reproducible problem
-title: "[BUG] "
+title: '[BUG] '
 labels: bug
-assignees: ""
+assignees: ''
 ---
 
 # Bug Report
@@ -38,3 +38,4 @@ assignees: ""
 
 ```text
 Paste relevant logs here.
+```

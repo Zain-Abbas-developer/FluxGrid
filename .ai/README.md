@@ -35,3 +35,4 @@ The `.ai` directory helps AI coding assistants understand:
 │   └── deployment.md
 │
 └── README.md
+```

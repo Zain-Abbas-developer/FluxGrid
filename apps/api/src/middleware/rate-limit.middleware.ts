@@ -1,10 +1,7 @@
+import type { RequestHandler } from 'express';
 
-import type {
-  RequestHandler,
-} from "express";
-
-import { AppError } from "../errors/AppError.js";
-import { ERROR_CODES } from "../errors/error.code.js";
+import { AppError } from '../errors/AppError.js';
+import { ERROR_CODES } from '../errors/error.code.js';
 
 interface RateLimitOptions {
   windowMs: number;
@@ -16,17 +13,14 @@ interface RateLimitEntry {
   resetAt: number;
 }
 
-export const createRateLimiter = ({
-  windowMs,
-  maxRequests,
-}: RateLimitOptions): RequestHandler => {
+export const createRateLimiter = ({ windowMs, maxRequests }: RateLimitOptions): RequestHandler => {
   const requests = new Map<string, RateLimitEntry>();
 
   let lastCleanup = Date.now();
 
   return (req, res, next) => {
     const now = Date.now();
-    const key = req.ip || "unknown";
+    const key = req.ip || 'unknown';
 
     if (now - lastCleanup > windowMs) {
       for (const [ip, entry] of requests) {
@@ -50,24 +44,18 @@ export const createRateLimiter = ({
     entry.count += 1;
     requests.set(key, entry);
 
-    res.setHeader("RateLimit-Limit", maxRequests);
-    res.setHeader(
-      "RateLimit-Remaining",
-      Math.max(0, maxRequests - entry.count)
-    );
+    res.setHeader('RateLimit-Limit', maxRequests);
+    res.setHeader('RateLimit-Remaining', Math.max(0, maxRequests - entry.count));
 
     if (entry.count > maxRequests) {
-      res.setHeader(
-        "Retry-After",
-        Math.ceil((entry.resetAt - now) / 1000)
-      );
+      res.setHeader('Retry-After', Math.ceil((entry.resetAt - now) / 1000));
 
       return next(
         new AppError(
-          "Too many requests. Please try again later.",
+          'Too many requests. Please try again later.',
           429,
-          ERROR_CODES.TOO_MANY_REQUESTS
-        )
+          ERROR_CODES.TOO_MANY_REQUESTS,
+        ),
       );
     }
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Settings,
   Save,
@@ -8,17 +8,17 @@ import {
   Sliders,
   ShieldAlert,
   Database,
-} from "lucide-react";
+} from 'lucide-react';
 
 export default function PlatformConfiguration(): React.ReactElement {
-  const [activeTab, setActiveTab] = useState("General");
+  const [activeTab, setActiveTab] = useState('General');
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
-    defaultQueue: "default",
-    defaultPriority: "Normal",
+    defaultQueue: 'default',
+    defaultPriority: 'Normal',
     defaultAttempts: 3,
     requestsPerMinute: 1000,
     maxPayloadSize: 10,
@@ -26,9 +26,7 @@ export default function PlatformConfiguration(): React.ReactElement {
     failedRetention: 7,
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -47,11 +45,10 @@ export default function PlatformConfiguration(): React.ReactElement {
     }, 1000);
   };
 
-  const tabs = ["General", "Job Defaults", "Rate Limits", "Retention", "Integrations"];
+  const tabs = ['General', 'Job Defaults', 'Rate Limits', 'Retention', 'Integrations'];
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -68,8 +65,8 @@ export default function PlatformConfiguration(): React.ReactElement {
             onClick={() => setActiveTab(tab)}
             className={`border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === tab
-                ? "border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-400"
-                : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+                ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
             }`}
           >
             [{tab}]
@@ -78,16 +75,15 @@ export default function PlatformConfiguration(): React.ReactElement {
       </div>
 
       {/* MAIN CONTENT AREA */}
-      {activeTab === "General" && (
+      {activeTab === 'General' && (
         <div className="space-y-8 animate-in fade-in duration-300">
-          
           {/* DEFAULT JOB SETTINGS */}
           <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
             <h2 className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               <Sliders size={18} className="text-blue-500" />
               Default Job Settings
             </h2>
-            
+
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -118,7 +114,10 @@ export default function PlatformConfiguration(): React.ReactElement {
                     <option value="High">High</option>
                     <option value="Critical">Critical</option>
                   </select>
-                  <ChevronDown size={14} className="pointer-events-none absolute right-2.5 top-3 text-slate-400" />
+                  <ChevronDown
+                    size={14}
+                    className="pointer-events-none absolute right-2.5 top-3 text-slate-400"
+                  />
                 </div>
               </div>
 
@@ -145,7 +144,7 @@ export default function PlatformConfiguration(): React.ReactElement {
               <ShieldAlert size={18} className="text-amber-500" />
               Rate Limits
             </h2>
-            
+
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -181,7 +180,7 @@ export default function PlatformConfiguration(): React.ReactElement {
               <Database size={18} className="text-violet-500" />
               Data Retention
             </h2>
-            
+
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -210,12 +209,11 @@ export default function PlatformConfiguration(): React.ReactElement {
               </div>
             </div>
           </section>
-
         </div>
       )}
 
       {/* Fallback for other tabs */}
-      {activeTab !== "General" && (
+      {activeTab !== 'General' && (
         <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-center dark:border-slate-700 dark:bg-[#111827]">
           <Settings size={32} className="mb-3 text-slate-400" />
           <h3 className="text-lg font-medium text-slate-900 dark:text-white">
@@ -234,8 +232,8 @@ export default function PlatformConfiguration(): React.ReactElement {
           disabled={isSaving || isSaved}
           className={`flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium text-white transition ${
             isSaved
-              ? "bg-emerald-600 hover:bg-emerald-700"
-              : "bg-blue-600 hover:bg-blue-700 disabled:opacity-70"
+              ? 'bg-emerald-600 hover:bg-emerald-700'
+              : 'bg-blue-600 hover:bg-blue-700 disabled:opacity-70'
           }`}
         >
           {isSaving ? (
@@ -256,7 +254,6 @@ export default function PlatformConfiguration(): React.ReactElement {
           )}
         </button>
       </div>
-
     </div>
   );
 }

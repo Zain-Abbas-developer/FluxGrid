@@ -1,5 +1,4 @@
-import { ArrowRight } from "lucide-react";
-
+import { ArrowRight } from 'lucide-react';
 
 function FinalCTA() {
   return (
@@ -27,20 +26,20 @@ function FinalCTA() {
             Build better. Process smarter.
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-            Start managing your background jobs with a platform built for
-            reliability, scalability and developer productivity.
+            Start managing your background jobs with a platform built for reliability, scalability
+            and developer productivity.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={"/register"}
+              href={'/register'}
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 shadow-sm transition-colors duration-200 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600 sm:w-auto"
             >
               Get Started Free
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href={"/docs"}
+              href={'/docs'}
               className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-600 sm:w-auto"
             >
               Explore Docs
@@ -51,6 +50,5 @@ function FinalCTA() {
     </section>
   );
 }
-
 
 export default FinalCTA;

@@ -1,46 +1,36 @@
-
-import {
-  Schema,
-  model,
-  type InferSchemaType,
-} from "mongoose";
+import { Schema, model, type InferSchemaType } from 'mongoose';
 
 export const JOB_STATUSES = [
-  "QUEUED",
-  "WAITING",
-  "ACTIVE",
-  "COMPLETED",
-  "FAILED",
-  "RETRYING",
-  "CANCELLED",
-  "DELAYED",
+  'QUEUED',
+  'WAITING',
+  'ACTIVE',
+  'COMPLETED',
+  'FAILED',
+  'RETRYING',
+  'CANCELLED',
+  'DELAYED',
 ] as const;
 
-export const JOB_PRIORITIES = [
-  "LOW",
-  "NORMAL",
-  "HIGH",
-  "CRITICAL",
-] as const;
+export const JOB_PRIORITIES = ['LOW', 'NORMAL', 'HIGH', 'CRITICAL'] as const;
 
 const jobSchema = new Schema(
   {
     organizationId: {
       type: Schema.Types.ObjectId,
-      ref: "Organization",
+      ref: 'Organization',
       required: true,
       index: true,
     },
 
     createdBy: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
       required: true,
     },
 
     workflowId: {
       type: Schema.Types.ObjectId,
-      ref: "Workflow",
+      ref: 'Workflow',
       default: null,
     },
 
@@ -54,35 +44,35 @@ const jobSchema = new Schema(
     type: {
       type: String,
       required: true,
-      default: "compute",
+      default: 'compute',
       lowercase: true,
       trim: true,
     },
 
     description: {
       type: String,
-      default: "",
+      default: '',
       maxlength: 1000,
     },
 
     queueName: {
       type: String,
       required: true,
-      default: "compute",
-      enum: ["email", "report", "data", "compute"],
+      default: 'compute',
+      enum: ['email', 'report', 'data', 'compute'],
     },
 
     status: {
       type: String,
       enum: JOB_STATUSES,
-      default: "QUEUED",
+      default: 'QUEUED',
       required: true,
     },
 
     priority: {
       type: String,
       enum: JOB_PRIORITIES,
-      default: "NORMAL",
+      default: 'NORMAL',
     },
 
     payload: {
@@ -154,7 +144,7 @@ const jobSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
 jobSchema.index({
@@ -187,14 +177,11 @@ jobSchema.index(
   {
     unique: true,
     partialFilterExpression: {
-      idempotencyKey: { $type: "string" },
+      idempotencyKey: { $type: 'string' },
     },
-  }
+  },
 );
 
 export type Job = InferSchemaType<typeof jobSchema>;
 
-export const JobModel = model<Job>(
-  "Job",
-  jobSchema
-);
+export const JobModel = model<Job>('Job', jobSchema);

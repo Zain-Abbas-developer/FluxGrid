@@ -1,31 +1,30 @@
-
-import pino from "pino";
-import { env } from "../config/env.js";
+import pino from 'pino';
+import { env } from '../config/env.js';
 
 export const logger = pino({
-  level: env.NODE_ENV === "production" ? "info" : "debug",
+  level: env.NODE_ENV === 'production' ? 'info' : 'debug',
 
   transport:
-    env.NODE_ENV === "development"
+    env.NODE_ENV === 'development'
       ? {
-          target: "pino-pretty",
+          target: 'pino-pretty',
           options: {
             colorize: true,
-            translateTime: "SYS:standard",
-            ignore: "pid,hostname",
+            translateTime: 'SYS:standard',
+            ignore: 'pid,hostname',
           },
         }
       : undefined,
 
   redact: {
     paths: [
-      "password",
-      "token",
-      "accessToken",
-      "refreshToken",
-      "authorization",
-      "req.headers.authorization",
+      'password',
+      'token',
+      'accessToken',
+      'refreshToken',
+      'authorization',
+      'req.headers.authorization',
     ],
-    censor: "[REDACTED]",
+    censor: '[REDACTED]',
   },
 });

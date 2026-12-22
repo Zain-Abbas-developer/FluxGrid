@@ -1,26 +1,22 @@
-
-import type { UserRole } from "../middleware/rbac.middleware.js";
+import type { UserRole } from '../middleware/rbac.middleware.js';
 
 export const PERMISSIONS = {
-  JOB_CREATE: "job:create",
-  JOB_READ: "job:read",
-  JOB_CANCEL: "job:cancel",
-  JOB_RETRY: "job:retry",
+  JOB_CREATE: 'job:create',
+  JOB_READ: 'job:read',
+  JOB_CANCEL: 'job:cancel',
+  JOB_RETRY: 'job:retry',
 
-  USER_MANAGE: "user:manage",
-  ORGANIZATION_MANAGE: "organization:manage",
+  USER_MANAGE: 'user:manage',
+  ORGANIZATION_MANAGE: 'organization:manage',
 
-  ANALYTICS_READ: "analytics:read",
-  SYSTEM_MANAGE: "system:manage",
+  ANALYTICS_READ: 'analytics:read',
+  SYSTEM_MANAGE: 'system:manage',
 } as const;
 
-export type Permission =
-  (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
 const rolePermissions: Record<UserRole, Permission[]> = {
-  SUPER_ADMIN: [
-    ...Object.values(PERMISSIONS),
-  ],
+  SUPER_ADMIN: [...Object.values(PERMISSIONS)],
 
   ORG_ADMIN: [
     PERMISSIONS.JOB_CREATE,
@@ -39,25 +35,15 @@ const rolePermissions: Record<UserRole, Permission[]> = {
     PERMISSIONS.JOB_RETRY,
   ],
 
-  ANALYST: [
-    PERMISSIONS.JOB_READ,
-    PERMISSIONS.ANALYTICS_READ,
-  ],
+  ANALYST: [PERMISSIONS.JOB_READ, PERMISSIONS.ANALYTICS_READ],
 
-  GUEST: [
-    PERMISSIONS.JOB_READ,
-  ],
+  GUEST: [PERMISSIONS.JOB_READ],
 };
 
-export const hasPermission = (
-  role: UserRole,
-  permission: Permission
-): boolean => {
+export const hasPermission = (role: UserRole, permission: Permission): boolean => {
   return rolePermissions[role]?.includes(permission) ?? false;
 };
 
-export const getRolePermissions = (
-  role: UserRole
-): Permission[] => {
+export const getRolePermissions = (role: UserRole): Permission[] => {
   return [...(rolePermissions[role] ?? [])];
 };

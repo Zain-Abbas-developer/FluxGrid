@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Shield,
   Key,
@@ -10,7 +10,7 @@ import {
   MapPin,
   ShieldAlert,
   ShieldCheck,
-} from "lucide-react";
+} from 'lucide-react';
 
 // Types
 interface Session {
@@ -23,36 +23,36 @@ interface Session {
 
 const initialSessions: Session[] = [
   {
-    id: "s-1",
-    device: "Chrome on macOS",
-    location: "San Francisco, USA (Approx.)",
-    lastActive: "Current Session",
+    id: 's-1',
+    device: 'Chrome on macOS',
+    location: 'San Francisco, USA (Approx.)',
+    lastActive: 'Current Session',
     isCurrent: true,
   },
   {
-    id: "s-2",
-    device: "Safari on iPhone",
-    location: "New York, USA (Approx.)",
-    lastActive: "2 hours ago",
+    id: 's-2',
+    device: 'Safari on iPhone',
+    location: 'New York, USA (Approx.)',
+    lastActive: '2 hours ago',
     isCurrent: false,
   },
   {
-    id: "s-3",
-    device: "Firefox on Windows",
-    location: "London, UK (Approx.)",
-    lastActive: "1 day ago",
+    id: 's-3',
+    device: 'Firefox on Windows',
+    location: 'London, UK (Approx.)',
+    lastActive: '1 day ago',
     isCurrent: false,
   },
 ];
 
 export default function SecuritySessions(): React.ReactElement {
-  const [activeTab, setActiveTab] = useState("Password");
+  const [activeTab, setActiveTab] = useState('Password');
 
   // Password Form State
   const [passwords, setPasswords] = useState({
-    current: "",
-    new: "",
-    confirm: "",
+    current: '',
+    new: '',
+    confirm: '',
   });
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [passwordSuccess, setPasswordSuccess] = useState(false);
@@ -70,11 +70,11 @@ export default function SecuritySessions(): React.ReactElement {
     setPasswordError(null);
 
     if (passwords.new !== passwords.confirm) {
-      setPasswordError("New passwords do not match.");
+      setPasswordError('New passwords do not match.');
       return;
     }
     if (passwords.new.length < 8) {
-      setPasswordError("Password must be at least 8 characters.");
+      setPasswordError('Password must be at least 8 characters.');
       return;
     }
 
@@ -82,7 +82,7 @@ export default function SecuritySessions(): React.ReactElement {
     setTimeout(() => {
       setIsChangingPassword(false);
       setPasswordSuccess(true);
-      setPasswords({ current: "", new: "", confirm: "" });
+      setPasswords({ current: '', new: '', confirm: '' });
       setTimeout(() => setPasswordSuccess(false), 3000);
     }, 1200);
   };
@@ -99,11 +99,10 @@ export default function SecuritySessions(): React.ReactElement {
     setSessions((prev) => prev.filter((s) => s.isCurrent));
   };
 
-  const tabs = ["Password", "MFA", "Active Sessions", "Login History"];
+  const tabs = ['Password', 'MFA', 'Active Sessions', 'Login History'];
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -120,8 +119,8 @@ export default function SecuritySessions(): React.ReactElement {
             onClick={() => setActiveTab(tab)}
             className={`border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
               activeTab === tab
-                ? "border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-400"
-                : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+                ? 'border-blue-600 text-blue-600 dark:border-blue-500 dark:text-blue-400'
+                : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'
             }`}
           >
             [{tab}]
@@ -130,14 +129,13 @@ export default function SecuritySessions(): React.ReactElement {
       </div>
 
       <div className="space-y-8 animate-in fade-in duration-300">
-        
         {/* PASSWORD SECTION */}
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
           <h2 className="mb-5 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
             <Key size={18} className="text-amber-500" />
             Password
           </h2>
-          
+
           <form onSubmit={handlePasswordChange} className="space-y-4 max-w-xl">
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -175,7 +173,9 @@ export default function SecuritySessions(): React.ReactElement {
                 value={passwords.confirm}
                 onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
                 className={`w-full rounded-lg border bg-white px-3 py-2 text-sm font-mono text-slate-900 outline-none transition focus:border-blue-500 dark:bg-[#0f172a] dark:text-white ${
-                  passwordError ? "border-red-500 dark:border-red-500" : "border-slate-200 dark:border-slate-700"
+                  passwordError
+                    ? 'border-red-500 dark:border-red-500'
+                    : 'border-slate-200 dark:border-slate-700'
                 }`}
               />
               {passwordError && (
@@ -191,8 +191,8 @@ export default function SecuritySessions(): React.ReactElement {
                 disabled={isChangingPassword || passwordSuccess}
                 className={`flex items-center gap-2 rounded-lg px-5 py-2 text-sm font-medium text-white transition ${
                   passwordSuccess
-                    ? "bg-emerald-600 hover:bg-emerald-700"
-                    : "bg-blue-600 hover:bg-blue-700 disabled:opacity-70"
+                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-blue-600 hover:bg-blue-700 disabled:opacity-70'
                 }`}
               >
                 {isChangingPassword ? (
@@ -206,7 +206,7 @@ export default function SecuritySessions(): React.ReactElement {
                     Password Changed!
                   </>
                 ) : (
-                  "[Change Password]"
+                  '[Change Password]'
                 )}
               </button>
             </div>
@@ -219,7 +219,7 @@ export default function SecuritySessions(): React.ReactElement {
             <Smartphone size={18} className="text-blue-500" />
             Multi-Factor Authentication
           </h2>
-          
+
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-slate-100 pt-4 dark:border-slate-800/50">
             <div className="flex items-center gap-3">
               <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -228,15 +228,15 @@ export default function SecuritySessions(): React.ReactElement {
               <span
                 className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
                   isMfaEnabled
-                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                    : "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400"
+                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                    : 'bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400'
                 }`}
               >
                 {isMfaEnabled ? <ShieldCheck size={14} /> : <ShieldAlert size={14} />}
-                {isMfaEnabled ? "Enabled" : "Disabled"}
+                {isMfaEnabled ? 'Enabled' : 'Disabled'}
               </span>
             </div>
-            
+
             <button
               onClick={toggleMfa}
               className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0f172a] dark:text-slate-300 dark:hover:bg-slate-800"
@@ -254,12 +254,12 @@ export default function SecuritySessions(): React.ReactElement {
               Active Sessions
             </h2>
           </div>
-          
+
           <div className="overflow-x-auto">
             <table className="w-full min-w-175 text-left">
               <thead className="bg-slate-50 dark:bg-slate-900/70">
                 <tr>
-                  {["Device", "Location", "Last Active", "Action"].map((heading) => (
+                  {['Device', 'Location', 'Last Active', 'Action'].map((heading) => (
                     <th
                       key={heading}
                       className="px-6 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
@@ -330,7 +330,6 @@ export default function SecuritySessions(): React.ReactElement {
             </button>
           </div>
         </section>
-
       </div>
     </div>
   );

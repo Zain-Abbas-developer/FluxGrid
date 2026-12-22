@@ -1,5 +1,4 @@
-
-import type { Response } from "express";
+import type { Response } from 'express';
 
 interface SuccessResponseOptions {
   message: string;
@@ -7,15 +6,8 @@ interface SuccessResponseOptions {
   statusCode?: number;
 }
 
-export const sendSuccess = (
-  res: Response,
-  options: SuccessResponseOptions
-) => {
-  const {
-    message,
-    data,
-    statusCode = 200,
-  } = options;
+export const sendSuccess = (res: Response, options: SuccessResponseOptions) => {
+  const { message, data, statusCode = 200 } = options;
 
   return res.status(statusCode).json({
     success: true,

@@ -1,5 +1,4 @@
-
-import type { ErrorCode } from "./error.code.js";
+import type { ErrorCode } from './error.code.js';
 
 export class AppError extends Error {
   public readonly statusCode: number;
@@ -10,13 +9,13 @@ export class AppError extends Error {
   constructor(
     message: string,
     statusCode = 500,
-    code: ErrorCode = "INTERNAL_SERVER_ERROR",
+    code: ErrorCode = 'INTERNAL_SERVER_ERROR',
     details?: unknown,
-    isOperational = true
+    isOperational = true,
   ) {
     super(message);
 
-    this.name = "AppError";
+    this.name = 'AppError';
     this.statusCode = statusCode;
     this.code = code;
     this.isOperational = isOperational;

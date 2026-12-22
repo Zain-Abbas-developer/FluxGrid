@@ -1,16 +1,16 @@
-import React, { useState } from "react";
-import type { ReactElement } from "react";
-import { Moon, Sun, Clock, RefreshCw, CheckCircle2, LogOut } from "lucide-react";
+import React, { useState } from 'react';
+import type { ReactElement } from 'react';
+import { Moon, Sun, Clock, RefreshCw, CheckCircle2, LogOut } from 'lucide-react';
 
-import { useTheme } from "../../context/ThemeContext.tsx";
+import { useTheme } from '../../context/ThemeContext.tsx';
 
 export default function EmailVerificationPendingPage(): ReactElement {
   const { theme, toggleTheme } = useTheme();
-  
+
   // State to handle button loading states
   const [isChecking, setIsChecking] = useState(false);
   const [isResending, setIsResending] = useState(false);
-  const [resendMessage, setResendMessage] = useState("");
+  const [resendMessage, setResendMessage] = useState('');
 
   const handleCheckStatus = () => {
     setIsChecking(true);
@@ -18,31 +18,30 @@ export default function EmailVerificationPendingPage(): ReactElement {
     setTimeout(() => {
       setIsChecking(false);
       // Normally you would redirect to dashboard here if verified
-      alert("Still pending verification. Please check your email.");
+      alert('Still pending verification. Please check your email.');
     }, 1500);
   };
 
   const handleResend = () => {
     setIsResending(true);
-    setResendMessage("");
+    setResendMessage('');
     // Simulate API call for resending email
     setTimeout(() => {
       setIsResending(false);
-      setResendMessage("Verification email sent again!");
-      setTimeout(() => setResendMessage(""), 3000);
+      setResendMessage('Verification email sent again!');
+      setTimeout(() => setResendMessage(''), 3000);
     }, 1500);
   };
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
-      
       {/* Top Bar with Theme Toggle */}
       <div className="flex items-center justify-end p-4">
         <button
           onClick={toggleTheme}
           className="flex items-center justify-center h-8 w-8 rounded-full bg-white dark:bg-slate-800 shadow-sm transition hover:scale-105"
         >
-          {theme === "light" ? (
+          {theme === 'light' ? (
             <Moon className="text-blue-500 h-4 w-4" />
           ) : (
             <Sun className="text-white h-4 w-4" />
@@ -53,7 +52,6 @@ export default function EmailVerificationPendingPage(): ReactElement {
       {/* Main Content Centered */}
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-lg overflow-hidden rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-2xl shadow-blue-500/5 dark:border-slate-800 dark:bg-[#111827] sm:p-10">
-          
           {/* Header */}
           <div className="mb-6 text-center">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
@@ -72,9 +70,10 @@ export default function EmailVerificationPendingPage(): ReactElement {
               </div>
               <div>
                 <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  Your account needs email verification before access. We've sent a verification link to your email address.
+                  Your account needs email verification before access. We've sent a verification
+                  link to your email address.
                 </p>
-                
+
                 {/* Status Indicator */}
                 <div className="mt-3 flex items-center gap-2">
                   <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
@@ -104,7 +103,7 @@ export default function EmailVerificationPendingPage(): ReactElement {
               ) : (
                 <CheckCircle2 size={18} />
               )}
-              {isChecking ? "Checking..." : "Check Status"}
+              {isChecking ? 'Checking...' : 'Check Status'}
             </button>
 
             <button
@@ -112,8 +111,8 @@ export default function EmailVerificationPendingPage(): ReactElement {
               disabled={isResending}
               className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-300 dark:hover:bg-slate-800 disabled:opacity-70"
             >
-              <RefreshCw className={isResending ? "animate-spin" : ""} size={18} />
-              {isResending ? "Sending..." : "Resend Email"}
+              <RefreshCw className={isResending ? 'animate-spin' : ''} size={18} />
+              {isResending ? 'Sending...' : 'Resend Email'}
             </button>
           </div>
 
@@ -137,7 +136,6 @@ export default function EmailVerificationPendingPage(): ReactElement {
               Sign Out
             </a>
           </div>
-          
         </div>
       </main>
     </div>

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules
+pnpm-lock.yaml
+**/pnpm-lock.yaml
+
+# Build output
+dist
+build
+coverage
+
+# Generated / cache
+.next
+.turbo
+*.tsbuildinfo
+
+# Env files
+.env
+.env.*
+
+# Changelog (optional)
+CHANGELOG.md

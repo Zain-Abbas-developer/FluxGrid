@@ -1,24 +1,8 @@
+import { Schema, model, type InferSchemaType } from 'mongoose';
 
-import {
-  Schema,
-  model,
-  type InferSchemaType,
-} from "mongoose";
+export const USER_ROLES = ['SUPER_ADMIN', 'ORG_ADMIN', 'OPERATOR', 'ANALYST', 'GUEST'] as const;
 
-export const USER_ROLES = [
-  "SUPER_ADMIN",
-  "ORG_ADMIN",
-  "OPERATOR",
-  "ANALYST",
-  "GUEST",
-] as const;
-
-export const USER_STATUSES = [
-  "ACTIVE",
-  "PENDING",
-  "SUSPENDED",
-  "DISABLED",
-] as const;
+export const USER_STATUSES = ['ACTIVE', 'PENDING', 'SUSPENDED', 'DISABLED'] as const;
 
 const userSchema = new Schema(
   {
@@ -48,13 +32,13 @@ const userSchema = new Schema(
     role: {
       type: String,
       enum: USER_ROLES,
-      default: "GUEST",
+      default: 'GUEST',
       required: true,
     },
 
     organizationId: {
       type: Schema.Types.ObjectId,
-      ref: "Organization",
+      ref: 'Organization',
       default: null,
       index: true,
     },
@@ -62,7 +46,7 @@ const userSchema = new Schema(
     status: {
       type: String,
       enum: USER_STATUSES,
-      default: "PENDING",
+      default: 'PENDING',
       required: true,
     },
 
@@ -95,17 +79,13 @@ const userSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
-userSchema.index(
-  { organizationId: 1, role: 1, status: 1 }
-);
+userSchema.index({ organizationId: 1, role: 1, status: 1 });
 
-userSchema.index(
-  { organizationId: 1, createdAt: -1 }
-);
+userSchema.index({ organizationId: 1, createdAt: -1 });
 
 export type User = InferSchemaType<typeof userSchema>;
 
-export const UserModel = model<User>("User", userSchema);
+export const UserModel = model<User>('User', userSchema);

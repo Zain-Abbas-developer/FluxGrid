@@ -1,45 +1,44 @@
-import { ROLES, type UserRole } from "./roles.js";
+import { ROLES, type UserRole } from './roles.js';
 
 export const PERMISSIONS = {
-  DASHBOARD_READ: "dashboard:read",
+  DASHBOARD_READ: 'dashboard:read',
 
-  JOB_CREATE: "job:create",
-  JOB_READ: "job:read",
-  JOB_UPDATE: "job:update",
-  JOB_DELETE: "job:delete",
-  JOB_CANCEL: "job:cancel",
-  JOB_RETRY: "job:retry",
+  JOB_CREATE: 'job:create',
+  JOB_READ: 'job:read',
+  JOB_UPDATE: 'job:update',
+  JOB_DELETE: 'job:delete',
+  JOB_CANCEL: 'job:cancel',
+  JOB_RETRY: 'job:retry',
 
-  QUEUE_READ: "queue:read",
-  QUEUE_MANAGE: "queue:manage",
+  QUEUE_READ: 'queue:read',
+  QUEUE_MANAGE: 'queue:manage',
 
-  WORKER_READ: "worker:read",
-  WORKER_MANAGE: "worker:manage",
+  WORKER_READ: 'worker:read',
+  WORKER_MANAGE: 'worker:manage',
 
-  ANALYTICS_READ: "analytics:read",
-  REPORT_READ: "report:read",
-  REPORT_EXPORT: "report:export",
+  ANALYTICS_READ: 'analytics:read',
+  REPORT_READ: 'report:read',
+  REPORT_EXPORT: 'report:export',
 
-  USER_READ: "user:read",
-  USER_CREATE: "user:create",
-  USER_UPDATE: "user:update",
-  USER_DELETE: "user:delete",
+  USER_READ: 'user:read',
+  USER_CREATE: 'user:create',
+  USER_UPDATE: 'user:update',
+  USER_DELETE: 'user:delete',
 
-  ROLE_MANAGE: "role:manage",
-  ORGANIZATION_MANAGE: "organization:manage",
+  ROLE_MANAGE: 'role:manage',
+  ORGANIZATION_MANAGE: 'organization:manage',
 
-  API_KEY_READ: "api-key:read",
-  API_KEY_MANAGE: "api-key:manage",
+  API_KEY_READ: 'api-key:read',
+  API_KEY_MANAGE: 'api-key:manage',
 
-  AUDIT_LOG_READ: "audit-log:read",
-  SYSTEM_CONFIG_MANAGE: "system-config:manage",
+  AUDIT_LOG_READ: 'audit-log:read',
+  SYSTEM_CONFIG_MANAGE: 'system-config:manage',
 
-  PROFILE_READ: "profile:read",
-  PROFILE_UPDATE: "profile:update",
+  PROFILE_READ: 'profile:read',
+  PROFILE_UPDATE: 'profile:update',
 } as const;
 
-export type Permission =
-  (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
 export const ROLE_PERMISSIONS: Record<UserRole, Permission[]> = {
   [ROLES.SUPER_ADMIN]: Object.values(PERMISSIONS),

@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import type { ReactElement } from "react";
-import { Moon, Sun } from "lucide-react";
+import React, { useState } from 'react';
+import type { ReactElement } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
-import { useTheme } from "../../context/ThemeContext.tsx";
+import { useTheme } from '../../context/ThemeContext.tsx';
 // import Navbar from "../../components/common/Navbar.tsx";
 // import Footer from "../../components/common/Footer.tsx";
 
@@ -11,8 +11,8 @@ export default function LoginPage(): ReactElement {
 
   // State for form handling
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
@@ -24,7 +24,15 @@ export default function LoginPage(): ReactElement {
           onClick={toggleTheme}
           className="flex items-center justify-center h-8 w-8 rounded-full bg-white"
         >
-          {theme === "light" ? <span><Moon className="text-blue-500" /></span> : <span className="flex justify-center bg-blue-500 h-8 w-8 items-center rounded-full"><Sun className="text-white" /></span>}
+          {theme === 'light' ? (
+            <span>
+              <Moon className="text-blue-500" />
+            </span>
+          ) : (
+            <span className="flex justify-center bg-blue-500 h-8 w-8 items-center rounded-full">
+              <Sun className="text-white" />
+            </span>
+          )}
         </button>
       </div>
 
@@ -46,8 +54,8 @@ export default function LoginPage(): ReactElement {
                 <span className="text-blue-200">Built for Developers</span>
               </h1>
               <p className="mt-4 max-w-sm text-sm leading-6 text-blue-100">
-                Manage, process, and scale your background jobs with complete
-                reliability and control.
+                Manage, process, and scale your background jobs with complete reliability and
+                control.
               </p>
             </div>
 
@@ -76,10 +84,7 @@ export default function LoginPage(): ReactElement {
                 Welcome back! Please enter your details.
               </p>
 
-              <form
-                className="mt-8 space-y-6"
-                onSubmit={(e) => e.preventDefault()}
-              >
+              <form className="mt-8 space-y-6" onSubmit={(e) => e.preventDefault()}>
                 {/* Email Input */}
                 <div>
                   <label
@@ -115,7 +120,7 @@ export default function LoginPage(): ReactElement {
                     <input
                       id="password"
                       name="password"
-                      type={showPassword ? "text" : "password"}
+                      type={showPassword ? 'text' : 'password'}
                       autoComplete="current-password"
                       required
                       value={password}
@@ -208,7 +213,7 @@ export default function LoginPage(): ReactElement {
 
               {/* Register Link */}
               <p className="mt-8 text-center text-sm text-slate-600 dark:text-slate-400">
-                Don't have an account?{" "}
+                Don't have an account?{' '}
                 <a
                   href="/register"
                   className="font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"

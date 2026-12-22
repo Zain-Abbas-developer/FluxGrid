@@ -1,13 +1,5 @@
-import React, { useState } from "react";
-import {
-  ShieldCheck,
-  RotateCcw,
-  Save,
-  Loader2,
-  Info,
-  Check,
-  ChevronDown,
-} from "lucide-react";
+import React, { useState } from 'react';
+import { ShieldCheck, RotateCcw, Save, Loader2, Info, Check, ChevronDown } from 'lucide-react';
 
 // Types
 interface PermissionsState {
@@ -15,66 +7,66 @@ interface PermissionsState {
 }
 
 // Mock Data
-const roles = ["Admin", "Operator", "Analyst", "Guest"];
+const roles = ['Admin', 'Operator', 'Analyst', 'Guest'];
 
 const allPermissions = [
-  "jobs:view",
-  "jobs:create",
-  "jobs:cancel",
-  "jobs:retry",
-  "queues:view",
-  "workers:manage",
-  "members:invite",
-  "settings:manage",
+  'jobs:view',
+  'jobs:create',
+  'jobs:cancel',
+  'jobs:retry',
+  'queues:view',
+  'workers:manage',
+  'members:invite',
+  'settings:manage',
 ];
 
 // Default permissions per role to simulate role switching
 const roleDefaults: Record<string, PermissionsState> = {
   Admin: {
-    "jobs:view": true,
-    "jobs:create": true,
-    "jobs:cancel": true,
-    "jobs:retry": true,
-    "queues:view": true,
-    "workers:manage": true,
-    "members:invite": true,
-    "settings:manage": true,
+    'jobs:view': true,
+    'jobs:create': true,
+    'jobs:cancel': true,
+    'jobs:retry': true,
+    'queues:view': true,
+    'workers:manage': true,
+    'members:invite': true,
+    'settings:manage': true,
   },
   Operator: {
-    "jobs:view": true,
-    "jobs:create": true,
-    "jobs:cancel": false,
-    "jobs:retry": false,
-    "queues:view": true,
-    "workers:manage": false,
-    "members:invite": false,
-    "settings:manage": false,
+    'jobs:view': true,
+    'jobs:create': true,
+    'jobs:cancel': false,
+    'jobs:retry': false,
+    'queues:view': true,
+    'workers:manage': false,
+    'members:invite': false,
+    'settings:manage': false,
   },
   Analyst: {
-    "jobs:view": true,
-    "jobs:create": false,
-    "jobs:cancel": false,
-    "jobs:retry": false,
-    "queues:view": true,
-    "workers:manage": false,
-    "members:invite": false,
-    "settings:manage": false,
+    'jobs:view': true,
+    'jobs:create': false,
+    'jobs:cancel': false,
+    'jobs:retry': false,
+    'queues:view': true,
+    'workers:manage': false,
+    'members:invite': false,
+    'settings:manage': false,
   },
   Guest: {
-    "jobs:view": true,
-    "jobs:create": false,
-    "jobs:cancel": false,
-    "jobs:retry": false,
-    "queues:view": false,
-    "workers:manage": false,
-    "members:invite": false,
-    "settings:manage": false,
+    'jobs:view': true,
+    'jobs:create': false,
+    'jobs:cancel': false,
+    'jobs:retry': false,
+    'queues:view': false,
+    'workers:manage': false,
+    'members:invite': false,
+    'settings:manage': false,
   },
 };
 
 export default function RolesPermissions(): React.ReactElement {
-  const [selectedRole, setSelectedRole] = useState("Operator");
-  const [permissions, setPermissions] = useState<PermissionsState>(roleDefaults["Operator"]);
+  const [selectedRole, setSelectedRole] = useState('Operator');
+  const [permissions, setPermissions] = useState<PermissionsState>(roleDefaults['Operator']);
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
 
@@ -114,7 +106,6 @@ export default function RolesPermissions(): React.ReactElement {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -125,9 +116,7 @@ export default function RolesPermissions(): React.ReactElement {
 
       {/* ROLE SELECTOR */}
       <div className="flex items-center gap-3">
-        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-          Role:
-        </label>
+        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Role:</label>
         <div className="relative w-64">
           <select
             value={selectedRole}
@@ -181,14 +170,14 @@ export default function RolesPermissions(): React.ReactElement {
                       <div
                         className={`flex h-5 w-5 items-center justify-center rounded border transition-colors ${
                           isChecked
-                            ? "border-blue-600 bg-blue-600 text-white dark:border-blue-500 dark:bg-blue-500"
-                            : "border-slate-300 bg-white group-hover:border-blue-400 dark:border-slate-600 dark:bg-[#0f172a]"
+                            ? 'border-blue-600 bg-blue-600 text-white dark:border-blue-500 dark:bg-blue-500'
+                            : 'border-slate-300 bg-white group-hover:border-blue-400 dark:border-slate-600 dark:bg-[#0f172a]'
                         }`}
                       >
                         {isChecked && <Check size={14} strokeWidth={3} />}
                       </div>
                       <span className="text-sm text-slate-500 dark:text-slate-400">
-                        {isChecked ? "[x]" : "[ ]"}
+                        {isChecked ? '[x]' : '[ ]'}
                       </span>
                     </div>
                   </td>
@@ -208,14 +197,14 @@ export default function RolesPermissions(): React.ReactElement {
           <RotateCcw size={16} />
           Restore Defaults
         </button>
-        
+
         <button
           onClick={handleSave}
           disabled={isSaving || isSaved}
           className={`flex w-full items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium text-white transition sm:w-auto ${
             isSaved
-              ? "bg-emerald-600 hover:bg-emerald-700"
-              : "bg-blue-600 hover:bg-blue-700 disabled:opacity-70"
+              ? 'bg-emerald-600 hover:bg-emerald-700'
+              : 'bg-blue-600 hover:bg-blue-700 disabled:opacity-70'
           }`}
         >
           {isSaving ? (
@@ -241,10 +230,10 @@ export default function RolesPermissions(): React.ReactElement {
       <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/50 dark:bg-amber-500/10">
         <Info size={18} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-500" />
         <p className="text-sm text-amber-800 dark:text-amber-200">
-          <strong className="font-semibold">Note:</strong> Effective permissions must also be validated by the backend.
+          <strong className="font-semibold">Note:</strong> Effective permissions must also be
+          validated by the backend.
         </p>
       </div>
-
     </div>
   );
 }

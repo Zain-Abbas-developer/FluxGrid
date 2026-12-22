@@ -1,16 +1,6 @@
+import { Schema, model, type InferSchemaType } from 'mongoose';
 
-import {
-  Schema,
-  model,
-  type InferSchemaType,
-} from "mongoose";
-
-export const WORKFLOW_STATUSES = [
-  "DRAFT",
-  "ACTIVE",
-  "PAUSED",
-  "ARCHIVED",
-] as const;
+export const WORKFLOW_STATUSES = ['DRAFT', 'ACTIVE', 'PAUSED', 'ARCHIVED'] as const;
 
 const workflowStepSchema = new Schema(
   {
@@ -27,11 +17,7 @@ const workflowStepSchema = new Schema(
 
     type: {
       type: String,
-      enum: [
-        "PYTHON",
-        "HTTP",
-        "TASK",
-      ],
+      enum: ['PYTHON', 'HTTP', 'TASK'],
       required: true,
     },
 
@@ -53,20 +39,20 @@ const workflowStepSchema = new Schema(
   },
   {
     _id: false,
-  }
+  },
 );
 
 const workflowSchema = new Schema(
   {
     organizationId: {
       type: Schema.Types.ObjectId,
-      ref: "Organization",
+      ref: 'Organization',
       required: true,
     },
 
     createdBy: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
       required: true,
     },
 
@@ -80,14 +66,14 @@ const workflowSchema = new Schema(
 
     description: {
       type: String,
-      default: "",
+      default: '',
       maxlength: 1000,
     },
 
     status: {
       type: String,
       enum: WORKFLOW_STATUSES,
-      default: "DRAFT",
+      default: 'DRAFT',
     },
 
     version: {
@@ -104,11 +90,8 @@ const workflowSchema = new Schema(
     settings: {
       failureStrategy: {
         type: String,
-        enum: [
-          "STOP",
-          "CONTINUE",
-        ],
-        default: "STOP",
+        enum: ['STOP', 'CONTINUE'],
+        default: 'STOP',
       },
 
       maxParallelSteps: {
@@ -126,7 +109,7 @@ const workflowSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
 workflowSchema.index({
@@ -140,11 +123,6 @@ workflowSchema.index({
   name: 1,
 });
 
-export type Workflow = InferSchemaType<
-  typeof workflowSchema
->;
+export type Workflow = InferSchemaType<typeof workflowSchema>;
 
-export const WorkflowModel = model(
-  "Workflow",
-  workflowSchema
-);
+export const WorkflowModel = model('Workflow', workflowSchema);

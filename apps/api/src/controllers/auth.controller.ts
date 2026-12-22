@@ -1,6 +1,5 @@
-
-import type { Request, Response, NextFunction } from "express";
-import { authService } from "../services/auth.services.js";
+import type { Request, Response, NextFunction } from 'express';
+import { authService } from '../services/auth.services.js';
 
 export class AuthController {
   async register(req: Request, res: Response, next: NextFunction) {
@@ -9,7 +8,7 @@ export class AuthController {
 
       res.status(201).json({
         success: true,
-        message: "Registration successful",
+        message: 'Registration successful',
         data: result,
       });
     } catch (error) {
@@ -23,7 +22,7 @@ export class AuthController {
 
       res.status(200).json({
         success: true,
-        message: "Login successful",
+        message: 'Login successful',
         data: result,
       });
     } catch (error) {

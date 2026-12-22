@@ -1,10 +1,4 @@
-
-import {
-  emailQueue,
-  reportQueue,
-  dataQueue,
-  computeQueue,
-} from "./job.queue.js";
+import { emailQueue, reportQueue, dataQueue, computeQueue } from './job.queue.js';
 
 export interface DispatchJobInput {
   id: string;
@@ -31,15 +25,15 @@ function resolveQueue(type: string): keyof typeof queues {
   const normalized = type.toLowerCase().trim();
 
   if (
-    normalized === "email" ||
-    normalized === "report" ||
-    normalized === "data" ||
-    normalized === "compute"
+    normalized === 'email' ||
+    normalized === 'report' ||
+    normalized === 'data' ||
+    normalized === 'compute'
   ) {
     return normalized;
   }
 
-  return "compute";
+  return 'compute';
 }
 
 // function resolvePriority(priority: string): JobPriority {
@@ -65,32 +59,25 @@ type JobPriority = number;
 
 function resolvePriority(priority: string): JobPriority {
   switch (priority) {
-    case "CRITICAL":
+    case 'CRITICAL':
       return 1;
-    case "HIGH":
+    case 'HIGH':
       return 2;
-    case "NORMAL":
+    case 'NORMAL':
       return 5;
-    case "LOW":
+    case 'LOW':
       return 10;
     default:
       return 5;
   }
 }
 
-export async function dispatchFluxJob(
-  job: DispatchJobInput
-): Promise<void> {
+export async function dispatchFluxJob(job: DispatchJobInput): Promise<void> {
   const queueName = resolveQueue(job.type);
 
   const queue = queues[queueName];
 
-  const delay = job.scheduledAt
-    ? Math.max(
-        0,
-        job.scheduledAt.getTime() - Date.now()
-      )
-    : 0;
+  const delay = job.scheduledAt ? Math.max(0, job.scheduledAt.getTime() - Date.now()) : 0;
 
   await queue.add(
     job.type,
@@ -108,7 +95,7 @@ export async function dispatchFluxJob(
       attempts: job.maxAttempts,
 
       backoff: {
-        type: "exponential",
+        type: 'exponential',
         delay: 1000,
       },
 
@@ -119,7 +106,7 @@ export async function dispatchFluxJob(
       removeOnComplete: 1000,
 
       removeOnFail: 5000,
-    }
+    },
   );
 }
 

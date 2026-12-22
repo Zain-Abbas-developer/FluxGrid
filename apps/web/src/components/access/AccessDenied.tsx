@@ -1,5 +1,4 @@
-
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
 const AccessDenied = () => {
   return (
@@ -7,14 +6,11 @@ const AccessDenied = () => {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-red-500">403</h1>
 
-        <h2 className="mt-4 text-2xl font-bold text-slate-900">
-          Access Denied
-        </h2>
+        <h2 className="mt-4 text-2xl font-bold text-slate-900">Access Denied</h2>
 
         <p className="mt-3 text-slate-600">
-          You don't have permission to access this resource.
-          Contact your organization administrator if you
-          believe this is a mistake.
+          You don't have permission to access this resource. Contact your organization administrator
+          if you believe this is a mistake.
         </p>
 
         <Link

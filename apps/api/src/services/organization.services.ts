@@ -272,11 +272,10 @@
 
 // export const organizationService = new OrganizationService();
 
-
-import { organizationRepository } from "../repositories/organization.repository.js";
-import { userRepository } from "../repositories/user.repository.js";
-import { AppError } from "../errors/AppError.js";
-import { ERROR_CODES } from "../errors/error.code.js";
+import { organizationRepository } from '../repositories/organization.repository.js';
+import { userRepository } from '../repositories/user.repository.js';
+import { AppError } from '../errors/AppError.js';
+import { ERROR_CODES } from '../errors/error.code.js';
 
 interface OrganizationActor {
   id: string;
@@ -293,8 +292,8 @@ type UpdateOrgData = {
   };
 };
 
-type OrgStatus = "ACTIVE" | "SUSPENDED" | "PENDING" | "CANCELLED";
-type OrgPlan = "FREE" | "STARTER" | "PRO" | "ENTERPRISE";
+type OrgStatus = 'ACTIVE' | 'SUSPENDED' | 'PENDING' | 'CANCELLED';
+type OrgPlan = 'FREE' | 'STARTER' | 'PRO' | 'ENTERPRISE';
 
 type ListOptions = {
   page?: number;
@@ -308,32 +307,25 @@ export class OrganizationService {
   // -----------------------------------------------------------------
   // Access helpers
   // -----------------------------------------------------------------
-  private assertOrganizationAccess(
-    actor: OrganizationActor,
-    organizationId: string
-  ) {
-    if (actor.role === "SUPER_ADMIN") return;
+  private assertOrganizationAccess(actor: OrganizationActor, organizationId: string) {
+    if (actor.role === 'SUPER_ADMIN') return;
 
     if (
-      actor.role !== "ORG_ADMIN" ||
+      actor.role !== 'ORG_ADMIN' ||
       !actor.organizationId ||
       actor.organizationId !== organizationId
     ) {
       throw new AppError(
-        "You do not have permission to access this organization",
+        'You do not have permission to access this organization',
         403,
-        ERROR_CODES.FORBIDDEN
+        ERROR_CODES.FORBIDDEN,
       );
     }
   }
 
   private requireOrgAdmin(actor: OrganizationActor): string {
-    if (actor.role !== "ORG_ADMIN" || !actor.organizationId) {
-      throw new AppError(
-        "Organization administrator access required",
-        403,
-        ERROR_CODES.FORBIDDEN
-      );
+    if (actor.role !== 'ORG_ADMIN' || !actor.organizationId) {
+      throw new AppError('Organization administrator access required', 403, ERROR_CODES.FORBIDDEN);
     }
     return actor.organizationId;
   }
@@ -344,38 +336,22 @@ export class OrganizationService {
   async getMyOrganization(actor: OrganizationActor) {
     const orgId = this.requireOrgAdmin(actor);
 
-    const organization = await organizationRepository.findByIdForTenant(
-      orgId
-    );
+    const organization = await organizationRepository.findByIdForTenant(orgId);
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     return organization;
   }
 
-  async updateMyOrganization(
-    actor: OrganizationActor,
-    data: UpdateOrgData
-  ) {
+  async updateMyOrganization(actor: OrganizationActor, data: UpdateOrgData) {
     const orgId = this.requireOrgAdmin(actor);
 
-    const organization = await organizationRepository.updateByIdForTenant(
-      orgId,
-      data
-    );
+    const organization = await organizationRepository.updateByIdForTenant(orgId, data);
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     return organization;
@@ -389,29 +365,17 @@ export class OrganizationService {
     return this.getOrganization(id);
   }
 
-  async updateOrganizationForActor(
-    id: string,
-    data: UpdateOrgData,
-    actor: OrganizationActor
-  ) {
+  async updateOrganizationForActor(id: string, data: UpdateOrgData, actor: OrganizationActor) {
     this.assertOrganizationAccess(actor, id);
     return this.updateOrganization(id, data);
   }
 
-  async updateOrganizationStatusForActor(
-    id: string,
-    status: OrgStatus,
-    actor: OrganizationActor
-  ) {
+  async updateOrganizationStatusForActor(id: string, status: OrgStatus, actor: OrganizationActor) {
     this.assertOrganizationAccess(actor, id);
     return this.updateOrganizationStatus(id, status);
   }
 
-  async updatePlanForActor(
-    id: string,
-    plan: OrgPlan,
-    actor: OrganizationActor
-  ) {
+  async updatePlanForActor(id: string, plan: OrgPlan, actor: OrganizationActor) {
     this.assertOrganizationAccess(actor, id);
     return this.updatePlan(id, plan);
   }
@@ -426,20 +390,13 @@ export class OrganizationService {
     return this.deleteOrganization(id);
   }
 
-  async getOrganizationsForActor(
-    options: ListOptions,
-    actor: OrganizationActor
-  ) {
-    if (actor.role === "SUPER_ADMIN") {
+  async getOrganizationsForActor(options: ListOptions, actor: OrganizationActor) {
+    if (actor.role === 'SUPER_ADMIN') {
       return organizationRepository.findAll(options);
     }
 
-    if (actor.role !== "ORG_ADMIN" || !actor.organizationId) {
-      throw new AppError(
-        "Organization administrator access required",
-        403,
-        ERROR_CODES.FORBIDDEN
-      );
+    if (actor.role !== 'ORG_ADMIN' || !actor.organizationId) {
+      throw new AppError('Organization administrator access required', 403, ERROR_CODES.FORBIDDEN);
     }
 
     return organizationRepository.findAll({
@@ -452,34 +409,22 @@ export class OrganizationService {
   // Core operations (no authz — only call from actor-aware wrappers,
   // or from trusted internal callers such as seed/admin scripts)
   // -----------------------------------------------------------------
-  async createOrganization(data: {
-    name: string;
-    slug: string;
-    ownerId: string;
-  }) {
+  async createOrganization(data: { name: string; slug: string; ownerId: string }) {
     const owner = await userRepository.findById(data.ownerId);
 
     if (!owner) {
-      throw new AppError(
-        "Organization owner not found",
-        404,
-        ERROR_CODES.NOT_FOUND
-      );
+      throw new AppError('Organization owner not found', 404, ERROR_CODES.NOT_FOUND);
     }
 
     const existing = await organizationRepository.findBySlug(data.slug);
 
     if (existing) {
-      throw new AppError(
-        "Organization slug already exists",
-        409,
-        ERROR_CODES.CONFLICT
-      );
+      throw new AppError('Organization slug already exists', 409, ERROR_CODES.CONFLICT);
     }
 
     return organizationRepository.create({
       ...data,
-      status: "PENDING",
+      status: 'PENDING',
     });
   }
 
@@ -487,11 +432,7 @@ export class OrganizationService {
     const organization = await organizationRepository.findById(id);
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     return organization;
@@ -505,11 +446,7 @@ export class OrganizationService {
     const organization = await organizationRepository.updateById(id, data);
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     return organization;
@@ -521,11 +458,7 @@ export class OrganizationService {
     });
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     return organization;
@@ -537,11 +470,7 @@ export class OrganizationService {
     });
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     return organization;
@@ -561,27 +490,19 @@ export class OrganizationService {
     const organization = await organizationRepository.findById(id);
 
     if (!organization) {
-      throw new AppError(
-        "Organization not found",
-        404,
-        ERROR_CODES.ORGANIZATION_NOT_FOUND
-      );
+      throw new AppError('Organization not found', 404, ERROR_CODES.ORGANIZATION_NOT_FOUND);
     }
 
     if ((organization.usage?.activeJobs ?? 0) > 0) {
-      throw new AppError(
-        "Organization has active jobs",
-        409,
-        ERROR_CODES.CONFLICT
-      );
+      throw new AppError('Organization has active jobs', 409, ERROR_CODES.CONFLICT);
     }
 
     await organizationRepository.updateById(id, {
-      status: "CANCELLED",
+      status: 'CANCELLED',
     });
 
     return {
-      message: "Organization cancelled successfully",
+      message: 'Organization cancelled successfully',
     };
   }
 }

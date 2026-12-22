@@ -1,4 +1,3 @@
-
 # FluxGrid Database Context
 
 ## Database
@@ -32,3 +31,4 @@ Repository
 Model
    ↓
 MongoDB
+```

@@ -1,4 +1,3 @@
-
 # FluxGrid API Context
 
 ## API Principles
@@ -23,3 +22,4 @@ Service
 Repository
   ↓
 Database
+```

@@ -1,7 +1,5 @@
-
-import React from "react";
-import type { ReactElement } from "react";
-
+import React from 'react';
+import type { ReactElement } from 'react';
 
 interface Feature {
   number: string;
@@ -14,105 +12,85 @@ interface Feature {
 
 const features: Feature[] = [
   {
-    number: "01",
-    icon: "⚡",
-    title: "Job Management",
+    number: '01',
+    icon: '⚡',
+    title: 'Job Management',
     description:
-      "Create, submit, manage, and track background jobs through a powerful and reliable job management system.",
-    capabilities: [
-      "Submit and cancel jobs",
-      "Real-time job status",
-      "Job results and history",
-    ],
-    color: "blue",
+      'Create, submit, manage, and track background jobs through a powerful and reliable job management system.',
+    capabilities: ['Submit and cancel jobs', 'Real-time job status', 'Job results and history'],
+    color: 'blue',
   },
   {
-    number: "02",
-    icon: "📦",
-    title: "Queue Processing",
+    number: '02',
+    icon: '📦',
+    title: 'Queue Processing',
     description:
-      "Process thousands of background jobs with reliable queues and intelligent retry mechanisms.",
+      'Process thousands of background jobs with reliable queues and intelligent retry mechanisms.',
     capabilities: [
-      "Automatic retry mechanism",
-      "Exponential backoff",
-      "Delayed and scheduled jobs",
+      'Automatic retry mechanism',
+      'Exponential backoff',
+      'Delayed and scheduled jobs',
     ],
-    color: "purple",
+    color: 'purple',
   },
   {
-    number: "03",
-    icon: "🚀",
-    title: "Worker Scaling",
+    number: '03',
+    icon: '🚀',
+    title: 'Worker Scaling',
     description:
-      "Scale your background processing infrastructure based on workload and concurrency requirements.",
+      'Scale your background processing infrastructure based on workload and concurrency requirements.',
     capabilities: [
-      "Horizontal worker scaling",
-      "Concurrency management",
-      "Worker health monitoring",
+      'Horizontal worker scaling',
+      'Concurrency management',
+      'Worker health monitoring',
     ],
-    color: "cyan",
+    color: 'cyan',
   },
   {
-    number: "04",
-    icon: "📊",
-    title: "Analytics",
+    number: '04',
+    icon: '📊',
+    title: 'Analytics',
     description:
-      "Monitor system performance and understand how your jobs are processed through detailed analytics.",
-    capabilities: [
-      "Job throughput metrics",
-      "Processing latency",
-      "Failure rate monitoring",
-    ],
-    color: "emerald",
+      'Monitor system performance and understand how your jobs are processed through detailed analytics.',
+    capabilities: ['Job throughput metrics', 'Processing latency', 'Failure rate monitoring'],
+    color: 'emerald',
   },
   {
-    number: "05",
-    icon: "🛡️",
-    title: "Security",
+    number: '05',
+    icon: '🛡️',
+    title: 'Security',
     description:
-      "Protect your infrastructure with role-based access control and secure API authentication.",
-    capabilities: [
-      "Role-based permissions",
-      "API key management",
-      "Secure authentication",
-    ],
-    color: "orange",
+      'Protect your infrastructure with role-based access control and secure API authentication.',
+    capabilities: ['Role-based permissions', 'API key management', 'Secure authentication'],
+    color: 'orange',
   },
   {
-    number: "06",
-    icon: "⌘",
-    title: "Developer Tools",
+    number: '06',
+    icon: '⌘',
+    title: 'Developer Tools',
     description:
-      "Everything developers need to integrate, debug, and manage background processing workflows.",
-    capabilities: [
-      "Developer-friendly APIs",
-      "Logs and event tracking",
-      "Integration playground",
-    ],
-    color: "pink",
+      'Everything developers need to integrate, debug, and manage background processing workflows.',
+    capabilities: ['Developer-friendly APIs', 'Logs and event tracking', 'Integration playground'],
+    color: 'pink',
   },
 ];
 
 const colorStyles: Record<string, string> = {
-  blue: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  purple: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
-  cyan: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
-  emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  orange: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
-  pink: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
+  blue: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+  purple: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+  cyan: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
+  emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+  orange: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
+  pink: 'bg-pink-500/10 text-pink-600 dark:text-pink-400',
 };
 
 export default function FeaturesPage(): ReactElement {
-
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
-
       <main>
         {/* Hero Section */}
         <section className="relative px-6 pb-16 pt-24 sm:pt-32">
           <div className="mx-auto max-w-7xl text-center">
-
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
               <span className="h-2 w-2 animate-pulse rounded-full bg-blue-500" />
               Powerful Features
@@ -126,9 +104,8 @@ export default function FeaturesPage(): ReactElement {
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
-              FluxGrid provides a powerful infrastructure for managing,
-              processing, and scaling background jobs with reliability,
-              performance, and complete control.
+              FluxGrid provides a powerful infrastructure for managing, processing, and scaling
+              background jobs with reliability, performance, and complete control.
             </p>
 
             <div className="mt-9 flex flex-wrap justify-center gap-4">
@@ -152,21 +129,18 @@ export default function FeaturesPage(): ReactElement {
         {/* Features Section */}
         <section className="px-6 py-16 sm:py-20">
           <div className="mx-auto max-w-7xl">
-
             <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
                 <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">
                   What We Offer
                 </span>
 
-                <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-                  Built for Modern Workflows
-                </h2>
+                <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Built for Modern Workflows</h2>
               </div>
 
               <p className="max-w-md leading-7 text-slate-600 dark:text-slate-400">
-                Explore the tools and capabilities that make FluxGrid
-                a reliable job processing platform.
+                Explore the tools and capabilities that make FluxGrid a reliable job processing
+                platform.
               </p>
             </div>
 
@@ -190,9 +164,7 @@ export default function FeaturesPage(): ReactElement {
                   </div>
 
                   {/* Card Content */}
-                  <h3 className="mt-7 text-xl font-bold">
-                    {feature.title}
-                  </h3>
+                  <h3 className="mt-7 text-xl font-bold">{feature.title}</h3>
 
                   <p className="mt-3 min-h-20 text-sm leading-7 text-slate-600 dark:text-slate-400">
                     {feature.description}
@@ -224,7 +196,6 @@ export default function FeaturesPage(): ReactElement {
         {/* CTA Section */}
         <section className="px-6 py-20">
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-linear-to-br from-blue-600 to-purple-700 px-7 py-16 text-center text-white sm:px-16">
-
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
             <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full border border-white/10" />
 
@@ -238,8 +209,7 @@ export default function FeaturesPage(): ReactElement {
               </h2>
 
               <p className="mx-auto mt-5 max-w-xl leading-7 text-blue-100">
-                Start building scalable background job processing
-                workflows with FluxGrid.
+                Start building scalable background job processing workflows with FluxGrid.
               </p>
 
               <a

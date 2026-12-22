@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Briefcase,
   Activity,
@@ -10,46 +10,46 @@ import {
   ShieldCheck,
   Zap,
   CheckCircle2,
-} from "lucide-react";
+} from 'lucide-react';
 
 // Mock Data
 const summaryData = [
   {
-    title: "JOBS SUBMITTED",
+    title: 'JOBS SUBMITTED',
     used: 12450,
     limit: 50000,
     icon: Briefcase,
-    color: "text-blue-500",
-    bg: "bg-blue-50 dark:bg-blue-500/10",
+    color: 'text-blue-500',
+    bg: 'bg-blue-50 dark:bg-blue-500/10',
   },
   {
-    title: "API REQUESTS",
+    title: 'API REQUESTS',
     used: 850000,
     limit: 1000000,
     icon: Activity,
-    color: "text-emerald-500",
-    bg: "bg-emerald-50 dark:bg-emerald-500/10",
+    color: 'text-emerald-500',
+    bg: 'bg-emerald-50 dark:bg-emerald-500/10',
   },
   {
-    title: "STORAGE USED",
+    title: 'STORAGE USED',
     used: 45,
     limit: 100,
-    suffix: "GB",
+    suffix: 'GB',
     icon: HardDrive,
-    color: "text-violet-500",
-    bg: "bg-violet-50 dark:bg-violet-500/10",
+    color: 'text-violet-500',
+    bg: 'bg-violet-50 dark:bg-violet-500/10',
   },
 ];
 
 const detailedMetrics = [
-  { label: "API Requests", used: 850000, limit: 1000000, unit: "" },
-  { label: "Job Submissions", used: 12450, limit: 50000, unit: "" },
-  { label: "Compute Time", used: 320, limit: 1000, unit: "hrs" },
-  { label: "Storage", used: 45, limit: 100, unit: "GB" },
+  { label: 'API Requests', used: 850000, limit: 1000000, unit: '' },
+  { label: 'Job Submissions', used: 12450, limit: 50000, unit: '' },
+  { label: 'Compute Time', used: 320, limit: 1000, unit: 'hrs' },
+  { label: 'Storage', used: 45, limit: 100, unit: 'GB' },
 ];
 
 export default function UsageQuotas(): React.ReactElement {
-  const [month, setMonth] = useState("Current Month");
+  const [month, setMonth] = useState('Current Month');
   const [isRequesting, setIsRequesting] = useState(false);
   const [requestSent, setRequestSent] = useState(false);
 
@@ -65,22 +65,21 @@ export default function UsageQuotas(): React.ReactElement {
   // Helper to calculate percentage and colors
   const getProgressData = (used: number, limit: number) => {
     const percentage = Math.min((used / limit) * 100, 100);
-    let colorClass = "bg-emerald-500";
-    if (percentage >= 90) colorClass = "bg-red-500";
-    else if (percentage >= 75) colorClass = "bg-amber-500";
-    
+    let colorClass = 'bg-emerald-500';
+    if (percentage >= 90) colorClass = 'bg-red-500';
+    else if (percentage >= 75) colorClass = 'bg-amber-500';
+
     return { percentage, colorClass };
   };
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           USAGE & QUOTAS
         </h1>
-        
+
         <div className="relative">
           <select
             value={month}
@@ -91,7 +90,10 @@ export default function UsageQuotas(): React.ReactElement {
             <option value="Last Month">Last Month</option>
             <option value="Last 3 Months">Last 3 Months</option>
           </select>
-          <ChevronDown size={15} className="pointer-events-none absolute right-3 top-2.5 text-slate-400" />
+          <ChevronDown
+            size={15}
+            className="pointer-events-none absolute right-3 top-2.5 text-slate-400"
+          />
         </div>
       </div>
 
@@ -100,7 +102,7 @@ export default function UsageQuotas(): React.ReactElement {
         {summaryData.map((item) => {
           const Icon = item.icon;
           const { percentage } = getProgressData(item.used, item.limit);
-          
+
           return (
             <div
               key={item.title}
@@ -139,11 +141,11 @@ export default function UsageQuotas(): React.ReactElement {
           <Gauge size={16} className="text-blue-500" />
           Resource Utilization
         </h3>
-        
+
         <div className="space-y-6">
           {detailedMetrics.map((metric) => {
             const { percentage, colorClass } = getProgressData(metric.used, metric.limit);
-            
+
             return (
               <div key={metric.label}>
                 <div className="mb-2 flex items-center justify-between text-sm">
@@ -151,7 +153,8 @@ export default function UsageQuotas(): React.ReactElement {
                     {metric.label}
                   </span>
                   <span className="text-slate-500 font-mono text-xs">
-                    {metric.used.toLocaleString()} {metric.unit} / {metric.limit.toLocaleString()} {metric.unit} 
+                    {metric.used.toLocaleString()} {metric.unit} / {metric.limit.toLocaleString()}{' '}
+                    {metric.unit}
                     <span className="ml-2 font-bold text-slate-900 dark:text-white">
                       ({Math.round(percentage)}%)
                     </span>
@@ -202,14 +205,14 @@ export default function UsageQuotas(): React.ReactElement {
             <ShieldCheck size={16} />
             View Plan
           </button>
-          
+
           <button
             onClick={handleRequestIncrease}
             disabled={isRequesting || requestSent}
             className={`flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition ${
-              requestSent 
-                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                : "bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-60"
+              requestSent
+                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                : 'bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-60'
             }`}
           >
             {requestSent ? (
@@ -220,7 +223,7 @@ export default function UsageQuotas(): React.ReactElement {
             ) : (
               <>
                 <ArrowUpRight size={16} />
-                {isRequesting ? "Requesting..." : "Request Limit Increase*"}
+                {isRequesting ? 'Requesting...' : 'Request Limit Increase*'}
               </>
             )}
           </button>
@@ -230,7 +233,6 @@ export default function UsageQuotas(): React.ReactElement {
           *Limit increase requests are subject to plan upgrade approval.
         </p>
       </div>
-
     </div>
   );
 }

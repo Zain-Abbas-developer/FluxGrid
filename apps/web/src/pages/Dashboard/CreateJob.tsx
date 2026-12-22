@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   ArrowLeft,
   ChevronDown,
@@ -8,17 +8,17 @@ import {
   FileJson,
   Play,
   Settings,
-} from "lucide-react";
+} from 'lucide-react';
 
 export default function CreateJob(): React.ReactElement {
   // Form State
-  const [jobName, setJobName] = useState("");
-  const [jobType, setJobType] = useState("");
-  const [queue, setQueue] = useState("");
-  const [priority, setPriority] = useState("Normal");
-  const [maxAttempts, setMaxAttempts] = useState("3");
+  const [jobName, setJobName] = useState('');
+  const [jobType, setJobType] = useState('');
+  const [queue, setQueue] = useState('');
+  const [priority, setPriority] = useState('Normal');
+  const [maxAttempts, setMaxAttempts] = useState('3');
   const [payload, setPayload] = useState('{\n  "task": "generate-report"\n}');
-  
+
   // UI State
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [jsonError, setJsonError] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export default function CreateJob(): React.ReactElement {
       setTimeout(() => setJsonSuccess(false), 3000);
     } catch {
       setJsonSuccess(false);
-      setJsonError("Invalid JSON format. Please check your syntax.");
+      setJsonError('Invalid JSON format. Please check your syntax.');
     }
   };
 
@@ -46,7 +46,7 @@ export default function CreateJob(): React.ReactElement {
       setTimeout(() => setJsonSuccess(false), 3000);
     } catch {
       setJsonSuccess(false);
-      setJsonError("Cannot format invalid JSON.");
+      setJsonError('Cannot format invalid JSON.');
     }
   };
 
@@ -54,11 +54,11 @@ export default function CreateJob(): React.ReactElement {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!jobName.trim()) {
-      alert("Job Name is required.");
+      alert('Job Name is required.');
       return;
     }
     // Simulate API call
-    console.log("Submitting Job:", {
+    console.log('Submitting Job:', {
       jobName,
       jobType,
       queue,
@@ -66,7 +66,7 @@ export default function CreateJob(): React.ReactElement {
       maxAttempts,
       payload: JSON.parse(payload),
     });
-    alert("Job submitted successfully!");
+    alert('Job submitted successfully!');
   };
 
   return (
@@ -78,7 +78,7 @@ export default function CreateJob(): React.ReactElement {
             CREATE JOB
           </h1>
         </div>
-        <button 
+        <button
           type="button"
           className="flex items-center gap-2 rounded-lg text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
         >
@@ -90,7 +90,6 @@ export default function CreateJob(): React.ReactElement {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* MAIN DETAILS CARD */}
         <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-          
           {/* Job Name */}
           <div className="mb-6">
             <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -124,7 +123,10 @@ export default function CreateJob(): React.ReactElement {
                   <option value="export">Export</option>
                   <option value="sync">Sync</option>
                 </select>
-                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-3 text-slate-400" />
+                <ChevronDown
+                  size={16}
+                  className="pointer-events-none absolute right-3 top-3 text-slate-400"
+                />
               </div>
             </div>
 
@@ -143,7 +145,10 @@ export default function CreateJob(): React.ReactElement {
                   <option value="high-priority">High Priority</option>
                   <option value="background">Background</option>
                 </select>
-                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-3 text-slate-400" />
+                <ChevronDown
+                  size={16}
+                  className="pointer-events-none absolute right-3 top-3 text-slate-400"
+                />
               </div>
             </div>
           </div>
@@ -165,7 +170,10 @@ export default function CreateJob(): React.ReactElement {
                   <option value="High">High</option>
                   <option value="Critical">Critical</option>
                 </select>
-                <ChevronDown size={16} className="pointer-events-none absolute right-3 top-3 text-slate-400" />
+                <ChevronDown
+                  size={16}
+                  className="pointer-events-none absolute right-3 top-3 text-slate-400"
+                />
               </div>
             </div>
 
@@ -192,7 +200,7 @@ export default function CreateJob(): React.ReactElement {
               <FileJson size={16} className="text-blue-500" />
               Input Payload (JSON)
             </label>
-            
+
             {/* Validation Message */}
             {jsonError && (
               <span className="flex items-center gap-1 text-xs font-medium text-red-500">
@@ -244,7 +252,7 @@ export default function CreateJob(): React.ReactElement {
               ADVANCED OPTIONS
             </span>
             <span className="flex items-center gap-1 text-xs text-slate-500">
-              {showAdvanced ? "Collapse" : "Expand"}
+              {showAdvanced ? 'Collapse' : 'Expand'}
               {showAdvanced ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
             </span>
           </button>
@@ -252,13 +260,11 @@ export default function CreateJob(): React.ReactElement {
           {showAdvanced && (
             <div className="border-t border-slate-200 p-6 dark:border-slate-800">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  "Timeout",
-                  "Schedule Time",
-                  "Idempotency Key",
-                  "Retry Policy",
-                ].map((option) => (
-                  <div key={option} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400">
+                {['Timeout', 'Schedule Time', 'Idempotency Key', 'Retry Policy'].map((option) => (
+                  <div
+                    key={option}
+                    className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-400"
+                  >
                     {option}
                   </div>
                 ))}

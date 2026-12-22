@@ -1,6 +1,5 @@
-
-import { WorkflowModel } from "../models/workflow.model.js";
-import type { Types } from "mongoose";
+import { WorkflowModel } from '../models/workflow.model.js';
+import type { Types } from 'mongoose';
 
 export interface CreateWorkflowData {
   organizationId: Types.ObjectId | string;
@@ -26,8 +25,8 @@ export interface UpdateWorkflowData {
   name?: string;
   description?: string;
   status?: string;
-  steps?: CreateWorkflowData["steps"];
-  settings?: CreateWorkflowData["settings"];
+  steps?: CreateWorkflowData['steps'];
+  settings?: CreateWorkflowData['settings'];
 }
 
 export class WorkflowRepository {
@@ -36,13 +35,10 @@ export class WorkflowRepository {
   }
 
   async findById(id: string) {
-    return WorkflowModel.findById(id, {_id: 1 });
+    return WorkflowModel.findById(id, { _id: 1 });
   }
 
-  async findByIdAndOrganization(
-    id: string,
-    organizationId: string
-  ) {
+  async findByIdAndOrganization(id: string, organizationId: string) {
     return WorkflowModel.findOne({
       _id: id,
       organizationId,
@@ -56,13 +52,7 @@ export class WorkflowRepository {
     status?: string;
     search?: string;
   }) {
-    const {
-      organizationId,
-      page = 1,
-      limit = 20,
-      status,
-      search,
-    } = options;
+    const { organizationId, page = 1, limit = 20, status, search } = options;
 
     const filter: Record<string, unknown> = {
       organizationId,
@@ -71,11 +61,11 @@ export class WorkflowRepository {
     if (status) filter.status = status;
 
     if (search) {
-      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
       filter.name = {
         $regex: escaped,
-        $options: "i",
+        $options: 'i',
       };
     }
 
@@ -102,11 +92,7 @@ export class WorkflowRepository {
     };
   }
 
-  async updateByIdAndOrganization(
-    id: string,
-    organizationId: string,
-    data: UpdateWorkflowData
-  ) {
+  async updateByIdAndOrganization(id: string, organizationId: string, data: UpdateWorkflowData) {
     return WorkflowModel.findOneAndUpdate(
       {
         _id: id,
@@ -121,7 +107,7 @@ export class WorkflowRepository {
       {
         new: true,
         runValidators: true,
-      }
+      },
     );
   }
 
@@ -129,7 +115,7 @@ export class WorkflowRepository {
     id: string,
     organizationId: string,
     expectedStatus: string,
-    newStatus: string
+    newStatus: string,
   ) {
     return WorkflowModel.findOneAndUpdate(
       {
@@ -144,7 +130,7 @@ export class WorkflowRepository {
       {
         new: true,
         runValidators: true,
-      }
+      },
     );
   }
 
@@ -158,31 +144,25 @@ export class WorkflowRepository {
       },
       {
         new: true,
-      }
+      },
     );
   }
 
-  async deleteByIdAndOrganization(
-    id: string,
-    organizationId: string
-  ) {
+  async deleteByIdAndOrganization(id: string, organizationId: string) {
     return WorkflowModel.findOneAndDelete({
       _id: id,
       organizationId,
       status: {
-        $in: ["DRAFT", "ARCHIVED"],
+        $in: ['DRAFT', 'ARCHIVED'],
       },
     });
   }
 
-  async countByOrganization(
-    organizationId: string
-  ) {
+  async countByOrganization(organizationId: string) {
     return WorkflowModel.countDocuments({
       organizationId,
     });
   }
 }
 
-export const workflowRepository =
-  new WorkflowRepository();
+export const workflowRepository = new WorkflowRepository();

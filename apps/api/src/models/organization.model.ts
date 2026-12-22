@@ -1,23 +1,8 @@
+import { Schema, model, type InferSchemaType } from 'mongoose';
 
-import {
-  Schema,
-  model,
-  type InferSchemaType,
-} from "mongoose";
+export const ORGANIZATION_STATUSES = ['ACTIVE', 'SUSPENDED', 'PENDING', 'CANCELLED'] as const;
 
-export const ORGANIZATION_STATUSES = [
-  "ACTIVE",
-  "SUSPENDED",
-  "PENDING",
-  "CANCELLED",
-] as const;
-
-export const ORGANIZATION_PLANS = [
-  "FREE",
-  "STARTER",
-  "PRO",
-  "ENTERPRISE",
-] as const;
+export const ORGANIZATION_PLANS = ['FREE', 'STARTER', 'PRO', 'ENTERPRISE'] as const;
 
 const organizationSchema = new Schema(
   {
@@ -40,25 +25,25 @@ const organizationSchema = new Schema(
     description: {
       type: String,
       maxlength: 500,
-      default: "",
+      default: '',
     },
 
     ownerId: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
       required: true,
     },
 
     status: {
       type: String,
       enum: ORGANIZATION_STATUSES,
-      default: "PENDING",
+      default: 'PENDING',
     },
 
     plan: {
       type: String,
       enum: ORGANIZATION_PLANS,
-      default: "FREE",
+      default: 'FREE',
     },
 
     limits: {
@@ -115,7 +100,7 @@ const organizationSchema = new Schema(
     settings: {
       timezone: {
         type: String,
-        default: "UTC",
+        default: 'UTC',
       },
 
       notificationsEnabled: {
@@ -127,16 +112,11 @@ const organizationSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
 organizationSchema.index({ status: 1, createdAt: -1 });
 
-export type Organization = InferSchemaType<
-  typeof organizationSchema
->;
+export type Organization = InferSchemaType<typeof organizationSchema>;
 
-export const OrganizationModel = model(
-  "Organization",
-  organizationSchema
-);
+export const OrganizationModel = model('Organization', organizationSchema);

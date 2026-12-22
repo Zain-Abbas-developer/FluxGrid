@@ -133,9 +133,8 @@
 
 // export const organizationController = new OrganizationController();
 
-
-import type { Request, Response, NextFunction } from "express";
-import { organizationService } from "../services/organization.services.js";
+import type { Request, Response, NextFunction } from 'express';
+import { organizationService } from '../services/organization.services.js';
 
 export class OrganizationController {
   async create(req: Request, res: Response, next: NextFunction) {
@@ -154,7 +153,7 @@ export class OrganizationController {
     try {
       const result = await organizationService.getOrganizationForActor(
         req.params.id as string,
-        req.user!
+        req.user!,
       );
       res.json({ success: true, data: result });
     } catch (error) {
@@ -172,7 +171,7 @@ export class OrganizationController {
           plan: req.query.plan as string,
           search: req.query.search as string,
         },
-        req.user!
+        req.user!,
       );
       res.json({ success: true, data: result });
     } catch (error) {
@@ -185,7 +184,7 @@ export class OrganizationController {
       const result = await organizationService.updateOrganizationForActor(
         req.params.id as string,
         req.body,
-        req.user!
+        req.user!,
       );
       res.json({ success: true, data: result });
     } catch (error) {
@@ -204,10 +203,7 @@ export class OrganizationController {
 
   async updateMe(req: Request, res: Response, next: NextFunction) {
     try {
-      const result = await organizationService.updateMyOrganization(
-        req.user!,
-        req.body
-      );
+      const result = await organizationService.updateMyOrganization(req.user!, req.body);
       res.json({ success: true, data: result });
     } catch (error) {
       next(error);
@@ -216,12 +212,11 @@ export class OrganizationController {
 
   async updateStatus(req: Request, res: Response, next: NextFunction) {
     try {
-      const result =
-        await organizationService.updateOrganizationStatusForActor(
-          req.params.id as string,
-          req.body.status,
-          req.user!
-        );
+      const result = await organizationService.updateOrganizationStatusForActor(
+        req.params.id as string,
+        req.body.status,
+        req.user!,
+      );
       res.json({ success: true, data: result });
     } catch (error) {
       next(error);
@@ -233,7 +228,7 @@ export class OrganizationController {
       const result = await organizationService.updatePlanForActor(
         req.params.id as string,
         req.body.plan,
-        req.user!
+        req.user!,
       );
       res.json({ success: true, data: result });
     } catch (error) {
@@ -243,10 +238,7 @@ export class OrganizationController {
 
   async getUsage(req: Request, res: Response, next: NextFunction) {
     try {
-      const result = await organizationService.getUsageForActor(
-        req.params.id as string,
-        req.user!
-      );
+      const result = await organizationService.getUsageForActor(req.params.id as string, req.user!);
       res.json({ success: true, data: result });
     } catch (error) {
       next(error);
@@ -257,7 +249,7 @@ export class OrganizationController {
     try {
       const result = await organizationService.deleteOrganizationForActor(
         req.params.id as string,
-        req.user!
+        req.user!,
       );
       res.json({ success: true, data: result });
     } catch (error) {

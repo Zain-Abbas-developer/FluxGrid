@@ -1,4 +1,3 @@
-
 // import type { Request, Response, NextFunction } from "express";
 // import { workflowService } from "../services/workflow.services.js";
 
@@ -115,18 +114,16 @@
 
 // export const workflowController = new WorkflowController();
 
-
-
-import type { Request, Response, NextFunction } from "express";
-import { workflowService } from "../services/workflow.services.js";
+import type { Request, Response, NextFunction } from 'express';
+import { workflowService } from '../services/workflow.services.js';
 
 export class WorkflowController {
   async create(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.createWorkflow({
         ...req.body,
-        organizationId: req.user!.organizationId as string,   // FIX
-        createdBy: req.user!.id,                               // FIX
+        organizationId: req.user!.organizationId as string, // FIX
+        createdBy: req.user!.id, // FIX
       });
 
       res.status(201).json({ success: true, data: result });
@@ -138,8 +135,8 @@ export class WorkflowController {
   async getOne(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.getWorkflow(
-        req.params.id as string,                               // FIX
-        req.user!.organizationId as string                     // FIX
+        req.params.id as string, // FIX
+        req.user!.organizationId as string, // FIX
       );
 
       res.json({ success: true, data: result });
@@ -151,7 +148,7 @@ export class WorkflowController {
   async getAll(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.getWorkflows({
-        organizationId: req.user!.organizationId as string,    // FIX (2 errors: possibly undefined + string|undefined)
+        organizationId: req.user!.organizationId as string, // FIX (2 errors: possibly undefined + string|undefined)
         page: Number(req.query.page) || 1,
         limit: Number(req.query.limit) || 20,
         status: req.query.status as string,
@@ -167,9 +164,9 @@ export class WorkflowController {
   async update(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.updateWorkflow(
-        req.params.id as string,                               // FIX
-        req.user!.organizationId as string,                    // FIX
-        req.body
+        req.params.id as string, // FIX
+        req.user!.organizationId as string, // FIX
+        req.body,
       );
 
       res.json({ success: true, data: result });
@@ -181,8 +178,8 @@ export class WorkflowController {
   async activate(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.activateWorkflow(
-        req.params.id as string,                               // FIX
-        req.user!.organizationId as string                     // FIX
+        req.params.id as string, // FIX
+        req.user!.organizationId as string, // FIX
       );
 
       res.json({ success: true, data: result });
@@ -194,8 +191,8 @@ export class WorkflowController {
   async pause(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.pauseWorkflow(
-        req.params.id as string,                               // FIX
-        req.user!.organizationId as string                     // FIX
+        req.params.id as string, // FIX
+        req.user!.organizationId as string, // FIX
       );
 
       res.json({ success: true, data: result });
@@ -207,8 +204,8 @@ export class WorkflowController {
   async archive(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.archiveWorkflow(
-        req.params.id as string,                               // FIX
-        req.user!.organizationId as string                     // FIX
+        req.params.id as string, // FIX
+        req.user!.organizationId as string, // FIX
       );
 
       res.json({ success: true, data: result });
@@ -220,8 +217,8 @@ export class WorkflowController {
   async delete(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await workflowService.deleteWorkflow(
-        req.params.id as string,                               // FIX
-        req.user!.organizationId as string                     // FIX
+        req.params.id as string, // FIX
+        req.user!.organizationId as string, // FIX
       );
 
       res.json({ success: true, data: result });

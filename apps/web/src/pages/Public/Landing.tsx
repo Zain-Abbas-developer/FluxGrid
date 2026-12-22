@@ -1,14 +1,13 @@
-import type { ReactElement } from "react";
+import type { ReactElement } from 'react';
 
 // import Navbar from '../../components/common/Navbar.tsx'
 // import Footer from '../../components/common/Footer.tsx'
-import Hero from '../../components/landing/Hero.tsx'
-import Features from '../../components/landing/Features.tsx'
-import HowItWorks from '../../components/landing/HowItWork.tsx'
-import UseCases from '../../components/landing/UseCases.tsx'
-import SecurityAndDeveloperExperience from '../../components/landing/SecurityAndDeveloperExperience.tsx'
-import FinalCTA from '../../components/landing/FinalCTA.tsx'
-
+import Hero from '../../components/landing/Hero.tsx';
+import Features from '../../components/landing/Features.tsx';
+import HowItWorks from '../../components/landing/HowItWork.tsx';
+import UseCases from '../../components/landing/UseCases.tsx';
+import SecurityAndDeveloperExperience from '../../components/landing/SecurityAndDeveloperExperience.tsx';
+import FinalCTA from '../../components/landing/FinalCTA.tsx';
 
 export default function LandingPage(): ReactElement {
   return (

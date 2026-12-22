@@ -1,6 +1,16 @@
 // import React, from 'react';
-import { ArrowRight, Check, Code2, Layers, Cpu, ArrowDown, Database, CheckCircle2, type LucideIcon } from 'lucide-react';
-import {PRIMARY_BUTTON, SECONDARY_BUTTON, TECH_LABELS, TONES} from './index.ts'
+import {
+  ArrowRight,
+  Check,
+  Code2,
+  Layers,
+  Cpu,
+  ArrowDown,
+  Database,
+  CheckCircle2,
+  type LucideIcon,
+} from 'lucide-react';
+import { PRIMARY_BUTTON, SECONDARY_BUTTON, TECH_LABELS, TONES } from './index.ts';
 
 type ArchNodeData = {
   icon: LucideIcon;
@@ -10,9 +20,9 @@ type ArchNodeData = {
 };
 
 const ARCHITECTURE_NODES: ArchNodeData[] = [
-  { icon: Code2, title: "API", description: "Job Submission", tone: "blue" },
-  { icon: Layers, title: "Redis / BullMQ", description: "Queue Management", tone: "violet" },
-  { icon: Cpu, title: "Workers", description: "Job Processing", tone: "emerald" },
+  { icon: Code2, title: 'API', description: 'Job Submission', tone: 'blue' },
+  { icon: Layers, title: 'Redis / BullMQ', description: 'Queue Management', tone: 'violet' },
+  { icon: Cpu, title: 'Workers', description: 'Job Processing', tone: 'emerald' },
 ];
 
 function FlowConnector() {
@@ -35,9 +45,7 @@ function ArchNode({ icon: Icon, title, description, tone }: ArchNodeData) {
       >
         <Icon className="h-4 w-4" />
       </span>
-      <p className="mt-2 text-xs font-semibold text-slate-900 dark:text-slate-100">
-        {title}
-      </p>
+      <p className="mt-2 text-xs font-semibold text-slate-900 dark:text-slate-100">{title}</p>
       <p className="mt-0.5 text-[11px] leading-tight text-slate-500 dark:text-slate-400">
         {description}
       </p>
@@ -123,8 +131,6 @@ function ArchitecturePreview() {
   );
 }
 
-
-
 const Hero = () => {
   return (
     <section id="top" className="relative overflow-hidden">
@@ -153,9 +159,8 @@ const Hero = () => {
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            Submit, process, and monitor background jobs from one powerful
-            platform. Build reliable workflows with distributed workers,
-            intelligent queues, and real-time monitoring.
+            Submit, process, and monitor background jobs from one powerful platform. Build reliable
+            workflows with distributed workers, intelligent queues, and real-time monitoring.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -163,7 +168,7 @@ const Hero = () => {
               Get Started Free
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href={"/docs"} className={SECONDARY_BUTTON}>
+            <a href={'/docs'} className={SECONDARY_BUTTON}>
               <Code2 className="h-4 w-4" />
               Explore Documentation
             </a>
@@ -190,6 +195,6 @@ const Hero = () => {
       </div>
     </section>
   );
-}
+};
 
 export default Hero;

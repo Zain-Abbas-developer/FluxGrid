@@ -1,5 +1,4 @@
-
-import { z } from "zod";
+import { z } from 'zod';
 
 const workflowStepSchema = z.object({
   id: z.string().min(1).max(100),
@@ -15,17 +14,16 @@ export const createWorkflowSchema = z.object({
   steps: z.array(workflowStepSchema).min(1).max(100),
 });
 
-export const updateWorkflowSchema = z.object({
-  name: z.string().trim().min(2).max(150).optional(),
-  description: z.string().trim().max(2000).nullable().optional(),
-  steps: z.array(workflowStepSchema).min(1).max(100).optional(),
-}).refine(
-  (data) => Object.keys(data).length > 0,
-  { message: "At least one field is required." }
-);
+export const updateWorkflowSchema = z
+  .object({
+    name: z.string().trim().min(2).max(150).optional(),
+    description: z.string().trim().max(2000).nullable().optional(),
+    steps: z.array(workflowStepSchema).min(1).max(100).optional(),
+  })
+  .refine((data) => Object.keys(data).length > 0, { message: 'At least one field is required.' });
 
 export const updateWorkflowStatusSchema = z.object({
-  status: z.enum(["DRAFT", "ACTIVE", "PAUSED", "ARCHIVED"]),
+  status: z.enum(['DRAFT', 'ACTIVE', 'PAUSED', 'ARCHIVED']),
 });
 
 export const workflowIdParamsSchema = z.object({

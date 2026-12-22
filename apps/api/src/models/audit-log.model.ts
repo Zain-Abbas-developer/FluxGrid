@@ -1,44 +1,39 @@
-
-import {
-  Schema,
-  model,
-  type InferSchemaType,
-} from "mongoose";
+import { Schema, model, type InferSchemaType } from 'mongoose';
 
 export const AUDIT_ACTIONS = [
-  "USER_CREATED",
-  "USER_UPDATED",
-  "USER_DELETED",
-  "USER_LOGIN",
-  "USER_LOGOUT",
+  'USER_CREATED',
+  'USER_UPDATED',
+  'USER_DELETED',
+  'USER_LOGIN',
+  'USER_LOGOUT',
 
-  "ORGANIZATION_CREATED",
-  "ORGANIZATION_UPDATED",
-  "ORGANIZATION_SUSPENDED",
+  'ORGANIZATION_CREATED',
+  'ORGANIZATION_UPDATED',
+  'ORGANIZATION_SUSPENDED',
 
-  "JOB_CREATED",
-  "JOB_CANCELLED",
-  "JOB_RETRIED",
+  'JOB_CREATED',
+  'JOB_CANCELLED',
+  'JOB_RETRIED',
 
-  "WORKFLOW_CREATED",
-  "WORKFLOW_UPDATED",
-  "WORKFLOW_DELETED",
+  'WORKFLOW_CREATED',
+  'WORKFLOW_UPDATED',
+  'WORKFLOW_DELETED',
 
-  "SYSTEM_CONFIGURATION_UPDATED",
-  "PERMISSION_CHANGED",
+  'SYSTEM_CONFIGURATION_UPDATED',
+  'PERMISSION_CHANGED',
 ] as const;
 
 const auditLogSchema = new Schema(
   {
     organizationId: {
       type: Schema.Types.ObjectId,
-      ref: "Organization",
+      ref: 'Organization',
       default: null,
     },
 
     actorId: {
       type: Schema.Types.ObjectId,
-      ref: "User",
+      ref: 'User',
       default: null,
     },
 
@@ -101,7 +96,7 @@ const auditLogSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
 auditLogSchema.index({
@@ -125,11 +120,6 @@ auditLogSchema.index({
   createdAt: -1,
 });
 
-export type AuditLog = InferSchemaType<
-  typeof auditLogSchema
->;
+export type AuditLog = InferSchemaType<typeof auditLogSchema>;
 
-export const AuditLogModel = model(
-  "AuditLog",
-  auditLogSchema
-);
+export const AuditLogModel = model('AuditLog', auditLogSchema);

@@ -1,12 +1,8 @@
+import 'dotenv/config';
 
-import "dotenv/config";
+import { connectDatabase, disconnectDatabase } from './config/database.js';
 
-import {
-  connectDatabase,
-  disconnectDatabase,
-} from "./config/database.js";
-
-import { redis } from "./config/redis.js";
+import { redis } from './config/redis.js';
 
 import {
   computeWorker,
@@ -14,14 +10,9 @@ import {
   reportWorker,
   dataWorker,
   deadLetterQueue,
-} from "./workers/index.js";
+} from './workers/index.js';
 
-const workers = [
-  computeWorker,
-  emailWorker,
-  reportWorker,
-  dataWorker,
-];
+const workers = [computeWorker, emailWorker, reportWorker, dataWorker];
 
 async function startWorker() {
   try {
@@ -29,24 +20,21 @@ async function startWorker() {
 
     await redis.ping();
 
-    console.log("--------------------------------");
-    console.log("FluxGrid Worker Started");
-    console.log("--------------------------------");
+    console.log('--------------------------------');
+    console.log('FluxGrid Worker Started');
+    console.log('--------------------------------');
 
-    console.log("Compute Worker: Ready");
-    console.log("Email Worker: Ready");
-    console.log("Report Worker: Ready");
-    console.log("Data Worker: Ready");
-    console.log("Dead Letter Queue: Ready");
+    console.log('Compute Worker: Ready');
+    console.log('Email Worker: Ready');
+    console.log('Report Worker: Ready');
+    console.log('Data Worker: Ready');
+    console.log('Dead Letter Queue: Ready');
 
-    console.log("--------------------------------");
+    console.log('--------------------------------');
   } catch (error) {
-    console.error(
-      "Worker startup failed:",
-      error
-    );
+    console.error('Worker startup failed:', error);
 
-    await shutdown("startup_failure");
+    await shutdown('startup_failure');
 
     process.exitCode = 1;
   }
@@ -59,14 +47,10 @@ async function shutdown(signal: string) {
 
   shuttingDown = true;
 
-  console.log(
-    `${signal} received. Shutting down FluxGrid workers...`
-  );
+  console.log(`${signal} received. Shutting down FluxGrid workers...`);
 
   try {
-    await Promise.all(
-      workers.map((worker) => worker.close())
-    );
+    await Promise.all(workers.map((worker) => worker.close()));
 
     await deadLetterQueue.close();
 
@@ -74,23 +58,20 @@ async function shutdown(signal: string) {
 
     await disconnectDatabase();
 
-    console.log("Worker shutdown completed");
+    console.log('Worker shutdown completed');
   } catch (error) {
-    console.error(
-      "Worker shutdown error:",
-      error
-    );
+    console.error('Worker shutdown error:', error);
 
     process.exitCode = 1;
   }
 }
 
-process.once("SIGTERM", () => {
-  void shutdown("SIGTERM");
+process.once('SIGTERM', () => {
+  void shutdown('SIGTERM');
 });
 
-process.once("SIGINT", () => {
-  void shutdown("SIGINT");
+process.once('SIGINT', () => {
+  void shutdown('SIGINT');
 });
 
 await startWorker();

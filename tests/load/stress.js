@@ -12,15 +12,11 @@ export default function () {
     message: `Stress test ${__VU}-${__ITER}`,
   });
 
-  const res = http.post(
-    'http://localhost:8080/api/v1/jobs',
-    payload,
-    {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    }
-  );
+  const res = http.post('http://localhost:8080/api/v1/jobs', payload, {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
 
   check(res, {
     'status is 202': (r) => r.status === 202,

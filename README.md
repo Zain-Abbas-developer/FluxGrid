@@ -1,11 +1,11 @@
 <div align="center">
   <img src="apps/web/src/assets/fluxgrid_logo.svg" alt="FluxGrid logo" width="120" />
 
-  # FluxGrid
+# FluxGrid
 
-  **Move workloads. Scale workers. Observe the flow.**
+**Move workloads. Scale workers. Observe the flow.**
 
-  A distributed job-processing control plane for submitting asynchronous workloads, routing them through durable queues, and executing them on independently scalable workers.
+A distributed job-processing control plane for submitting asynchronous workloads, routing them through durable queues, and executing them on independently scalable workers.
 
   <p>
     <a href="#local-development">Quick start</a> ·
@@ -105,16 +105,16 @@ flowchart LR
 
 ### Component responsibilities
 
-| Component | Responsibility |
-| --- | --- |
-| React web app | Public pages and dashboard surfaces for jobs, queues, workers, analytics, administration, and developer tooling. |
-| Nginx | Routes traffic across the two API containers. |
-| Express API | Accepts job submissions, persists job records, and dispatches jobs to BullMQ queues. |
-| MongoDB | Stores job records and execution metadata. |
-| Redis | Provides the BullMQ transport and queue state. |
-| Node workers | Consume active queue messages and provide processor paths for the supported workloads with bounded concurrency. |
-| FastAPI compute service | Provides the Python compute boundary used by the compute workload. |
-| Dead-letter queue | Retains exhausted compute jobs with error context and attempt information. |
+| Component               | Responsibility                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| React web app           | Public pages and dashboard surfaces for jobs, queues, workers, analytics, administration, and developer tooling. |
+| Nginx                   | Routes traffic across the two API containers.                                                                    |
+| Express API             | Accepts job submissions, persists job records, and dispatches jobs to BullMQ queues.                             |
+| MongoDB                 | Stores job records and execution metadata.                                                                       |
+| Redis                   | Provides the BullMQ transport and queue state.                                                                   |
+| Node workers            | Consume active queue messages and provide processor paths for the supported workloads with bounded concurrency.  |
+| FastAPI compute service | Provides the Python compute boundary used by the compute workload.                                               |
+| Dead-letter queue       | Retains exhausted compute jobs with error context and attempt information.                                       |
 
 ## How a job moves through FluxGrid
 
@@ -128,18 +128,18 @@ flowchart LR
 
 ## Technology stack
 
-| Layer | Technology |
-| --- | --- |
-| Web | React 19, Vite, React Router, Tailwind CSS, Zustand, TanStack Query, Recharts |
-| API | Node.js 22, TypeScript, Express 5 |
-| Persistence | MongoDB with Mongoose |
-| Queueing | Redis with BullMQ and ioredis |
-| Compute service | Python 3.13, FastAPI, Pydantic, Uvicorn |
-| Validation and security foundations | Zod, Helmet, CORS, bcryptjs, JSON Web Token dependency |
-| Observability foundation | Pino and pino-http dependencies |
-| Infrastructure | Docker, Docker Compose, Nginx |
-| Testing and load tooling | Vitest, Supertest, Playwright, ESLint, k6 scenario files |
-| Workspace | pnpm 12 monorepo |
+| Layer                               | Technology                                                                    |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| Web                                 | React 19, Vite, React Router, Tailwind CSS, Zustand, TanStack Query, Recharts |
+| API                                 | Node.js 22, TypeScript, Express 5                                             |
+| Persistence                         | MongoDB with Mongoose                                                         |
+| Queueing                            | Redis with BullMQ and ioredis                                                 |
+| Compute service                     | Python 3.13, FastAPI, Pydantic, Uvicorn                                       |
+| Validation and security foundations | Zod, Helmet, CORS, bcryptjs, JSON Web Token dependency                        |
+| Observability foundation            | Pino and pino-http dependencies                                               |
+| Infrastructure                      | Docker, Docker Compose, Nginx                                                 |
+| Testing and load tooling            | Vitest, Supertest, Playwright, ESLint, k6 scenario files                      |
+| Workspace                           | pnpm 12 monorepo                                                              |
 
 ## Repository structure
 
@@ -203,13 +203,13 @@ Successful submission returns `202 Accepted` with the created `jobId` and `queue
 
 The web application defines the following role model:
 
-| Role | Intended responsibility |
-| --- | --- |
+| Role          | Intended responsibility                                                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `SUPER_ADMIN` | Full platform administration, including organizations, roles, system configuration, users, queues, workers, jobs, and audit views. |
-| `ORG_ADMIN` | Organization-level management of jobs, queues, workers, users, API keys, analytics, reports, and audit views. |
-| `OPERATOR` | Day-to-day job, queue, worker, analytics, and report operations without organization-wide administration. |
-| `ANALYST` | Read-only operational visibility plus report export and analytics access. |
-| `GUEST` | Limited dashboard, job, report, and profile access for external or restricted users. |
+| `ORG_ADMIN`   | Organization-level management of jobs, queues, workers, users, API keys, analytics, reports, and audit views.                      |
+| `OPERATOR`    | Day-to-day job, queue, worker, analytics, and report operations without organization-wide administration.                          |
+| `ANALYST`     | Read-only operational visibility plus report export and analytics access.                                                          |
+| `GUEST`       | Limited dashboard, job, report, and profile access for external or restricted users.                                               |
 
 The role and permission configuration is implemented in the web application. Backend authentication and server-side authorization enforcement are not yet complete, so this model should not be treated as a finished security boundary.
 
@@ -275,11 +275,11 @@ docker compose up --build
 
 Useful endpoints:
 
-| Endpoint | Service |
-| --- | --- |
-| `http://localhost:8080/health` | API through Nginx |
-| `http://localhost:8000/health` | Python compute service |
-| `http://localhost:8080/api/v1/jobs` | Job submission |
+| Endpoint                            | Service                |
+| ----------------------------------- | ---------------------- |
+| `http://localhost:8080/health`      | API through Nginx      |
+| `http://localhost:8000/health`      | Python compute service |
+| `http://localhost:8080/api/v1/jobs` | Job submission         |
 
 Stop the stack:
 
@@ -293,14 +293,14 @@ Worker replicas are represented explicitly in `docker-compose.yml` (`worker-1` t
 
 Compose supplies the core service configuration directly to containers:
 
-| Variable | Used by | Compose value |
-| --- | --- | --- |
-| `NODE_ENV` | API and workers | `production` |
-| `PORT` | API | `3000` |
-| `REDIS_HOST` | API and workers | `redis` |
-| `REDIS_PORT` | API and workers | `6379` |
-| `MONGO_URI` | API and workers | `mongodb://mongodb:27017/fluxgrid` |
-| `PYTHON_ENV` | Compute service | `production` |
+| Variable     | Used by         | Compose value                      |
+| ------------ | --------------- | ---------------------------------- |
+| `NODE_ENV`   | API and workers | `production`                       |
+| `PORT`       | API             | `3000`                             |
+| `REDIS_HOST` | API and workers | `redis`                            |
+| `REDIS_PORT` | API and workers | `6379`                             |
+| `MONGO_URI`  | API and workers | `mongodb://mongodb:27017/fluxgrid` |
+| `PYTHON_ENV` | Compute service | `production`                       |
 
 For local process execution, provide equivalent values in an ignored `.env` file. No `.env.example` is currently committed, so local environment documentation should be treated as a follow-up task.
 
@@ -308,11 +308,11 @@ For local process execution, provide equivalent values in an ignored `.env` file
 
 The repository contains k6 scenario definitions, not committed result output:
 
-| Scenario | Configuration | Purpose |
-| --- | --- | --- |
-| Baseline | 250 VUs for 10 seconds | Checks that job submission returns `202`. |
-| Stress | 50 VUs for 30 seconds | Sustained email-job submission. |
-| Heavy | Ramps to 500 VUs, holds for 1 minute, then ramps down | Exercises staged high concurrency with thresholds of `<5%` request failures and `<500 ms` p95 request duration. |
+| Scenario | Configuration                                         | Purpose                                                                                                         |
+| -------- | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Baseline | 250 VUs for 10 seconds                                | Checks that job submission returns `202`.                                                                       |
+| Stress   | 50 VUs for 30 seconds                                 | Sustained email-job submission.                                                                                 |
+| Heavy    | Ramps to 500 VUs, holds for 1 minute, then ramps down | Exercises staged high concurrency with thresholds of `<5%` request failures and `<500 ms` p95 request duration. |
 
 Run a scenario against the Compose stack, for example:
 

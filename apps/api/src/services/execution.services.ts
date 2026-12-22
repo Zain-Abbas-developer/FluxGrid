@@ -1,9 +1,8 @@
+import { executionRepository } from '../repositories/execution.repository.js';
+import { jobRepository } from '../repositories/job.repository.js';
 
-import { executionRepository } from "../repositories/execution.repository.js";
-import { jobRepository } from "../repositories/job.repository.js";
-
-import { AppError } from "../errors/AppError.js";
-import { ERROR_CODES } from "../errors/error.code.js";
+import { AppError } from '../errors/AppError.js';
+import { ERROR_CODES } from '../errors/error.code.js';
 
 export class ExecutionService {
   async createExecution(data: {
@@ -12,36 +11,23 @@ export class ExecutionService {
     attempt: number;
     workerId: string;
   }) {
-    const job = await jobRepository.findByIdAndOrganization(
-      data.jobId,
-      data.organizationId
-    );
+    const job = await jobRepository.findByIdAndOrganization(data.jobId, data.organizationId);
 
     if (!job) {
-      throw new AppError(
-        "Job not found",
-        404,
-        ERROR_CODES.JOB_NOT_FOUND
-      );
+      throw new AppError('Job not found', 404, ERROR_CODES.JOB_NOT_FOUND);
     }
 
     return executionRepository.create({
       ...data,
-      status: "PENDING",
+      status: 'PENDING',
     });
   }
 
   async startExecution(id: string) {
-    const execution = await executionRepository.startExecution(
-      id
-    );
+    const execution = await executionRepository.startExecution(id);
 
     if (!execution) {
-      throw new AppError(
-        "Execution cannot be started",
-        409,
-        ERROR_CODES.CONFLICT
-      );
+      throw new AppError('Execution cannot be started', 409, ERROR_CODES.CONFLICT);
     }
 
     return execution;
@@ -53,18 +39,15 @@ export class ExecutionService {
       result?: unknown;
       cpuTimeMs?: number;
       memoryUsedMB?: number;
-    }
+    },
   ) {
-    const execution = await executionRepository.completeExecution(
-      id,
-      data
-    );
+    const execution = await executionRepository.completeExecution(id, data);
 
     if (!execution) {
       throw new AppError(
-        "Execution is not running or has already finished",
+        'Execution is not running or has already finished',
         409,
-        ERROR_CODES.CONFLICT
+        ERROR_CODES.CONFLICT,
       );
     }
 
@@ -77,20 +60,12 @@ export class ExecutionService {
       code: string;
       message: string;
     },
-    status: "FAILED" | "TIMEOUT" | "CANCELLED" = "FAILED"
+    status: 'FAILED' | 'TIMEOUT' | 'CANCELLED' = 'FAILED',
   ) {
-    const execution = await executionRepository.failExecution(
-      id,
-      error,
-      status
-    );
+    const execution = await executionRepository.failExecution(id, error, status);
 
     if (!execution) {
-      throw new AppError(
-        "Execution cannot be updated",
-        409,
-        ERROR_CODES.CONFLICT
-      );
+      throw new AppError('Execution cannot be updated', 409, ERROR_CODES.CONFLICT);
     }
 
     return execution;
@@ -107,12 +82,9 @@ export class ExecutionService {
       limit?: number;
       status?: string;
       workerId?: string;
-    } = {}
+    } = {},
   ) {
-    return executionRepository.findByOrganization(
-      organizationId,
-      options
-    );
+    return executionRepository.findByOrganization(organizationId, options);
   }
 
   async getWorkerExecutions(workerId: string) {
@@ -120,9 +92,7 @@ export class ExecutionService {
   }
 
   async getStatistics(organizationId: string) {
-    return executionRepository.countByStatus(
-      organizationId
-    );
+    return executionRepository.countByStatus(organizationId);
   }
 }
 

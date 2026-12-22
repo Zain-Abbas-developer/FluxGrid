@@ -1,7 +1,6 @@
-
-import type { ReactNode } from "react";
-import { useAuth } from "../../context/AuthContext";
-import type { Permission } from "../../config/permissions";
+import type { ReactNode } from 'react';
+import { useAuth } from '../../context/AuthContext';
+import type { Permission } from '../../config/permissions';
 
 interface PermissionGateProps {
   permission: Permission | Permission[];
@@ -18,13 +17,9 @@ const PermissionGate = ({
 }: PermissionGateProps) => {
   const { hasPermission } = useAuth();
 
-  const permissions = Array.isArray(permission)
-    ? permission
-    : [permission];
+  const permissions = Array.isArray(permission) ? permission : [permission];
 
-  const allowed = requireAll
-    ? permissions.every(hasPermission)
-    : permissions.some(hasPermission);
+  const allowed = requireAll ? permissions.every(hasPermission) : permissions.some(hasPermission);
 
   return allowed ? <>{children}</> : <>{fallback}</>;
 };

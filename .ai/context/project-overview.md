@@ -1,4 +1,3 @@
-
 # FluxGrid Project Overview
 
 ## Product
@@ -42,3 +41,4 @@ Backend API
      +-----+-----+
      |     |     |
  Worker Worker Worker
+```

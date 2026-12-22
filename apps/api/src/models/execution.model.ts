@@ -1,30 +1,25 @@
-
-import {
-  Schema,
-  model,
-  type InferSchemaType,
-} from "mongoose";
+import { Schema, model, type InferSchemaType } from 'mongoose';
 
 export const EXECUTION_STATUSES = [
-  "PENDING",
-  "RUNNING",
-  "COMPLETED",
-  "FAILED",
-  "TIMEOUT",
-  "CANCELLED",
+  'PENDING',
+  'RUNNING',
+  'COMPLETED',
+  'FAILED',
+  'TIMEOUT',
+  'CANCELLED',
 ] as const;
 
 const executionSchema = new Schema(
   {
     organizationId: {
       type: Schema.Types.ObjectId,
-      ref: "Organization",
+      ref: 'Organization',
       required: true,
     },
 
     jobId: {
       type: Schema.Types.ObjectId,
-      ref: "Job",
+      ref: 'Job',
       required: true,
     },
 
@@ -42,7 +37,7 @@ const executionSchema = new Schema(
     status: {
       type: String,
       enum: EXECUTION_STATUSES,
-      default: "PENDING",
+      default: 'PENDING',
     },
 
     startedAt: {
@@ -100,15 +95,18 @@ const executionSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
-executionSchema.index({
-  jobId: 1,
-  attempt: 1,
-}, {
-  unique: true,
-});
+executionSchema.index(
+  {
+    jobId: 1,
+    attempt: 1,
+  },
+  {
+    unique: true,
+  },
+);
 
 executionSchema.index({
   organizationId: 1,
@@ -120,11 +118,6 @@ executionSchema.index({
   status: 1,
 });
 
-export type Execution = InferSchemaType<
-  typeof executionSchema
->;
+export type Execution = InferSchemaType<typeof executionSchema>;
 
-export const ExecutionModel = model(
-  "Execution",
-  executionSchema
-);
+export const ExecutionModel = model('Execution', executionSchema);

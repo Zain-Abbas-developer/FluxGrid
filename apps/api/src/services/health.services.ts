@@ -1,16 +1,14 @@
+import mongoose from 'mongoose';
 
-import mongoose from "mongoose";
-
-import { redisConnection } from "../config/redis.js";
+import { redisConnection } from '../config/redis.js';
 
 export class HealthService {
   async checkDatabase() {
-    const connected =
-      mongoose.connection.readyState === 1;
+    const connected = mongoose.connection.readyState === 1;
 
     return {
-      service: "mongodb",
-      status: connected ? "UP" : "DOWN",
+      service: 'mongodb',
+      status: connected ? 'UP' : 'DOWN',
       readyState: mongoose.connection.readyState,
     };
   }
@@ -20,31 +18,26 @@ export class HealthService {
       const result = await redisConnection.ping();
 
       return {
-        service: "redis",
-        status: result === "PONG" ? "UP" : "DOWN",
+        service: 'redis',
+        status: result === 'PONG' ? 'UP' : 'DOWN',
       };
     } catch {
       return {
-        service: "redis",
-        status: "DOWN",
+        service: 'redis',
+        status: 'DOWN',
       };
     }
   }
 
   async checkHealth() {
-    const [database, redis] = await Promise.all([
-      this.checkDatabase(),
-      this.checkRedis(),
-    ]);
+    const [database, redis] = await Promise.all([this.checkDatabase(), this.checkRedis()]);
 
-    const healthy =
-      database.status === "UP" &&
-      redis.status === "UP";
+    const healthy = database.status === 'UP' && redis.status === 'UP';
 
     return {
-      status: healthy ? "HEALTHY" : "DEGRADED",
+      status: healthy ? 'HEALTHY' : 'DEGRADED',
       services: {
-        api: "UP",
+        api: 'UP',
         database,
         redis,
       },
@@ -55,7 +48,7 @@ export class HealthService {
 
   getLiveness() {
     return {
-      status: "ALIVE",
+      status: 'ALIVE',
       timestamp: new Date().toISOString(),
     };
   }
@@ -64,7 +57,7 @@ export class HealthService {
     const health = await this.checkHealth();
 
     return {
-      ready: health.status === "HEALTHY",
+      ready: health.status === 'HEALTHY',
       ...health,
     };
   }

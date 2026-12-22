@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   LayoutDashboard,
   Briefcase,
@@ -10,47 +10,46 @@ import {
   Eye,
   CheckCircle2,
   Activity,
-} from "lucide-react";
+} from 'lucide-react';
 
 // Mock Data
 const sharedJobs = [
   {
-    id: "job_101",
-    status: "Done",
-    updated: "2023-10-24",
+    id: 'job_101',
+    status: 'Done',
+    updated: '2023-10-24',
   },
   {
-    id: "job_102",
-    status: "Running",
-    updated: "2023-10-24",
+    id: 'job_102',
+    status: 'Running',
+    updated: '2023-10-24',
   },
 ];
 
 const navigation = [
   {
-    group: "SHARED RESOURCES",
+    group: 'SHARED RESOURCES',
     items: [
-      { name: "Overview", icon: LayoutDashboard },
-      { name: "Shared Jobs", icon: Briefcase },
-      { name: "Shared Results", icon: FileText },
-      { name: "Shared Reports", icon: BarChart3 },
+      { name: 'Overview', icon: LayoutDashboard },
+      { name: 'Shared Jobs', icon: Briefcase },
+      { name: 'Shared Results', icon: FileText },
+      { name: 'Shared Reports', icon: BarChart3 },
     ],
   },
   {
-    group: "ACCOUNT",
+    group: 'ACCOUNT',
     items: [
-      { name: "Profile", icon: User },
-      { name: "Security", icon: Shield },
+      { name: 'Profile', icon: User },
+      { name: 'Security', icon: Shield },
     ],
   },
 ];
 
 export default function ClientPortal(): React.ReactElement {
-  const [activeNav, setActiveNav] = useState("Overview");
+  const [activeNav, setActiveNav] = useState('Overview');
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-[#0f172a]">
-      
       {/* TOP NAVBAR */}
       <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
         <div className="flex items-center gap-2">
@@ -61,7 +60,7 @@ export default function ClientPortal(): React.ReactElement {
             FluxGrid Client Portal
           </h1>
         </div>
-        
+
         <div className="flex items-center gap-3">
           <button className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white">
             <HelpCircle size={16} />
@@ -76,7 +75,6 @@ export default function ClientPortal(): React.ReactElement {
 
       {/* MAIN LAYOUT */}
       <div className="flex flex-1 flex-col md:flex-row">
-        
         {/* SIDEBAR */}
         <aside className="w-full border-b border-slate-200 bg-white p-4 md:w-64 md:border-b-0 md:border-r dark:border-slate-800 dark:bg-[#111827]">
           <nav className="space-y-8">
@@ -95,11 +93,16 @@ export default function ClientPortal(): React.ReactElement {
                           onClick={() => setActiveNav(item.name)}
                           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
                             isActive
-                              ? "bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400"
-                              : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                              ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400'
+                              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white'
                           }`}
                         >
-                          <Icon size={16} className={isActive ? "text-blue-600 dark:text-blue-400" : "text-slate-400"} />
+                          <Icon
+                            size={16}
+                            className={
+                              isActive ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'
+                            }
+                          />
                           {item.name}
                         </button>
                       </li>
@@ -114,14 +117,15 @@ export default function ClientPortal(): React.ReactElement {
         {/* MAIN CONTENT AREA */}
         <main className="flex-1 p-6 lg:p-8">
           <div className="mx-auto max-w-5xl space-y-8">
-            
             {/* DASHBOARD HEADER */}
             <div>
               <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white uppercase">
                 Shared Dashboard
               </h2>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Welcome to your shared <span className="font-bold text-blue-600 dark:text-blue-400">FluxGrid</span> resources
+                Welcome to your shared{' '}
+                <span className="font-bold text-blue-600 dark:text-blue-400">FluxGrid</span>{' '}
+                resources
               </p>
             </div>
 
@@ -134,9 +138,7 @@ export default function ClientPortal(): React.ReactElement {
                   </p>
                   <Briefcase size={16} className="text-blue-500" />
                 </div>
-                <p className="mt-3 text-3xl font-bold text-slate-900 dark:text-white">
-                  24
-                </p>
+                <p className="mt-3 text-3xl font-bold text-slate-900 dark:text-white">24</p>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
@@ -146,9 +148,7 @@ export default function ClientPortal(): React.ReactElement {
                   </p>
                   <FileText size={16} className="text-emerald-500" />
                 </div>
-                <p className="mt-3 text-3xl font-bold text-slate-900 dark:text-white">
-                  18
-                </p>
+                <p className="mt-3 text-3xl font-bold text-slate-900 dark:text-white">18</p>
               </div>
             </div>
 
@@ -159,12 +159,12 @@ export default function ClientPortal(): React.ReactElement {
                   Shared Jobs
                 </h3>
               </div>
-              
+
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead className="bg-white dark:bg-[#111827]">
                     <tr className="border-b border-slate-100 dark:border-slate-800/50">
-                      {["Job ID", "Status", "Updated", "Action"].map((heading) => (
+                      {['Job ID', 'Status', 'Updated', 'Action'].map((heading) => (
                         <th
                           key={heading}
                           className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
@@ -186,12 +186,16 @@ export default function ClientPortal(): React.ReactElement {
                         <td className="px-5 py-4">
                           <span
                             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
-                              job.status === "Done"
-                                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                                : "bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400"
+                              job.status === 'Done'
+                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                                : 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400'
                             }`}
                           >
-                            {job.status === "Done" ? <CheckCircle2 size={12} /> : <Activity size={12} />}
+                            {job.status === 'Done' ? (
+                              <CheckCircle2 size={12} />
+                            ) : (
+                              <Activity size={12} />
+                            )}
                             {job.status}
                           </span>
                         </td>
@@ -218,7 +222,6 @@ export default function ClientPortal(): React.ReactElement {
                 Only resources explicitly shared with you are shown.
               </p>
             </div>
-
           </div>
         </main>
       </div>

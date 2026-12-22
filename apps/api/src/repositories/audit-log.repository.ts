@@ -1,6 +1,5 @@
-
-import { AuditLogModel } from "../models/audit-log.model.js";
-import type { Types } from "mongoose";
+import { AuditLogModel } from '../models/audit-log.model.js';
+import type { Types } from 'mongoose';
 
 export interface CreateAuditLogData {
   organizationId?: Types.ObjectId | string | null;
@@ -40,14 +39,7 @@ export class AuditLogRepository {
     actorId?: string;
     resourceType?: string;
   }) {
-    const {
-      organizationId,
-      page = 1,
-      limit = 20,
-      action,
-      actorId,
-      resourceType,
-    } = options;
+    const { organizationId, page = 1, limit = 20, action, actorId, resourceType } = options;
 
     const filter: Record<string, unknown> = {
       organizationId,
@@ -80,10 +72,7 @@ export class AuditLogRepository {
     };
   }
 
-  async findByActor(
-    actorId: string,
-    limit = 20
-  ) {
+  async findByActor(actorId: string, limit = 20) {
     return AuditLogModel.find({
       actorId,
     })
@@ -91,19 +80,14 @@ export class AuditLogRepository {
       .limit(Math.min(Math.max(limit, 1), 100));
   }
 
-  async findByResource(
-    resourceType: string,
-    resourceId: string
-  ) {
+  async findByResource(resourceType: string, resourceId: string) {
     return AuditLogModel.find({
       resourceType,
       resourceId,
     }).sort({ createdAt: -1 });
   }
 
-  async countByAction(
-    organizationId: string
-  ) {
+  async countByAction(organizationId: string) {
     return AuditLogModel.aggregate([
       {
         $match: {
@@ -112,7 +96,7 @@ export class AuditLogRepository {
       },
       {
         $group: {
-          _id: "$action",
+          _id: '$action',
           count: {
             $sum: 1,
           },
@@ -125,5 +109,4 @@ export class AuditLogRepository {
   // Do not expose update or delete operations.
 }
 
-export const auditLogRepository =
-  new AuditLogRepository();
+export const auditLogRepository = new AuditLogRepository();

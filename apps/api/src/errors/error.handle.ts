@@ -1,4 +1,3 @@
-
 // import type {
 //   ErrorRequestHandler,
 //   Request,
@@ -73,22 +72,16 @@
 //   });
 // };
 
+import type { ErrorRequestHandler, Request, Response, NextFunction } from 'express';
 
-import type {
-  ErrorRequestHandler,
-  Request,
-  Response,
-  NextFunction,
-} from "express";
+import mongoose from 'mongoose';
+import { ZodError } from 'zod';
 
-import mongoose from "mongoose";
-import { ZodError } from "zod";
-
-import { AppError } from "./AppError.js";
-import { ERROR_CODES } from "./error.code.js";
-import type { ErrorCode } from "./error.code.js";
-import { logger } from "../utils/logger.js";
-import { env } from "../config/env.js";
+import { AppError } from './AppError.js';
+import { ERROR_CODES } from './error.code.js';
+import type { ErrorCode } from './error.code.js';
+import { logger } from '../utils/logger.js';
+import { env } from '../config/env.js';
 
 // ← NEW: test isse expect karta hai
 export const normalizeError = (error: unknown): AppError => {
@@ -98,30 +91,22 @@ export const normalizeError = (error: unknown): AppError => {
 
   if (error instanceof ZodError) {
     return new AppError(
-      "Request validation failed",
+      'Request validation failed',
       400,
       ERROR_CODES.VALIDATION_ERROR,
       error.issues.map((issue) => ({
-        field: issue.path.join("."),
+        field: issue.path.join('.'),
         message: issue.message,
-      }))
+      })),
     );
   }
 
   if (error instanceof mongoose.Error.ValidationError) {
-    return new AppError(
-      "Database validation failed",
-      400,
-      ERROR_CODES.VALIDATION_ERROR
-    );
+    return new AppError('Database validation failed', 400, ERROR_CODES.VALIDATION_ERROR);
   }
 
   if (error instanceof mongoose.Error.CastError) {
-    return new AppError(
-      "Invalid resource identifier",
-      400,
-      ERROR_CODES.VALIDATION_ERROR
-    );
+    return new AppError('Invalid resource identifier', 400, ERROR_CODES.VALIDATION_ERROR);
   }
 
   // const unknownError = new AppError(
@@ -133,10 +118,10 @@ export const normalizeError = (error: unknown): AppError => {
   // return unknownError;
 
   return new AppError(
-  "An unexpected error occurred.",
-  500,
-  ERROR_CODES.INTERNAL_SERVER_ERROR,
-  false
+    'An unexpected error occurred.',
+    500,
+    ERROR_CODES.INTERNAL_SERVER_ERROR,
+    false,
   );
 
   // return new AppError(
@@ -151,7 +136,7 @@ export const handleError: ErrorRequestHandler = (
   error: any,
   req: Request,
   res: Response,
-  _next: NextFunction
+  _next: NextFunction,
 ) => {
   const normalized = normalizeError(error);
   const statusCode = normalized.statusCode;
@@ -166,7 +151,7 @@ export const handleError: ErrorRequestHandler = (
       path: req.originalUrl,
       statusCode,
     },
-    "API request error"
+    'API request error',
   );
 
   res.status(statusCode).json({
@@ -175,7 +160,7 @@ export const handleError: ErrorRequestHandler = (
       code,
       message,
       ...(details !== undefined && { details }),
-      ...(env.NODE_ENV !== "production" && {
+      ...(env.NODE_ENV !== 'production' && {
         stack: error instanceof Error ? error.stack : undefined,
       }),
     },

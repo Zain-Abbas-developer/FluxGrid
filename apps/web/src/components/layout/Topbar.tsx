@@ -1,32 +1,23 @@
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link } from 'react-router-dom';
 
 const Topbar = () => {
   const location = useLocation();
 
-  const currentPage =
-    location.pathname.split("/").filter(Boolean).pop() || "Overview";
+  const currentPage = location.pathname.split('/').filter(Boolean).pop() || 'Overview';
 
-  const pageTitle = currentPage
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+  const pageTitle = currentPage.replace(/-/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
 
   return (
     <header className="h-20 bg-white dark:bg-[#111827] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-6 sticky top-0 z-30">
-
       {/* Page Title */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-white">
-          {pageTitle}
-        </h2>
+        <h2 className="text-lg font-semibold text-slate-800 dark:text-white">{pageTitle}</h2>
 
-        <p className="text-xs text-slate-500">
-          Workspace / {pageTitle}
-        </p>
+        <p className="text-xs text-slate-500">Workspace / {pageTitle}</p>
       </div>
 
       {/* Right Actions */}
       <div className="flex items-center gap-4">
-
         <div className="hidden md:block">
           <input
             type="search"
@@ -42,10 +33,7 @@ const Topbar = () => {
           Notifications
         </Link>
 
-        <Link
-          to="/app/profile"
-          className="flex items-center gap-2"
-        >
+        <Link to="/app/profile" className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center font-semibold">
             U
           </div>
@@ -54,9 +42,7 @@ const Topbar = () => {
             My Account
           </span>
         </Link>
-
       </div>
-
     </header>
   );
 };

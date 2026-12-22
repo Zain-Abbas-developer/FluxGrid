@@ -1,6 +1,5 @@
-import { ArrowRight, Code2, ShieldCheck, Check } from 'lucide-react'
-import {SECURITY_ITEMS, DEVELOPER_ITEMS} from './index.ts'
-
+import { ArrowRight, Code2, ShieldCheck, Check } from 'lucide-react';
+import { SECURITY_ITEMS, DEVELOPER_ITEMS } from './index.ts';
 
 function CheckListItem({ children }: { children: string }) {
   return (
@@ -12,7 +11,6 @@ function CheckListItem({ children }: { children: string }) {
     </li>
   );
 }
-
 
 function SecurityAndDeveloperExperience() {
   return (
@@ -31,8 +29,8 @@ function SecurityAndDeveloperExperience() {
             Your workloads. Your control.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Protect your processing infrastructure with controlled access,
-            scoped API keys and secure resource management.
+            Protect your processing infrastructure with controlled access, scoped API keys and
+            secure resource management.
           </p>
 
           <ul className="mt-6 space-y-3">
@@ -42,7 +40,7 @@ function SecurityAndDeveloperExperience() {
           </ul>
 
           <a
-            href={"/security"}
+            href={'/security'}
             className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
           >
             Explore Security
@@ -63,8 +61,8 @@ function SecurityAndDeveloperExperience() {
             Everything starts with an API.
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Get started quickly with clear documentation, API references, and
-            practical integration guides.
+            Get started quickly with clear documentation, API references, and practical integration
+            guides.
           </p>
 
           <ul className="mt-6 space-y-3">
@@ -74,7 +72,7 @@ function SecurityAndDeveloperExperience() {
           </ul>
 
           <a
-            href={"/docs"}
+            href={'/docs'}
             className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 transition-colors hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300"
           >
             Read Documentation

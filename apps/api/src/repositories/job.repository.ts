@@ -1,19 +1,9 @@
-import { Job, JobModel } from "../models/job.model.js";
-import type { Types } from "mongoose";
+import { Job, JobModel } from '../models/job.model.js';
+import type { Types } from 'mongoose';
 
-export type QueueName =
-  | "compute"
-  | "data"
-  | "email"
-  | "report";
+export type QueueName = 'compute' | 'data' | 'email' | 'report';
 
-
-export type JobPriority = 
- | "LOW"
- | "NORMAL"
- | "HIGH"
- | "CRITICAL";
-
+export type JobPriority = 'LOW' | 'NORMAL' | 'HIGH' | 'CRITICAL';
 
 export interface CreateJobData {
   organizationId: Types.ObjectId | string;
@@ -23,9 +13,9 @@ export interface CreateJobData {
   type: string;
   description?: string;
   queueName?: QueueName;
-  status?: Job["status"];
+  status?: Job['status'];
   priority?: JobPriority;
-  payload: Job["payload"];
+  payload: Job['payload'];
   maxAttempts?: number;
   timeoutMs?: number;
   scheduledAt?: Date;
@@ -36,28 +26,22 @@ export class JobRepository {
   async create(data: CreateJobData) {
     return JobModel.create({
       ...data,
-      queueName: data.queueName ?? "compute",
-    });              // FIX: cast (TS2769)
+      queueName: data.queueName ?? 'compute',
+    }); // FIX: cast (TS2769)
   }
 
   async findById(id: string) {
     return JobModel.findById(id);
   }
 
-  async findByIdAndOrganization(
-    id: string,
-    organizationId: string
-  ) {
+  async findByIdAndOrganization(id: string, organizationId: string) {
     return JobModel.findOne({
       _id: id,
       organizationId,
     });
   }
 
-  async findByIdempotencyKey(
-    organizationId: string,
-    idempotencyKey: string
-  ) {
+  async findByIdempotencyKey(organizationId: string, idempotencyKey: string) {
     return JobModel.findOne({
       organizationId,
       idempotencyKey,
@@ -95,11 +79,11 @@ export class JobRepository {
     if (workflowId) filter.workflowId = workflowId;
 
     if (search) {
-      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const escaped = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
       filter.name = {
         $regex: escaped,
-        $options: "i",
+        $options: 'i',
       };
     }
 
@@ -129,12 +113,12 @@ export class JobRepository {
   async updateByIdAndOrganization(
     id: string,
     organizationId: string,
-    data: Record<string, unknown>
+    data: Record<string, unknown>,
   ) {
     return JobModel.findOneAndUpdate(
       { _id: id, organizationId },
       { $set: data },
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
   }
 
@@ -142,23 +126,23 @@ export class JobRepository {
     id: string,
     organizationId: string,
     expectedStatus: string,
-    newStatus: string
+    newStatus: string,
   ) {
     return JobModel.findOneAndUpdate(
       {
         _id: id,
         organizationId,
-        status: expectedStatus as Job["status"],     // FIX (TS2769)
+        status: expectedStatus as Job['status'], // FIX (TS2769)
       },
       {
         $set: {
-          status: newStatus as Job["status"],        // FIX (TS2769)
+          status: newStatus as Job['status'], // FIX (TS2769)
         },
       },
       {
         new: true,
         runValidators: true,
-      }
+      },
     );
   }
 
@@ -166,38 +150,35 @@ export class JobRepository {
     return JobModel.findOneAndUpdate(
       {
         _id: id,
-        status: { $in: ["QUEUED", "WAITING", "RETRYING"] },
+        status: { $in: ['QUEUED', 'WAITING', 'RETRYING'] },
       },
       {
         $set: {
-          status: "ACTIVE",
+          status: 'ACTIVE',
           startedAt: new Date(),
         },
         $inc: {
           attempts: 1,
         },
       },
-      { new: true }
+      { new: true },
     );
   }
 
-  async completeJob(
-    id: string,
-    result: unknown
-  ) {
+  async completeJob(id: string, result: unknown) {
     return JobModel.findOneAndUpdate(
       {
         _id: id,
-        status: "ACTIVE",
+        status: 'ACTIVE',
       },
       {
         $set: {
-          status: "COMPLETED",
+          status: 'COMPLETED',
           result,
           completedAt: new Date(),
         },
       },
-      { new: true }
+      { new: true },
     );
   }
 
@@ -207,48 +188,40 @@ export class JobRepository {
       code: string;
       message: string;
       stack?: string;
-    }
+    },
   ) {
     return JobModel.findOneAndUpdate(
       {
         _id: id,
-        status: "ACTIVE",
+        status: 'ACTIVE',
       },
       {
         $set: {
-          status: "FAILED",
+          status: 'FAILED',
           error,
           completedAt: new Date(),
         },
       },
-      { new: true }
+      { new: true },
     );
   }
 
-  async cancelJob(
-    id: string,
-    organizationId: string
-  ) {
+  async cancelJob(id: string, organizationId: string) {
     return JobModel.findOneAndUpdate(
       {
         _id: id,
         organizationId,
         status: {
-          $in: [
-            "QUEUED",
-            "WAITING",
-            "DELAYED",
-            "RETRYING",
-          ],
+          $in: ['QUEUED', 'WAITING', 'DELAYED', 'RETRYING'],
         },
       },
       {
         $set: {
-          status: "CANCELLED",
+          status: 'CANCELLED',
           cancelledAt: new Date(),
         },
       },
-      { new: true }
+      { new: true },
     );
   }
 
@@ -261,7 +234,7 @@ export class JobRepository {
       },
       {
         $group: {
-          _id: "$status",
+          _id: '$status',
           count: { $sum: 1 },
         },
       },
@@ -274,48 +247,40 @@ export class JobRepository {
     });
   }
 
-  async deleteByIdAndOrganization(
-    id: string,
-    organizationId: string
-  ) {
+  async deleteByIdAndOrganization(id: string, organizationId: string) {
     return JobModel.findOneAndDelete({
       _id: id,
       organizationId,
     });
   }
 
-  async prepareManualRetry(
-  id: string,
-  organizationId: string
-) {
-  return JobModel.findOneAndUpdate(
-    {
-      _id: id,
-      organizationId,
-      status: "FAILED",
-    },
-    {
-      $set: {
-        status: "RETRYING",
-        attempts: 0,
-        error: {
-          code: null,
-          message: null,
-          stack: null,
-        },
-        startedAt: null,
-        completedAt: null,
-        workerId: null,
+  async prepareManualRetry(id: string, organizationId: string) {
+    return JobModel.findOneAndUpdate(
+      {
+        _id: id,
+        organizationId,
+        status: 'FAILED',
       },
-    },
-    {
-      new: true,
-      runValidators: true,
-    }
-  );
-}
-
-
+      {
+        $set: {
+          status: 'RETRYING',
+          attempts: 0,
+          error: {
+            code: null,
+            message: null,
+            stack: null,
+          },
+          startedAt: null,
+          completedAt: null,
+          workerId: null,
+        },
+      },
+      {
+        new: true,
+        runValidators: true,
+      },
+    );
+  }
 }
 
 export const jobRepository = new JobRepository();

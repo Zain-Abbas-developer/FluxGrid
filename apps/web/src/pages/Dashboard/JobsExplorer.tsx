@@ -1,67 +1,52 @@
-import React, { useState } from "react";
-import {
-  Search,
-  Plus,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  Download,
-} from "lucide-react";
+import React, { useState } from 'react';
+import { Search, Plus, ChevronDown, ChevronLeft, ChevronRight, Eye, Download } from 'lucide-react';
 
 // Mock data matching your blueprint
 const jobsData = [
   {
-    id: "job_001",
-    type: "report",
-    status: "Completed",
-    priority: "Normal",
-    created: "Date",
+    id: 'job_001',
+    type: 'report',
+    status: 'Completed',
+    priority: 'Normal',
+    created: 'Date',
   },
   {
-    id: "job_002",
-    type: "compute",
-    status: "Processing",
-    priority: "High",
-    created: "Date",
+    id: 'job_002',
+    type: 'compute',
+    status: 'Processing',
+    priority: 'High',
+    created: 'Date',
   },
   {
-    id: "job_003",
-    type: "export",
-    status: "Failed",
-    priority: "Normal",
-    created: "Date",
+    id: 'job_003',
+    type: 'export',
+    status: 'Failed',
+    priority: 'Normal',
+    created: 'Date',
   },
 ];
 
 export default function JobsExplorer(): React.ReactElement {
-  const [activeTab, setActiveTab] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activeTab, setActiveTab] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Reusing the status colors from your provided code
   const statusColors: Record<string, string> = {
-    Completed:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400",
-    Processing:
-      "bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
-    Failed:
-      "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400",
-    Queued:
-      "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400",
-    Cancelled:
-      "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400",
+    Completed: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400',
+    Processing: 'bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400',
+    Failed: 'bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-400',
+    Queued: 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400',
+    Cancelled: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-400',
   };
 
-  const tabs = ["All", "Queued", "Processing", "Completed", "Failed", "Cancelled"];
+  const tabs = ['All', 'Queued', 'Processing', 'Completed', 'Failed', 'Cancelled'];
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            JOBS
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">JOBS</h1>
         </div>
         <button className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700">
           <Plus size={16} />
@@ -73,10 +58,7 @@ export default function JobsExplorer(): React.ReactElement {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         {/* Search Bar */}
         <div className="relative w-full xl:max-w-md">
-          <Search
-            size={16}
-            className="absolute left-3 top-3.5 text-slate-400"
-          />
+          <Search size={16} className="absolute left-3 top-3.5 text-slate-400" />
           <input
             type="text"
             placeholder="Search Job ID / Type / Name..."
@@ -88,7 +70,7 @@ export default function JobsExplorer(): React.ReactElement {
 
         {/* Dropdowns */}
         <div className="flex flex-wrap items-center gap-2">
-          {["Status", "Queue", "Type", "Date Range"].map((filter) => (
+          {['Status', 'Queue', 'Type', 'Date Range'].map((filter) => (
             <div key={filter} className="relative">
               <select className="appearance-none rounded-lg border border-slate-200 bg-white px-4 py-2.5 pr-9 text-sm font-medium text-slate-700 outline-none transition focus:border-blue-500 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200">
                 <option>{filter}</option>
@@ -113,8 +95,8 @@ export default function JobsExplorer(): React.ReactElement {
             onClick={() => setActiveTab(tab)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
               activeTab === tab
-                ? "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400"
-                : "text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-200"
+                ? 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400'
+                : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-200'
             }`}
           >
             {tab}
@@ -128,21 +110,16 @@ export default function JobsExplorer(): React.ReactElement {
           <table className="w-full min-w-200 text-left">
             <thead className="bg-slate-50 dark:bg-slate-900/70">
               <tr>
-                {[
-                  "Job ID",
-                  "Job Type",
-                  "Status",
-                  "Priority",
-                  "Created",
-                  "Actions",
-                ].map((heading) => (
-                  <th
-                    key={heading}
-                    className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500"
-                  >
-                    {heading}
-                  </th>
-                ))}
+                {['Job ID', 'Job Type', 'Status', 'Priority', 'Created', 'Actions'].map(
+                  (heading) => (
+                    <th
+                      key={heading}
+                      className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-slate-500"
+                    >
+                      {heading}
+                    </th>
+                  ),
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -167,9 +144,7 @@ export default function JobsExplorer(): React.ReactElement {
                   <td className="px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
                     {job.priority}
                   </td>
-                  <td className="px-5 py-4 text-sm text-slate-500">
-                    {job.created}
-                  </td>
+                  <td className="px-5 py-4 text-sm text-slate-500">{job.created}</td>
                   <td className="px-5 py-4">
                     <button
                       className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-500/10"

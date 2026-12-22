@@ -1,28 +1,20 @@
-import React, { useState, useRef } from "react";
-import {
-  User,
-  Camera,
-  Save,
-  Loader2,
-  Check,
-  Shield,
-  Building2,
-} from "lucide-react";
+import React, { useState, useRef } from 'react';
+import { User, Camera, Save, Loader2, Check, Shield, Building2 } from 'lucide-react';
 
 export default function Profile(): React.ReactElement {
   // Form State
   const [formData, setFormData] = useState({
-    fullName: "Jane Doe",
-    email: "jane.doe@example.com",
-    role: "Organization Admin",
-    organization: "Alpha Corp",
+    fullName: 'Jane Doe',
+    email: 'jane.doe@example.com',
+    role: 'Organization Admin',
+    organization: 'Alpha Corp',
   });
 
   // UI State
   const [isSaving, setIsSaving] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
-  
+
   // Ref for hidden file input
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -55,7 +47,6 @@ export default function Profile(): React.ReactElement {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
         <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -66,34 +57,48 @@ export default function Profile(): React.ReactElement {
 
       {/* PROFILE CARD */}
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#111827]">
-        
         {/* IMAGE SECTION */}
         <div className="flex flex-col items-start gap-6 border-b border-slate-200 p-6 sm:flex-row sm:items-center dark:border-slate-800">
           <div className="relative">
             <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-900">
               {avatarPreview ? (
-                <img 
-                  src={avatarPreview} 
-                  alt="Profile Preview" 
-                  className="h-full w-full object-cover" 
+                <img
+                  src={avatarPreview}
+                  alt="Profile Preview"
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 <User size={40} className="text-slate-300 dark:text-slate-600" />
               )}
             </div>
             {avatarPreview && (
-              <button 
+              <button
                 onClick={() => setAvatarPreview(null)}
                 className="absolute -right-1 -top-1 rounded-full bg-red-500 p-1 text-white hover:bg-red-600"
                 title="Remove image"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
               </button>
             )}
           </div>
-          
+
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">Profile Image</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">
+              Profile Image
+            </h2>
             <p className="text-xs text-slate-500 mb-3 dark:text-slate-400">
               JPG, GIF or PNG. Max size of 800K
             </p>
@@ -116,7 +121,6 @@ export default function Profile(): React.ReactElement {
 
         {/* FORM SECTION */}
         <div className="space-y-6 p-6">
-          
           {/* Full Name */}
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
@@ -168,7 +172,6 @@ export default function Profile(): React.ReactElement {
               {formData.organization}
             </div>
           </div>
-
         </div>
 
         {/* FOOTER ACTION */}
@@ -178,8 +181,8 @@ export default function Profile(): React.ReactElement {
             disabled={isSaving || isSaved || !formData.fullName || !formData.email}
             className={`flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium text-white transition ${
               isSaved
-                ? "bg-emerald-600 hover:bg-emerald-700"
-                : "bg-blue-600 hover:bg-blue-700 disabled:opacity-70"
+                ? 'bg-emerald-600 hover:bg-emerald-700'
+                : 'bg-blue-600 hover:bg-blue-700 disabled:opacity-70'
             }`}
           >
             {isSaving ? (
@@ -201,7 +204,6 @@ export default function Profile(): React.ReactElement {
           </button>
         </div>
       </div>
-
     </div>
   );
 }

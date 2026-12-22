@@ -1,47 +1,41 @@
-import React, { useState } from "react";
-import {
-  Plus,
-  Search,
-  ChevronDown,
-  RefreshCw,
-  ExternalLink,
-} from "lucide-react";
+import React, { useState } from 'react';
+import { Plus, Search, ChevronDown, RefreshCw, ExternalLink } from 'lucide-react';
 
 // Mock data based on the blueprint
 const initialQueues = [
   {
-    id: "q-1",
-    name: "default",
+    id: 'q-1',
+    name: 'default',
     waiting: 14,
     active: 3,
     failed: 0,
     workers: 3,
-    status: "Active",
+    status: 'Active',
   },
   {
-    id: "q-2",
-    name: "reports",
+    id: 'q-2',
+    name: 'reports',
     waiting: 8,
     active: 2,
     failed: 1,
     workers: 2,
-    status: "Active",
+    status: 'Active',
   },
   {
-    id: "q-3",
-    name: "compute",
+    id: 'q-3',
+    name: 'compute',
     waiting: 0,
     active: 0,
     failed: 5,
     workers: 1,
-    status: "Paused",
+    status: 'Paused',
   },
 ];
 
 export default function Queues(): React.ReactElement {
   const [queues] = useState(initialQueues);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('All');
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Calculate totals for the summary cards
@@ -52,7 +46,7 @@ export default function Queues(): React.ReactElement {
   // Filter logic
   const filteredQueues = queues.filter((queue) => {
     const matchesSearch = queue.name.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesStatus = statusFilter === "All" || queue.status === statusFilter;
+    const matchesStatus = statusFilter === 'All' || queue.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
 
@@ -66,12 +60,9 @@ export default function Queues(): React.ReactElement {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 lg:p-8">
-      
       {/* HEADER */}
       <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center dark:border-slate-800">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          QUEUES
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">QUEUES</h1>
         <button className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700">
           <Plus size={16} />
           CREATE QUEUE
@@ -84,25 +75,19 @@ export default function Queues(): React.ReactElement {
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Waiting
           </p>
-          <p className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">
-            {totalWaiting}
-          </p>
+          <p className="mt-2 text-3xl font-bold text-slate-900 dark:text-white">{totalWaiting}</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Active
           </p>
-          <p className="mt-2 text-3xl font-bold text-blue-600 dark:text-blue-400">
-            {totalActive}
-          </p>
+          <p className="mt-2 text-3xl font-bold text-blue-600 dark:text-blue-400">{totalActive}</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111827]">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             Failed
           </p>
-          <p className="mt-2 text-3xl font-bold text-red-600 dark:text-red-400">
-            {totalFailed}
-          </p>
+          <p className="mt-2 text-3xl font-bold text-red-600 dark:text-red-400">{totalFailed}</p>
         </div>
       </div>
 
@@ -112,22 +97,16 @@ export default function Queues(): React.ReactElement {
           <table className="w-full min-w-200 text-left">
             <thead className="bg-slate-50 dark:bg-slate-900/70">
               <tr>
-                {[
-                  "Queue Name",
-                  "Waiting",
-                  "Active",
-                  "Failed",
-                  "Workers",
-                  "Status",
-                  "Action",
-                ].map((heading) => (
-                  <th
-                    key={heading}
-                    className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
-                  >
-                    {heading}
-                  </th>
-                ))}
+                {['Queue Name', 'Waiting', 'Active', 'Failed', 'Workers', 'Status', 'Action'].map(
+                  (heading) => (
+                    <th
+                      key={heading}
+                      className="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500"
+                    >
+                      {heading}
+                    </th>
+                  ),
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -155,9 +134,9 @@ export default function Queues(): React.ReactElement {
                     <td className="px-5 py-4">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${
-                          queue.status === "Active"
-                            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400"
-                            : "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400"
+                          queue.status === 'Active'
+                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                            : 'bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400'
                         }`}
                       >
                         {queue.status}
@@ -187,10 +166,7 @@ export default function Queues(): React.ReactElement {
           <div className="flex w-full flex-col items-center gap-3 sm:flex-row sm:w-auto">
             {/* Search */}
             <div className="relative w-full sm:w-64">
-              <Search
-                size={16}
-                className="absolute left-3 top-2.5 text-slate-400"
-              />
+              <Search size={16} className="absolute left-3 top-2.5 text-slate-400" />
               <input
                 type="text"
                 placeholder="Search Queue..."
@@ -224,15 +200,11 @@ export default function Queues(): React.ReactElement {
             disabled={isRefreshing}
             className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 sm:w-auto dark:border-slate-700 dark:bg-[#111827] dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <RefreshCw
-              size={15}
-              className={isRefreshing ? "animate-spin" : ""}
-            />
+            <RefreshCw size={15} className={isRefreshing ? 'animate-spin' : ''} />
             Refresh
           </button>
         </div>
       </div>
-
     </div>
   );
 }

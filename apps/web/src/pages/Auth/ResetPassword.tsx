@@ -1,8 +1,8 @@
-import React, { useState } from "react";
-import type { ReactElement } from "react";
-import { Moon, Sun, Eye, EyeOff } from "lucide-react";
+import React, { useState } from 'react';
+import type { ReactElement } from 'react';
+import { Moon, Sun, Eye, EyeOff } from 'lucide-react';
 
-import { useTheme } from "../../context/ThemeContext.tsx";
+import { useTheme } from '../../context/ThemeContext.tsx';
 
 export default function ResetPasswordPage(): ReactElement {
   const { theme, toggleTheme } = useTheme();
@@ -10,19 +10,18 @@ export default function ResetPasswordPage(): ReactElement {
   // State for form handling
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   return (
     <div className="relative min-h-screen flex flex-col overflow-x-clip bg-[#E2EBF0] text-slate-900 antialiased selection:bg-blue-500/20 dark:bg-[#0B1220] dark:text-slate-100">
-      
       {/* Top Bar with Theme Toggle */}
       <div className="flex items-center justify-end p-4">
         <button
           onClick={toggleTheme}
           className="flex items-center justify-center h-8 w-8 rounded-full bg-white dark:bg-slate-800 shadow-sm transition hover:scale-105"
         >
-          {theme === "light" ? (
+          {theme === 'light' ? (
             <Moon className="text-blue-500 h-4 w-4" />
           ) : (
             <Sun className="text-white h-4 w-4" />
@@ -33,7 +32,6 @@ export default function ResetPasswordPage(): ReactElement {
       {/* Main Content Centered */}
       <main className="flex-1 flex items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
         <div className="w-full max-w-md overflow-hidden rounded-3xl border border-slate-200 bg-white/70 p-8 shadow-2xl shadow-blue-500/5 dark:border-slate-800 dark:bg-[#111827] sm:p-10">
-          
           {/* Header */}
           <div className="mb-8 text-center">
             <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
@@ -45,10 +43,7 @@ export default function ResetPasswordPage(): ReactElement {
           </div>
 
           {/* Form */}
-          <form
-            className="space-y-5"
-            onSubmit={(e) => e.preventDefault()}
-          >
+          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
             {/* New Password Input */}
             <div>
               <label
@@ -61,7 +56,7 @@ export default function ResetPasswordPage(): ReactElement {
                 <input
                   id="newPassword"
                   name="newPassword"
-                  type={showNewPassword ? "text" : "password"}
+                  type={showNewPassword ? 'text' : 'password'}
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
@@ -90,7 +85,7 @@ export default function ResetPasswordPage(): ReactElement {
                 <input
                   id="confirmPassword"
                   name="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
+                  type={showConfirmPassword ? 'text' : 'password'}
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
@@ -121,7 +116,7 @@ export default function ResetPasswordPage(): ReactElement {
           {/* Footer Link */}
           <div className="mt-8 border-t border-slate-200 pt-6 text-center dark:border-slate-800">
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              Invalid / expired link?{" "}
+              Invalid / expired link?{' '}
               <a
                 href="/forgot-password"
                 className="font-semibold text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
@@ -130,7 +125,6 @@ export default function ResetPasswordPage(): ReactElement {
               </a>
             </p>
           </div>
-          
         </div>
       </main>
     </div>

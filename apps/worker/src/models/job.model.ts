@@ -1,5 +1,4 @@
-
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Schema } from 'mongoose';
 
 const jobSchema = new Schema(
   {
@@ -27,12 +26,12 @@ const jobSchema = new Schema(
     type: {
       type: String,
       required: true,
-      default: "compute",
+      default: 'compute',
     },
 
     description: {
       type: String,
-      default: "",
+      default: '',
     },
 
     queueName: {
@@ -43,23 +42,23 @@ const jobSchema = new Schema(
     status: {
       type: String,
       enum: [
-        "QUEUED",
-        "WAITING",
-        "ACTIVE",
-        "COMPLETED",
-        "FAILED",
-        "RETRYING",
-        "CANCELLED",
-        "DELAYED",
+        'QUEUED',
+        'WAITING',
+        'ACTIVE',
+        'COMPLETED',
+        'FAILED',
+        'RETRYING',
+        'CANCELLED',
+        'DELAYED',
       ],
-      default: "QUEUED",
+      default: 'QUEUED',
       index: true,
     },
 
     priority: {
       type: String,
-      enum: ["LOW", "NORMAL", "HIGH", "CRITICAL"],
-      default: "NORMAL",
+      enum: ['LOW', 'NORMAL', 'HIGH', 'CRITICAL'],
+      default: 'NORMAL',
     },
 
     payload: {
@@ -108,10 +107,7 @@ const jobSchema = new Schema(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
-export const Job = mongoose.model(
-  "Job",
-  jobSchema
-);
+export const Job = mongoose.model('Job', jobSchema);

@@ -1,4 +1,3 @@
-
 # FluxGrid Deployment Context
 
 ## Production Components
@@ -21,3 +20,4 @@ API Instances
              +-----+-----+
              |     |     |
            Worker Worker Worker
+```

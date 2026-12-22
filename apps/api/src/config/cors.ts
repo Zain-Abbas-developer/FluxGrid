@@ -1,6 +1,5 @@
-
-import type { CorsOptions } from "cors";
-import { env } from "./env.js";
+import type { CorsOptions } from 'cors';
+import { env } from './env.js';
 
 export const corsOptions: CorsOptions = {
   origin(origin, callback) {
@@ -9,16 +8,12 @@ export const corsOptions: CorsOptions = {
       return;
     }
 
-    callback(new Error("Origin not allowed by CORS"));
+    callback(new Error('Origin not allowed by CORS'));
   },
 
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 
-  allowedHeaders: [
-    "Content-Type",
-    "Authorization",
-    "X-Request-ID",
-  ],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-ID'],
 
   credentials: true,
 

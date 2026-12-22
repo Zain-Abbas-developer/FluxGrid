@@ -68,95 +68,86 @@
 
 // export default router;
 
-
-import { Router } from "express";
-import { validateRequest } from "../middleware/validation.middleware.js";
+import { Router } from 'express';
+import { validateRequest } from '../middleware/validation.middleware.js';
 import {
   createOrganizationSchema,
   updateOrganizationSchema,
   updateOrganizationStatusSchema,
   updateOrganizationPlanSchema,
   organizationIdParamsSchema,
-} from "../validators/organization.validator.js";
-import { organizationController } from "../controllers/organization.controller.js";
-import { authenticate } from "../middleware/auth.middleware.js";
-import { authorize } from "../middleware/rbac.middleware.js";
+} from '../validators/organization.validator.js';
+import { organizationController } from '../controllers/organization.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { authorize } from '../middleware/rbac.middleware.js';
 
 const router: Router = Router();
 
 router.use(authenticate);
 
 // ORG_ADMIN: own organization only
-router.get(
-  "/me",
-  authorize("ORG_ADMIN"),
-  organizationController.getMe
-);
+router.get('/me', authorize('ORG_ADMIN'), organizationController.getMe);
 
 router.patch(
-  "/me",
-  authorize("ORG_ADMIN"),
+  '/me',
+  authorize('ORG_ADMIN'),
   validateRequest(updateOrganizationSchema),
-  organizationController.updateMe
+  organizationController.updateMe,
 );
 
 // SUPER_ADMIN: organization management
 router.post(
-  "/",
-  authorize("SUPER_ADMIN"),
+  '/',
+  authorize('SUPER_ADMIN'),
   validateRequest(createOrganizationSchema),
-  organizationController.create
+  organizationController.create,
 );
 
-router.get(
-  "/",
-  authorize("SUPER_ADMIN"),
-  organizationController.getAll
-);
+router.get('/', authorize('SUPER_ADMIN'), organizationController.getAll);
 
 router.get(
-  "/:id",
-  authorize("SUPER_ADMIN", "ORG_ADMIN"),
-  validateRequest(organizationIdParamsSchema, "params"),
-  organizationController.getOne
+  '/:id',
+  authorize('SUPER_ADMIN', 'ORG_ADMIN'),
+  validateRequest(organizationIdParamsSchema, 'params'),
+  organizationController.getOne,
 );
 
 router.patch(
-  "/:id",
-  authorize("SUPER_ADMIN", "ORG_ADMIN"),
-  validateRequest(organizationIdParamsSchema, "params"),
+  '/:id',
+  authorize('SUPER_ADMIN', 'ORG_ADMIN'),
+  validateRequest(organizationIdParamsSchema, 'params'),
   validateRequest(updateOrganizationSchema),
-  organizationController.update
+  organizationController.update,
 );
 
 router.patch(
-  "/:id/status",
-  authorize("SUPER_ADMIN"),
-  validateRequest(organizationIdParamsSchema, "params"),
+  '/:id/status',
+  authorize('SUPER_ADMIN'),
+  validateRequest(organizationIdParamsSchema, 'params'),
   validateRequest(updateOrganizationStatusSchema),
-  organizationController.updateStatus
+  organizationController.updateStatus,
 );
 
 router.patch(
-  "/:id/plan",
-  authorize("SUPER_ADMIN"),
-  validateRequest(organizationIdParamsSchema, "params"),
+  '/:id/plan',
+  authorize('SUPER_ADMIN'),
+  validateRequest(organizationIdParamsSchema, 'params'),
   validateRequest(updateOrganizationPlanSchema),
-  organizationController.updatePlan
+  organizationController.updatePlan,
 );
 
 router.get(
-  "/:id/usage",
-  authorize("SUPER_ADMIN"),
-  validateRequest(organizationIdParamsSchema, "params"),
-  organizationController.getUsage
+  '/:id/usage',
+  authorize('SUPER_ADMIN'),
+  validateRequest(organizationIdParamsSchema, 'params'),
+  organizationController.getUsage,
 );
 
 router.delete(
-  "/:id",
-  authorize("SUPER_ADMIN"),
-  validateRequest(organizationIdParamsSchema, "params"),
-  organizationController.delete
+  '/:id',
+  authorize('SUPER_ADMIN'),
+  validateRequest(organizationIdParamsSchema, 'params'),
+  organizationController.delete,
 );
 
 export default router;

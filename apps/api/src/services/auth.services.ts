@@ -1,52 +1,35 @@
+import bcrypt from 'bcryptjs';
 
-import bcrypt from "bcryptjs";
+import { userRepository } from '../repositories/user.repository.js';
+import { organizationRepository } from '../repositories/organization.repository.js';
 
-import { userRepository } from "../repositories/user.repository.js";
-import { organizationRepository } from "../repositories/organization.repository.js";
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../utils/jwt.js';
 
-import {
-  generateAccessToken,
-  generateRefreshToken,
-  verifyRefreshToken,
-} from "../utils/jwt.js";
+import { AppError } from '../errors/AppError.js';
+import { ERROR_CODES } from '../errors/error.code.js';
 
-import { AppError } from "../errors/AppError.js";
-import { ERROR_CODES } from "../errors/error.code.js";
+import type { LoginInput, RegisterInput } from '../validators/auth.validator.js';
 
-import type {
-  LoginInput,
-  RegisterInput,
-} from "../validators/auth.validator.js";
-
-import { logger } from "../utils/logger.js";
+import { logger } from '../utils/logger.js';
 
 const SALT_ROUNDS = 12;
 
 export class AuthService {
   async register(input: RegisterInput) {
-    const existingUser = await userRepository.existsByEmail(
-      input.email
-    );
+    const existingUser = await userRepository.existsByEmail(input.email);
 
     if (existingUser) {
-      throw new AppError(
-        "Email already registered",
-        409,
-        ERROR_CODES.CONFLICT
-      );
+      throw new AppError('Email already registered', 409, ERROR_CODES.CONFLICT);
     }
 
-    const hashedPassword = await bcrypt.hash(
-      input.password,
-      SALT_ROUNDS
-    );
+    const hashedPassword = await bcrypt.hash(input.password, SALT_ROUNDS);
 
     const user = await userRepository.create({
       name: input.name,
       email: input.email,
       password: hashedPassword,
-      role: "GUEST",
-      status: "PENDING",
+      role: 'GUEST',
+      status: 'PENDING',
     });
 
     let organization = null;
@@ -57,9 +40,9 @@ export class AuthService {
         slug: `${input.organizationName
           .toLowerCase()
           .trim()
-          .replace(/[^a-z0-9]+/g, "-")}-${user.id.slice(-6)}`,
+          .replace(/[^a-z0-9]+/g, '-')}-${user.id.slice(-6)}`,
         ownerId: user._id.toString(),
-        status: "PENDING",
+        status: 'PENDING',
       });
     }
 
@@ -76,37 +59,20 @@ export class AuthService {
   }
 
   async login(input: LoginInput) {
-    const user = await userRepository.findByEmail(
-      input.email
-    );
+    const user = await userRepository.findByEmail(input.email);
 
     if (!user) {
-      throw new AppError(
-        "Invalid email or password",
-        401,
-        ERROR_CODES.INVALID_CREDENTIALS
-      );
+      throw new AppError('Invalid email or password', 401, ERROR_CODES.INVALID_CREDENTIALS);
     }
 
-    const validPassword = await bcrypt.compare(
-      input.password,
-      user.password
-    );
+    const validPassword = await bcrypt.compare(input.password, user.password);
 
     if (!validPassword) {
-      throw new AppError(
-        "Invalid email or password",
-        401,
-        ERROR_CODES.INVALID_CREDENTIALS
-      );
+      throw new AppError('Invalid email or password', 401, ERROR_CODES.INVALID_CREDENTIALS);
     }
 
-    if (user.status !== "ACTIVE") {
-      throw new AppError(
-        "Account is not active",
-        403,
-        ERROR_CODES.FORBIDDEN
-      );
+    if (user.status !== 'ACTIVE') {
+      throw new AppError('Account is not active', 403, ERROR_CODES.FORBIDDEN);
     }
 
     const payload = {
@@ -120,10 +86,7 @@ export class AuthService {
 
     await userRepository.updateLastLogin(user.id);
 
-    logger.info(
-      { userId: user.id },
-      "User logged in"
-    );
+    logger.info({ userId: user.id }, 'User logged in');
 
     return {
       user: {
@@ -141,16 +104,10 @@ export class AuthService {
   async refresh(refreshToken: string) {
     const payload = verifyRefreshToken(refreshToken);
 
-    const user = await userRepository.findById(
-      payload.sub
-    );
+    const user = await userRepository.findById(payload.sub);
 
-    if (!user || user.status !== "ACTIVE") {
-      throw new AppError(
-        "User account is unavailable",
-        401,
-        ERROR_CODES.UNAUTHORIZED
-      );
+    if (!user || user.status !== 'ACTIVE') {
+      throw new AppError('User account is unavailable', 401, ERROR_CODES.UNAUTHORIZED);
     }
 
     const accessToken = generateAccessToken({
@@ -166,7 +123,7 @@ export class AuthService {
     await userRepository.incrementTokenVersion(userId);
 
     return {
-      message: "Logged out successfully",
+      message: 'Logged out successfully',
     };
   }
 }

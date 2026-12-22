@@ -1,5 +1,5 @@
-import type { Request, Response, NextFunction } from "express";
-import { adminService } from "../services/admin.services.js";
+import type { Request, Response, NextFunction } from 'express';
+import { adminService } from '../services/admin.services.js';
 
 export class AdminController {
   async dashboard(req: Request, res: Response, next: NextFunction) {
@@ -31,7 +31,7 @@ export class AdminController {
   async suspendOrganization(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await adminService.suspendOrganization(
-        req.params.id as string                                    // FIX
+        req.params.id as string, // FIX
       );
 
       res.json({ success: true, data: result });
@@ -43,7 +43,7 @@ export class AdminController {
   async activateOrganization(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await adminService.activateOrganization(
-        req.params.id as string                                    // FIX
+        req.params.id as string, // FIX
       );
 
       res.json({ success: true, data: result });
@@ -55,8 +55,8 @@ export class AdminController {
   async updatePlan(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await adminService.updateOrganizationPlan(
-        req.params.id as string,                                   // FIX
-        req.body.plan
+        req.params.id as string, // FIX
+        req.body.plan,
       );
 
       res.json({ success: true, data: result });
@@ -84,8 +84,8 @@ export class AdminController {
   async updateUserRole(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await adminService.updateUserRole(
-        req.params.id as string,                                   // FIX
-        req.body.role
+        req.params.id as string, // FIX
+        req.body.role,
       );
 
       res.json({ success: true, data: result });
@@ -97,9 +97,9 @@ export class AdminController {
   async organizationJobs(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await adminService.getOrganizationJobs(
-        req.params.organizationId as string,                       // FIX
+        req.params.organizationId as string, // FIX
         Number(req.query.page) || 1,
-        Number(req.query.limit) || 20
+        Number(req.query.limit) || 20,
       );
 
       res.json({ success: true, data: result });

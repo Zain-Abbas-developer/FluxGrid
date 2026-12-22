@@ -1,6 +1,5 @@
-
-import { ExecutionModel } from "../models/execution.model.js";
-import type { Types } from "mongoose";
+import { ExecutionModel } from '../models/execution.model.js';
+import type { Types } from 'mongoose';
 
 export interface CreateExecutionData {
   organizationId: Types.ObjectId | string;
@@ -26,10 +25,7 @@ export class ExecutionRepository {
     }).sort({ attempt: 1 });
   }
 
-  async findByJobAndAttempt(
-    jobId: string,
-    attempt: number
-  ) {
+  async findByJobAndAttempt(jobId: string, attempt: number) {
     return ExecutionModel.findOne({
       jobId,
       attempt,
@@ -43,14 +39,9 @@ export class ExecutionRepository {
       limit?: number;
       status?: string;
       workerId?: string;
-    } = {}
+    } = {},
   ) {
-    const {
-      page = 1,
-      limit = 20,
-      status,
-      workerId,
-    } = options;
+    const { page = 1, limit = 20, status, workerId } = options;
 
     const filter: Record<string, unknown> = {
       organizationId,
@@ -82,11 +73,7 @@ export class ExecutionRepository {
     };
   }
 
-  async updateStatus(
-    id: string,
-    expectedStatus: string,
-    newStatus: string
-  ) {
+  async updateStatus(id: string, expectedStatus: string, newStatus: string) {
     return ExecutionModel.findOneAndUpdate(
       {
         _id: id,
@@ -99,7 +86,7 @@ export class ExecutionRepository {
       {
         new: true,
         runValidators: true,
-      }
+      },
     );
   }
 
@@ -107,17 +94,17 @@ export class ExecutionRepository {
     return ExecutionModel.findOneAndUpdate(
       {
         _id: id,
-        status: "PENDING",
+        status: 'PENDING',
       },
       {
         $set: {
-          status: "RUNNING",
+          status: 'RUNNING',
           startedAt: new Date(),
         },
       },
       {
         new: true,
-      }
+      },
     );
   }
 
@@ -127,31 +114,28 @@ export class ExecutionRepository {
       result?: unknown;
       cpuTimeMs?: number;
       memoryUsedMB?: number;
-    }
+    },
   ) {
     const completedAt = new Date();
 
     return ExecutionModel.findOneAndUpdate(
       {
         _id: id,
-        status: "RUNNING",
+        status: 'RUNNING',
       },
       [
         {
           $set: {
-            status: "COMPLETED",
+            status: 'COMPLETED',
             completedAt,
             result: data.result ?? null,
-            "resourceUsage.cpuTimeMs": data.cpuTimeMs ?? null,
-            "resourceUsage.memoryUsedMB": data.memoryUsedMB ?? null,
+            'resourceUsage.cpuTimeMs': data.cpuTimeMs ?? null,
+            'resourceUsage.memoryUsedMB': data.memoryUsedMB ?? null,
             durationMs: {
               $cond: [
-                { $ne: ["$startedAt", null] },
+                { $ne: ['$startedAt', null] },
                 {
-                  $subtract: [
-                    completedAt,
-                    "$startedAt",
-                  ],
+                  $subtract: [completedAt, '$startedAt'],
                 },
                 null,
               ],
@@ -162,7 +146,7 @@ export class ExecutionRepository {
       {
         new: true,
         updatePipeline: true,
-      }
+      },
     );
   }
 
@@ -172,7 +156,7 @@ export class ExecutionRepository {
       code: string;
       message: string;
     },
-    status: "FAILED" | "TIMEOUT" | "CANCELLED" = "FAILED"
+    status: 'FAILED' | 'TIMEOUT' | 'CANCELLED' = 'FAILED',
   ) {
     const completedAt = new Date();
 
@@ -180,7 +164,7 @@ export class ExecutionRepository {
       {
         _id: id,
         status: {
-          $in: ["PENDING", "RUNNING"],
+          $in: ['PENDING', 'RUNNING'],
         },
       },
       [
@@ -191,12 +175,9 @@ export class ExecutionRepository {
             completedAt,
             durationMs: {
               $cond: [
-                { $ne: ["$startedAt", null] },
+                { $ne: ['$startedAt', null] },
                 {
-                  $subtract: [
-                    completedAt,
-                    "$startedAt",
-                  ],
+                  $subtract: [completedAt, '$startedAt'],
                 },
                 null,
               ],
@@ -207,7 +188,7 @@ export class ExecutionRepository {
       {
         new: true,
         updatePipeline: true,
-      }
+      },
     );
   }
 
@@ -220,7 +201,7 @@ export class ExecutionRepository {
       },
       {
         $group: {
-          _id: "$status",
+          _id: '$status',
           count: {
             $sum: 1,
           },
@@ -238,5 +219,4 @@ export class ExecutionRepository {
   }
 }
 
-export const executionRepository =
-  new ExecutionRepository();
+export const executionRepository = new ExecutionRepository();

@@ -1,5 +1,5 @@
-import {FEATURES, CARD_BASE, TONES, type FeatureData, type SectionHeadingProps} from './index.ts';
-import {ArrowRight} from 'lucide-react';
+import { FEATURES, CARD_BASE, TONES, type FeatureData, type SectionHeadingProps } from './index.ts';
+import { ArrowRight } from 'lucide-react';
 
 function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
   return (
@@ -19,20 +19,12 @@ function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
   );
 }
 
-function FeatureCard({
-  icon: Icon,
-  category,
-  title,
-  description,
-  tone,
-}: FeatureData) {
+function FeatureCard({ icon: Icon, category, title, description, tone }: FeatureData) {
   return (
     <article
       className={`group flex h-full flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-500/10 dark:hover:border-blue-500/40 ${CARD_BASE}`}
     >
-      <span
-        className={`flex h-10 w-10 items-center justify-center rounded-xl ${TONES[tone].icon}`}
-      >
+      <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${TONES[tone].icon}`}>
         <Icon className="h-5 w-5" />
       </span>
 
