@@ -26,7 +26,7 @@ import {
 
 import { logger } from "./utils/logger.js";
 
-const server = createServer(app);
+const server = createServer(app as any);
 
 let shuttingDown = false;
 

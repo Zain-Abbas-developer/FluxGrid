@@ -26,6 +26,6 @@ export const validateRequest = (
     // Use parsed values, including defaults and transformations.
     (req as Request & { [key: string]: unknown })[target] = result.data;
 
-    next();
+     return next();
   };
 };
