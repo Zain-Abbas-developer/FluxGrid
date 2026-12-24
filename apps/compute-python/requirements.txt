@@ -1,6 +1,8 @@
-fastapi
-uvicorn[standard]
-pydantic
-pydantic-settings
-httpx
-python-dotenv
+fastapi==0.128.0
+uvicorn[standard]==0.40.0
+pydantic==2.12.5
+pydantic-settings==2.12.0
+httpx==0.28.1
+python-dotenv==1.2.1
+pytest==9.0.2
+pytest-asyncio==1.3.0
