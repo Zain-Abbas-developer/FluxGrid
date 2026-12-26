@@ -9,7 +9,10 @@
     "test": "pnpm -r test",
     "lint": "pnpm -r lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "seed": "tsx infrastructure/scripts/seed.ts",
+    "cleanup": "tsx infrastructure/scripts/cleanup.ts",
+    "load-test": "tsx infrastructure/scripts/load-test.ts"
   },
   "keywords": [],
   "author": "",
