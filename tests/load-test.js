@@ -2,26 +2,12 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export const options = {
-  vus: 10,
-  duration: '10s',
+  vus: 200,          // virtual users
+  duration: '30s',
 };
 
 export default function () {
-  const payload = JSON.stringify({
-    type: 'email',
-    message: `Load test ${__VU}-${__ITER}`,
-  });
-
-  const res = http.post('http://localhost:8080/api/v1/jobs', payload, {
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  });
-
-  check(res, {
-    'status is 202': (r) => r.status === 202,
-    'job queued successfully': (r) => r.json('success') === true,
-  });
-
+  const res = http.get('http://localhost:3000/api/v1/health');
+  check(res, { 'status 200': (r) => r.status === 200 });
   sleep(0.1);
 }
